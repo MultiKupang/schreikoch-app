@@ -1,6 +1,7 @@
 {
-  "name": "Schreikoch",
-  "short_name": "Schreikoch",
+  "name": "Vorkochen",
+  "short_name": "Vorkochen",
+  "description": "Vorkochen by Vorlauf – unser Kochbuch",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

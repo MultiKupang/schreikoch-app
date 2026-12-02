@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#D63F2F">
-<title>Schreikoch</title>
+<title>Vorkochen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Schreikoch">
+<meta name="apple-mobile-web-app-title" content="Vorkochen">
 <script>window.__PWA=true</script>
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -49,8 +49,10 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.015em;margin:0}
 .appbar{display:flex;align-items:center;gap:6px;padding:10px 10px 6px 18px;min-height:58px;flex:none}
 .appbar h1{flex:1;font-weight:800;font-size:26px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wm{display:inline-flex;align-items:center;gap:8px}
-.wm svg{width:30px;height:30px}
-.wm-t{font-family:var(--font-display);font-weight:800;font-size:27px;letter-spacing:-.03em;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm .wm-p{width:38px;height:27px;flex:none}
+.wm-n{display:flex;flex-direction:column;line-height:1}
+.wm-by{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-top:3px}
+.wm-t{font-family:var(--font-display);font-weight:800;font-size:25px;letter-spacing:-.03em;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .iconbtn{width:46px;height:46px;border-radius:15px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink);flex:none}
 .iconbtn:active{background:var(--primary-soft)}
 .iconbtn.sm{width:40px;height:40px;border-radius:13px}
@@ -295,6 +297,11 @@ main{flex:1;position:relative;overflow:hidden}
 .toast span{flex:1}
 .toast button{border:0;background:none;color:var(--accent);font-weight:800;padding:6px 10px}
 .alarm{text-align:center;padding:10px 0}
+.about{display:flex;flex-direction:column;align-items:center;gap:2px;margin:26px 0 10px;color:var(--muted)}
+.about .wm-p{width:52px;height:37px;margin-bottom:6px}
+.about b{font-family:var(--font-display);font-size:20px;color:var(--ink)}
+.about span{font-size:12px;font-weight:600}
+.about small{font-size:12.5px;margin-top:6px}
 .alarm>.ic{margin:0 auto 10px;color:var(--primary);animation:pulse 1s infinite}
 /* Gekocht */
 .ckcard .portrow{padding:12px 12px 6px 18px}
@@ -345,11 +352,11 @@ main{flex:1;position:relative;overflow:hidden}
 <script>
 'use strict';
 /* ============================================================
-   Schreikoch – privates Kochbuch. Ein Code für APK und Web-App.
+   Vorkochen (früher Schreikoch) by Vorlauf – privates Kochbuch. Ein Code für APK, iPhone und Web-App.
    Daten: localStorage "kb:*". Fotos: APK als Dateien, Web in IndexedDB.
    ============================================================ */
 const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","arrow-up":"<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
-const APP_VERSION="1.4 (5)";
+const APP_VERSION="1.5 (6)";
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const K=(m,o)=>window.Capacitor.nativePromise('Koch',m,o||{});
 const IOS=NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios';
@@ -508,7 +515,9 @@ function closePage(n){n=n||pages[pages.length-1];if(!n) return;const el=$('#p-'+
 const NAV=[['discover','cards','Entdecken'],['book','book-2','Kochbuch'],['week','calendar-week','Woche'],['shop','shopping-cart','Einkauf'],['cook','chef-hat','Kochen']];
 const NAV_FIXED='book';
 let curView='discover';
-const WORDMARK=`<span class="wm" aria-label="Schreikoch"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="wmg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#D63F2F"/><stop offset="1" stop-color="#F2A04A"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#wmg)"/><g fill="#fff"><circle cx="23" cy="29" r="9"/><circle cx="32" cy="23" r="11"/><circle cx="41" cy="29" r="9"/><rect x="19" y="29" width="26" height="14"/><rect x="19" y="45" width="26" height="6" rx="2"/></g></svg><span class="wm-t">Schreikoch</span></span>`;
+/* Logo: nur der Vorlauf-Pfeil (Anker\VORLAUF-ICONS\pfeil.svg), dazu der Name und klein „by Vorlauf“ */
+const PFEIL=`<svg class="wm-p" viewBox="18 30 74 52" aria-hidden="true"><g transform="translate(-0.4 -1.25) scale(0.85)" fill="none" stroke-linecap="round" stroke-width="11"><path stroke="#7CC4FF" d="M26,92 C46,92 50,62 64,55"/><path stroke="#F2A04A" d="M64,55 C72,51 78,50 98,50"/><path stroke="#F2A04A" stroke-linejoin="round" d="M88,38 L102,50 L88,62"/></g></svg>`;
+const WORDMARK=`<span class="wm" aria-label="Vorkochen by Vorlauf">${PFEIL}<span class="wm-n"><span class="wm-t">Vorkochen</span><span class="wm-by">by Vorlauf</span></span></span>`;
 const navHidden=v=>v!==NAV_FIXED&&(S.set.navHide||[]).includes(v);
 function renderNav(){const nb=$('#navbar');
   nb.innerHTML=NAV.map(([v,i,l])=>`<button data-view="${v}" class="${v===curView?'on':''}" ${navHidden(v)?'hidden':''} aria-label="${l}"><span class="pill">${ic(i,25,v===curView?2.3:1.9)}</span>${l}</button>`).join('');}
@@ -1034,7 +1043,7 @@ async function importSite(onlyNew,limit){
 function renderImp(){const el=$('#impBox');if(!el) return;const n=allR().filter(r=>r.id.startsWith('il-')).length;
   if(imp&&imp.running) el.innerHTML=`<p style="margin:0"><b>${imp.total?`Rezept ${imp.done} von ${imp.total}`:'Lese Rezeptliste …'}</b></p><div class="progress"><i style="width:${imp.total?imp.done/imp.total*100:3}%"></i></div><p class="hint" style="margin-bottom:12px">Eins nach dem anderen, damit die Seite nicht überlastet wird. Der Bildschirm bleibt so lange an – du kannst die App nebenbei benutzen.</p><button class="btn ghost wide" data-act="import-cancel">Abbrechen</button>`;
   else el.innerHTML=`<p style="margin:0 0 12px">${n} von „Immer lecker essen“ im Fundus.${imp&&imp.err&&!imp.fatal?` <span class="muted small">Zuletzt: ${esc(imp.err)}</span>`:''}</p>
-    ${NATIVE?`<button class="btn primary wide" data-act="import-new">${ic('refresh',20)}Neue Rezepte suchen</button><button class="btn ghost wide" style="margin-top:10px" data-act="import-all">${ic('download',20)}Alle Rezepte holen (ca. 8 Min)</button><p class="hint">${IOS?'Tipp: Über das „+“ im Kochbuch holst du jedes Rezept per Link.':'Tipp: In jeder App „Teilen“ → Schreikoch holt das Rezept einer Webseite direkt ins Buch.'}</p>`:`<p class="hint">Rezepte holen geht nur in der Handy-App. Hier kommen sie über den Abgleich.</p>`}`;}
+    ${NATIVE?`<button class="btn primary wide" data-act="import-new">${ic('refresh',20)}Neue Rezepte suchen</button><button class="btn ghost wide" style="margin-top:10px" data-act="import-all">${ic('download',20)}Alle Rezepte holen (ca. 8 Min)</button><p class="hint">${IOS?'Tipp: Über das „+“ im Kochbuch holst du jedes Rezept per Link.':'Tipp: In jeder App „Teilen“ → Vorkochen holt das Rezept einer Webseite direkt ins Buch.'}</p>`:`<p class="hint">Rezepte holen geht nur in der Handy-App. Hier kommen sie über den Abgleich.</p>`}`;}
 async function checkShared(){if(!NATIVE) return;let r;try{r=await K('getShared')}catch(e){return}if(!r||!r.has) return;
   const m=(r.text||'').match(/https:\/\/[^\s<>"']+/);if(!m){toast('Im geteilten Text ist kein Link (https://…)');return}
   await importLink(m[0])}
@@ -1044,10 +1053,10 @@ async function importLink(url){if(!NATIVE){toast('Links holen geht nur in der Ha
   catch(e){toast(e.message||'Das ging nicht',{ms:4500})}}
 
 /* ================= Sicherung als Datei ================= */
-async function exportFile(){const t=JSON.stringify(dataPack(),null,1);const name='schreikoch-sicherung-'+today()+'.json';
+async function exportFile(){const t=JSON.stringify(dataPack(),null,1);const name='vorkochen-sicherung-'+today()+'.json';
   if(NATIVE){try{await K('exportFile',{name,text:t})}catch(e){toast(e.message)}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Sicherung gespeichert')}
-async function importFile(file){try{const j=JSON.parse(await file.text());if(j.app!=='schreikoch') throw new Error('Das ist keine Schreikoch-Sicherung');
+async function importFile(file){try{const j=JSON.parse(await file.text());if(j.app!=='schreikoch') throw new Error('Das ist keine Vorkochen-Sicherung');
   mergeAll(j);storeAll();renderAll();dirty(800);toast('Sicherung eingespielt · '+allR().length+' Rezepte')}catch(e){toast('Import ging nicht: '+e.message,{ms:4500})}}
 
 /* ================= Einstellungen ================= */
@@ -1060,7 +1069,7 @@ function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=
   ${fold('sync',Cloud.ready()?'cloud':'cloud-off','Abgleich mit pCloud',Cloud.ready()?(S.set.syncErr?'Klemmt: '+esc(S.set.syncErr):'Zuletzt '+ago(S.set.lastSync)):'Noch nicht eingerichtet',`
     <p class="hint" style="margin:0 0 12px">Beide Handys nutzen denselben Ordner. Pro Eintrag gewinnt die neuere Änderung.</p>
     ${S.set.vstruct&&S.set.vstruct.migMsg?`<p class="card pad small" style="margin:0 0 12px;display:flex;gap:10px;align-items:flex-start">${ic('check',18,2.4)}<span>${esc(S.set.vstruct.migMsg)}</span></p>`:''}
-    <label class="field"><span>Speicherort</span><input id="davLoc" value="${esc(S.set.dav.loc||'')}" placeholder="leer = ganz oben, z. B. Automatisch" autocapitalize="off" autocorrect="off"><p class="hint">Ergibt: <b id="davLocOut">${esc(Cloud.root)}</b> – den Ordner „Vorlauf-Hauptordner“ legt die App selbst an, gemeinsam mit den anderen Vorlauf-Apps. Schreikoch speichert in „${esc(Cloud.dir)}“. Auf beiden Handys gleich eintragen.</p></label>
+    <label class="field"><span>Speicherort</span><input id="davLoc" value="${esc(S.set.dav.loc||'')}" placeholder="leer = ganz oben, z. B. Automatisch" autocapitalize="off" autocorrect="off"><p class="hint">Ergibt: <b id="davLocOut">${esc(Cloud.root)}</b> – den Ordner „Vorlauf-Hauptordner“ legt die App selbst an, gemeinsam mit den anderen Vorlauf-Apps. Vorkochen speichert in „${esc(Cloud.dir)}“. Auf beiden Handys gleich eintragen.</p></label>
     <div class="field"><span>Server</span><div class="seg">${[['pcloud-eu','pCloud EU'],['pcloud-us','pCloud US'],['custom','Eigener']].map(([k,l])=>`<button class="${d.server===k?'on':''}" data-act="dav-server" data-v="${k}">${l}</button>`).join('')}</div></div>
     ${d.server==='custom'?`<label class="field"><span>WebDAV-Adresse</span><input id="davUrl" value="${esc(d.url)}" placeholder="https://…" autocapitalize="off" autocorrect="off"></label>`:''}
     ${api&&d.auth?`<p style="margin:0 0 12px">Angemeldet als <b>${esc(d.user)}</b></p><div class="row"><button class="btn primary" data-act="sync-now">${ic('refresh',20)}Jetzt abgleichen</button><button class="btn ghost" data-act="dav-logout">Abmelden</button></div>`:
@@ -1073,7 +1082,7 @@ function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=
   ${fold('look','eye','Aussehen',{auto:'Wie das Handy',light:'Hell',dark:'Dunkel'}[S.set.theme],`<div class="seg">${[['auto','Auto'],['light','Hell'],['dark','Dunkel']].map(([k,l])=>`<button class="${S.set.theme===k?'on':''}" data-act="theme" data-v="${k}">${l}</button>`).join('')}</div>
     <button class="btn ghost wide" style="margin-top:12px" data-act="nav-edit">${ic('settings',20)}Untere Leiste anpassen</button><p class="hint">Oder lange auf die Leiste drücken.</p>`)}
   ${fold('more','cards','Entdecken',allR().filter(r=>r.swipe==='nope').length+' weggewischt',`<button class="btn ghost wide" data-act="disc-reset">${ic('arrow-back-up',20)}Weggewischte wieder zeigen</button>`)}
-  <p class="muted small" style="text-align:center;margin:22px 0 8px">Schreikoch ${esc(APP_VERSION)}${NATIVE?'':' · Web-App'} · privat für uns zwei</p></div>`;
+  <div class="about">${PFEIL}<b>Vorkochen</b><span>by Vorlauf</span><small>Version ${esc(APP_VERSION)}${NATIVE?'':' · Web-App'} · privat für uns zwei</small></div></div>`;
   renderImp();const f=$('#impFile');if(f) f.addEventListener('change',()=>{if(f.files[0]) importFile(f.files[0])});
   const lc=$('#davLoc');if(lc){
     lc.addEventListener('input',()=>{const l=normLoc(lc.value);$('#davLocOut').textContent=(l?l+'/':'')+HAUPTORDNER});
@@ -1102,7 +1111,7 @@ const ACT={
   'book-cat':b=>{bookCat=bookCat===b.dataset.v?'':b.dataset.v;renderBook()},
   'book-add':()=>openSheet(`<h2>Rezept hinzufügen</h2><p class="sub">Wie möchtest du es anlegen?</p>
     <button class="btn primary big" data-act="new-recipe">${ic('pencil',22)}Selbst schreiben</button>
-    ${NATIVE?`<div class="sec">Oder von einer Webseite</div><form id="linkForm" class="addrow" style="margin-top:0"><input id="linkIn" type="url" placeholder="https://… Link zum Rezept" autocapitalize="off"><button class="btn primary" aria-label="Holen">${ic('download',22)}</button></form><p class="hint">${IOS?'Tipp: In Safari auf der Rezeptseite „Teilen“ → „Kopieren“, dann hier einfügen.':'Noch einfacher: Auf der Rezeptseite „Teilen“ → Schreikoch.'}</p>`:''}`,
+    ${NATIVE?`<div class="sec">Oder von einer Webseite</div><form id="linkForm" class="addrow" style="margin-top:0"><input id="linkIn" type="url" placeholder="https://… Link zum Rezept" autocapitalize="off"><button class="btn primary" aria-label="Holen">${ic('download',22)}</button></form><p class="hint">${IOS?'Tipp: In Safari auf der Rezeptseite „Teilen“ → „Kopieren“, dann hier einfügen.':'Noch einfacher: Auf der Rezeptseite „Teilen“ → Vorkochen.'}</p>`:''}`,
     {onMount:s=>{const f=$('#linkForm',s);if(f) f.addEventListener('submit',e=>{e.preventDefault();const u=$('#linkIn',s).value.trim();if(u) importLink(u)})}}),
   'new-recipe':()=>{closeSheet(true);openEditor(null)},
   'edit-recipe':()=>openEditor(det.id),
