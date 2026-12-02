@@ -1098,12 +1098,18 @@ const PC={host(){return S.set.dav.server==='pcloud-us'?'https://api.pcloud.com':
   async call(m,params,form){if(S.set.dav.oauth&&params.auth){params={...params,access_token:params.auth};delete params.auth}const r=await fetch(this.host()+'/'+m+(form?'?'+new URLSearchParams(params):''),{method:'POST',body:form||new URLSearchParams(params)});const j=await r.json();
     if(j.result===1000||j.result===2000||j.result===2094){S.set.dav.auth='';save('settings');throw new Error('Bitte in den Einstellungen neu bei pCloud anmelden')}return j},
   async login(user,pass){for(const sv of [...new Set([S.set.dav.server,'pcloud-eu','pcloud-us'])]){if(sv==='custom') continue;S.set.dav.server=sv;
-      const r=await fetch(this.host()+'/userinfo',{method:'POST',body:new URLSearchParams({getauth:1,logout:1,username:user,password:pass})});const j=await r.json();
+      const r=await fetch(this.host()+'/userinfo',{method:'POST',body:new URLSearchParams({getauth:1,logout:1,username:user,password:pass})});let j=await r.json();
+      // „Please provide 'code'“ ohne token: zweiter Weg mit verschlüsseltem Passwort (getdigest/passworddigest)
+      if(j.result===1022&&!j.token){try{const j2=await this.digestLogin(user,pass);if(j2.result===0||j2.token) j=j2}catch(e){}}
       if(j.result===0){S.set.dav.auth=j.auth;S.set.dav.oauth=false;S.set.dav.user=user;S.set.dav.pass='';save('settings');return true}
       // Zwei-Faktor-Anmeldung aktiv: pCloud will zusätzlich einen Bestätigungscode („Please provide 'code'“, mit token)
       if(j.token||j.result===2297||j.result===1022||/code/i.test(j.error||'')){const e=new Error('Bestätigungscode nötig');e.tfa={token:j.token||'',user,pass,info:j};throw e}
       if(j.result!==2321) throw new Error(j.result===2000?'E-Mail oder Passwort falsch':(j.error||'Anmeldung fehlgeschlagen'));}
     throw new Error('pCloud-Konto nicht gefunden')},
+  async digestLogin(user,pass){const sha1=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const d=await (await fetch(this.host()+'/getdigest')).json();if(d.result) return d;
+    const pd=await sha1(pass+await sha1(user.toLowerCase())+d.digest);
+    return (await fetch(this.host()+'/userinfo',{method:'POST',body:new URLSearchParams({getauth:1,logout:1,username:user,digest:d.digest,passworddigest:pd})})).json()},
   /* Zwei-Faktor: Code aus der Authenticator-App / SMS bestätigen; „diesem Gerät vertrauen“, damit nicht jedes Mal gefragt wird */
   async tfaLogin(t,code,trust){code=String(code).replace(/\s+/g,'');
     const r=t.token?await fetch(this.host()+'/tfa_login',{method:'POST',body:new URLSearchParams({token:t.token,code,trustdevice:trust?1:0})})
