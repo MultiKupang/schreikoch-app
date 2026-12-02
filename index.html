@@ -501,13 +501,61 @@ if(typeof module!=='undefined') module.exports={holidayInfo,vorlaufLogoSVG,adven
 
 </script>
 <script>
+/* Vorlauf-Glas – gemeinsamer Baustein „flüssiges Glas“ für ALLE Vorlauf-Apps. 1:1 übernehmen, nichts nachbauen.
+   Stand 1 (02.12.2026).
+   Idee: Hinter der Oberfläche fließen langsam die Vorlauf-Farben (Blau, Orange, Türkis). Leisten, Karten und Blätter
+   werden durchscheinend (Unschärfe + mehr Farbsättigung), mit heller Lichtkante oben und weichem Schatten.
+   Nutzung:
+     1) CSS einmal einfügen:  vorlaufGlassCSS({ root:'.app', bars:'.navbar,.appbar', cards:'.card,.list', sheets:'.sheet' })
+        root   = Hauptbehälter der App (bekommt im Glas-Modus einen durchsichtigen Hintergrund)
+        bars   = Kopf-/Fußleisten (am durchsichtigsten)
+        cards  = Karten, Listen, Chat-Blasen, Eingabefelder (etwas dichter, damit Text gut lesbar bleibt)
+        sheets = Blätter, Dialoge, Menüs (am dichtesten)
+        dark   = optional: Selektor, wenn die App Dunkel anders als über prefers-color-scheme/data-theme="dark" schaltet,
+                 z. B. 'html.dark'
+     2) Beim Start und nach dem Umschalten:  vorlaufGlassApply(rootEl)
+   Einstellung „Glas-Optik“ (pro Gerät, nicht im Abgleich): localStorage VL_GLASS_KEY = 'an' (Standard) | 'aus'.
+   Bei 'aus' sieht die App genau aus wie vorher. prefers-reduced-motion stoppt das Fließen. */
+const VL_GLASS_KEY='vorlauf:glas';
+function vlGlassOn(){ try{ return localStorage.getItem(VL_GLASS_KEY)!=='aus'; }catch(e){ return true; } }
+function vorlaufGlassApply(rootEl){
+  const on=vlGlassOn(); document.documentElement.classList.toggle('vl-glass',on);
+  let bg=document.getElementById('vl-glass-bg');
+  if(on&&!bg){ bg=document.createElement('div'); bg.id='vl-glass-bg'; bg.className='vl-glass-bg'; bg.setAttribute('aria-hidden','true'); bg.innerHTML='<i></i><i></i><i></i><i></i>'; (rootEl||document.body).prepend(bg); }
+  else if(!on&&bg) bg.remove();
+  return on; }
+function vorlaufGlassCSS(sel){ sel=sel||{}; const G='html.vl-glass ', pre=s=>s?s.split(',').map(x=>G+x.trim()).join(','):'';
+  const light='--vlg-base:#EAF1F4;--vlg-bar:rgba(255,255,255,.46);--vlg-card:rgba(255,255,255,.62);--vlg-sheet:rgba(255,255,255,.82);--vlg-edge:rgba(255,255,255,.85);--vlg-line:rgba(255,255,255,.6);--vlg-shadow:0 10px 26px -14px rgba(16,40,50,.35);--vlg-blob:.5';
+  const dark='--vlg-base:#0B1316;--vlg-bar:rgba(20,30,36,.5);--vlg-card:rgba(26,38,46,.58);--vlg-sheet:rgba(22,33,40,.86);--vlg-edge:rgba(255,255,255,.16);--vlg-line:rgba(255,255,255,.09);--vlg-shadow:0 12px 28px -14px rgba(0,0,0,.7);--vlg-blob:.32';
+  const glass=(bgv,blur)=>'{background:var('+bgv+')!important;-webkit-backdrop-filter:blur('+blur+'px) saturate(1.8);backdrop-filter:blur('+blur+'px) saturate(1.8);border-color:var(--vlg-line)!important;box-shadow:inset 0 1px 0 var(--vlg-edge),var(--vlg-shadow)}';
+  let c=':root{'+light+'}'
+   +'@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){'+dark+'}}:root[data-theme="dark"]{'+dark+'}'+(sel.dark?sel.dark+'{'+dark+'}':'')
+   +'html.vl-glass,html.vl-glass body{background:var(--vlg-base)!important}'
+   +(sel.root?pre(sel.root)+'{background:transparent!important;isolation:isolate}':'')
+   +'.vl-glass-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--vlg-base)}'
+   +'.vl-glass-bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:var(--vlg-blob);animation:vlgFlow 38s ease-in-out infinite alternate;will-change:transform}'
+   +'.vl-glass-bg i:nth-child(1){left:-25vmax;top:-20vmax;background:radial-gradient(closest-side,#7CC4FF,transparent)}'
+   +'.vl-glass-bg i:nth-child(2){right:-30vmax;top:20vh;background:radial-gradient(closest-side,#F2A04A,transparent);animation-duration:46s;animation-delay:-12s}'
+   +'.vl-glass-bg i:nth-child(3){left:-10vmax;bottom:-35vmax;background:radial-gradient(closest-side,#5EE0C8,transparent);animation-duration:52s;animation-delay:-25s}'
+   +'.vl-glass-bg i:nth-child(4){left:30vw;top:-30vmax;width:50vmax;height:50vmax;background:radial-gradient(closest-side,#0F5C6B,transparent);animation-duration:60s;animation-delay:-40s}'
+   +'@keyframes vlgFlow{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,6vmax) scale(1.12)}100%{transform:translate(-6vmax,10vmax) scale(.95)}}'
+   +(sel.bars?pre(sel.bars)+glass('--vlg-bar',22):'')
+   +(sel.cards?pre(sel.cards)+glass('--vlg-card',16):'')
+   +(sel.sheets?pre(sel.sheets)+glass('--vlg-sheet',26):'')
+   +'@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.vl-glass{--vlg-bar:var(--vlg-sheet);--vlg-card:var(--vlg-sheet)}}'
+   +'@media (prefers-reduced-motion:reduce){.vl-glass-bg i{animation:none}}';
+  return c; }
+if(typeof module!=='undefined') module.exports={VL_GLASS_KEY,vlGlassOn,vorlaufGlassApply,vorlaufGlassCSS};
+
+</script>
+<script>
 'use strict';
 /* ============================================================
    Vorkochen (früher Schreikoch) by Vorlauf – privates Kochbuch. Ein Code für APK, iPhone und Web-App.
    Daten: localStorage "kb:*". Fotos: APK als Dateien, Web in IndexedDB.
    ============================================================ */
 const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","arrow-up":"<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
-const APP_VERSION="1.9 (10)";
+const APP_VERSION="2.0 (11)";
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const K=(m,o)=>window.Capacitor.nativePromise('Koch',m,o||{});
 const IOS=NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios';
@@ -1212,8 +1260,30 @@ async function importFile(file){try{const j=JSON.parse(await file.text());if(j.a
   mergeAll(j);storeAll();renderAll();dirty(800);toast('Sicherung eingespielt · '+allR().length+' Rezepte')}catch(e){toast('Import ging nicht: '+e.message,{ms:4500})}}
 
 /* ================= Einstellungen ================= */
+/* Einstellungen sanft auf-/zuklappen (Web Animations); angetippte Zeile bleibt an ihrer Stelle */
+const foldReduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function foldAnim(d,open){
+  if(d._anim){d._anim.cancel();d._anim=null}
+  const sm=d.querySelector(':scope > summary'),closedH=sm.offsetHeight+2;
+  if(foldReduce()){d._closing=false;d.open=open;return}
+  d.style.overflow='hidden';const fin=()=>{d.style.overflow='';d._anim=null};
+  if(open){const from=d.open?d.offsetHeight:closedH;d._closing=false;d.open=true;const to=d.offsetHeight;
+    d._anim=d.animate({height:[from+'px',to+'px']},{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});d._anim.onfinish=fin}
+  else{const from=d.offsetHeight;d._closing=true;
+    d._anim=d.animate({height:[from+'px',closedH+'px']},{duration:240,easing:'cubic-bezier(.4,0,.2,1)'});d._anim.onfinish=()=>{d._closing=false;d.open=false;fin()}}}
+function foldKeep(el){
+  let sc=el.parentElement;while(sc&&sc!==document.body){const o=getComputedStyle(sc).overflowY;if((o==='auto'||o==='scroll')&&sc.scrollHeight>sc.clientHeight) break;sc=sc.parentElement}
+  if(!sc||sc===document.body) sc=document.scrollingElement;
+  const top0=el.getBoundingClientRect().top,t0=performance.now();
+  const step=()=>{const dy=el.getBoundingClientRect().top-top0;if(Math.abs(dy)>.5) sc.scrollTop+=dy;if(performance.now()-t0<320) requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
+function initSettingsFolds(el){
+  el.querySelectorAll('details.fold').forEach(d=>{const sm=d.querySelector(':scope > summary');
+    sm.addEventListener('click',e=>{e.preventDefault();const opening=!d.open||d._closing;
+      if(opening) el.querySelectorAll('details.fold[open]').forEach(o=>{if(o!==d) foldAnim(o,false)});
+      foldKeep(sm);foldAnim(d,opening);store('setopen',opening?d.dataset.f:'')})})}
 function openSettings(){pushPage('settings');renderSettings()}
-function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=Cloud.isApi();const openF=new Set($$('#p-settings details[open]').map(x=>x.dataset.f));
+function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=Cloud.isApi();let openF=new Set($$('#p-settings details[open]').map(x=>x.dataset.f));if(!$('#p-settings details')){const r=load('setopen','');openF=new Set(r?[r]:[])}if(openF.size>1) openF=new Set([[...openF].pop()]);
   const fold=(f,icon,title,sub,body)=>`<details class="fold" data-f="${f}" ${openF.has(f)?'open':''}><summary>${ic(icon,24)}<span class="t"><b>${title}</b><span>${sub}</span></span><span class="chev">${ic('chevron-right',20)}</span></summary><div class="fb">${body}</div></details>`;
   el.innerHTML=`<div class="pbar"><button class="iconbtn" data-act="page-back" aria-label="Zurück">${ic('arrow-left',24,2.4)}</button><h2>Einstellungen</h2></div><div class="pbody" style="padding:4px 16px 0">
   <div class="card portrow" style="margin-bottom:12px"><div class="t"><b>Wir sind</b><span>Standard für Portionen und Einkauf</span></div><div class="stepper"><button data-act="persons" data-v="-1" aria-label="weniger">${ic('minus',20,2.6)}</button><b>${S.set.persons}</b><button data-act="persons" data-v="1" aria-label="mehr">${ic('plus',20,2.6)}</button></div></div>
@@ -1236,10 +1306,12 @@ function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=
     <p class="hint">Automatisch: ${NATIVE?'es gilt die Schriftgröße vom Handy (Android-Einstellungen).':'am Handy gilt die Schriftgröße vom System, am PC wächst alles mit der Fensterbreite. Am PC auch mit Strg + / Strg − / Strg 0.'} Gilt nur für dieses Gerät.</p></div>
     <div class="opt" style="margin:16px 0 0"><b>Logo-Motive</b><div class="chips" style="margin:0;padding:0;flex-wrap:wrap">${[['an','Mit Bewegung'],['still','Ohne Bewegung'],['aus','Aus']].map(([k,l])=>`<button class="chip ${(typeof vlMotifMode==='function'?vlMotifMode():'an')===k?'on':''}" data-act="motive" data-v="${k}">${l}</button>`).join('')}</div>
     <p class="hint">Feiertage am Pfeil, z. B. Adventskerzen. Gilt nur für dieses Gerät.</p></div>
+    <div class="opt" style="margin:16px 0 0"><b>Glas-Optik</b><div class="chips" style="margin:0;padding:0;flex-wrap:wrap">${[['an','An'],['aus','Aus']].map(([k,l])=>`<button class="chip ${((typeof vlGlassOn==='function'&&vlGlassOn())?'an':'aus')===k?'on':''}" data-act="glass" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">Durchscheinende Flächen, die Vorlauf-Farben fließen dahinter. Gilt nur für dieses Gerät.</p></div>
     <button class="btn ghost wide" style="margin-top:12px" data-act="nav-edit">${ic('settings',20)}Untere Leiste anpassen</button><p class="hint">Oder lange auf die Leiste drücken.</p>`)}
   ${fold('more','cards','Entdecken',allR().filter(r=>r.swipe==='nope').length+' weggewischt',`<button class="btn ghost wide" data-act="disc-reset">${ic('arrow-back-up',20)}Weggewischte wieder zeigen</button>`)}
   <div class="about">${logoHTML()}<b>Vorkochen</b><span>by Vorlauf</span>${holi()?`<span class="greet">${esc(holi().greet)}</span>`:''}<small>Version ${esc(APP_VERSION)}${NATIVE?'':' · Web-App'} · privat für uns zwei</small></div></div>`;
-  renderImp();const f=$('#impFile');if(f) f.addEventListener('change',()=>{if(f.files[0]) importFile(f.files[0])});
+  initSettingsFolds(el);renderImp();const f=$('#impFile');if(f) f.addEventListener('change',()=>{if(f.files[0]) importFile(f.files[0])});
   const lc=$('#davLoc');if(lc){
     lc.addEventListener('input',()=>{const l=normLoc(lc.value);$('#davLocOut').textContent=(l?l+'/':'')+HAUPTORDNER});
     lc.addEventListener('change',()=>{const v=normLoc(lc.value);
@@ -1331,6 +1403,7 @@ const ACT={
   'theme':b=>{S.set.theme=b.dataset.v;save('settings');applyTheme();renderSettings()},
   'textsize':b=>{setTextSize(b.dataset.v);renderSettings();toast('Textgröße: '+(b.dataset.v==='auto'?'Automatisch':b.dataset.v+' %'))},
   // Logo-Motive (Vorlauf-Baustein liest die Einstellung selbst): pro Gerät, nicht im Abgleich
+  'glass':b=>{try{localStorage.setItem(VL_GLASS_KEY,b.dataset.v)}catch(e){}if(typeof vorlaufGlassApply==='function') vorlaufGlassApply(document.getElementById('app'));renderSettings();toast('Gespeichert.')},
   'motive':b=>{try{localStorage.setItem(VL_MOTIF_KEY,b.dataset.v)}catch(e){}renderView();renderSettings();toast('Gespeichert.')},
   'nav-edit':()=>openNavSheet()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled) return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
@@ -1362,6 +1435,16 @@ window.__kbLaunch=()=>checkShared();
 /* ================= Start ================= */
 async function boot(){applyTheme();applyTextScale();
   if(typeof VORLAUF_LOGO_CSS==='string'){const st=document.createElement('style');st.textContent=VORLAUF_LOGO_CSS;document.head.appendChild(st)}
+  // Glas-Optik (Vorlauf-Baustein): eigene Klassen eintragen; verschachtelte Karten nicht doppelt verglasen
+  if(typeof vorlaufGlassCSS==='function'){const st=document.createElement('style');st.id='vl-glass-css';
+    st.textContent=vorlaufGlassCSS({root:'#app',bars:'.appbar,.navbar',
+      cards:'.card,.fold,.gcard,.day,.mini,.chip,.search,.seg,.round,.addrow input,.field input,.field textarea,.field select',
+      sheets:'.sheet,.page'})
+      +'.vl-glass .fold .card,.vl-glass .fold .seg,.vl-glass .page .pbar{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'
+      +'.vl-glass .dbody{background:var(--vlg-sheet)}.vl-glass .savebar{background:none}'
+      // ausgewählte Chips bleiben kräftig (sonst wird ihr heller Text auf dem Glas unlesbar)
+      +'html.vl-glass .chip.on{background:var(--ink)!important;border-color:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';
+    document.head.appendChild(st);vorlaufGlassApply(document.getElementById('app'))}
   // Zutaten immer frisch aus dem Originaltext zerlegen – so wirken Verbesserungen am Zerleger auch auf alte Rezepte
   Object.values(S.recipes).forEach(r=>{if(r.ings) r.ings=r.ings.map(g=>parseIng(g.raw))});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
   $('#setBtn').innerHTML=ic('settings',24);
