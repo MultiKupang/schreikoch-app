@@ -3653,7 +3653,7 @@ const PC={host(){return S.set.dav.server==='pcloud-us'?'https://api.pcloud.com':
     const j=await this.call('uploadfile',{auth:S.set.dav.auth,path:'/'+path.slice(0,i),filename:path.slice(i+1),nopartial:1},fd);if(j.result) throw new Error('pCloud: '+(j.error||j.result))},
   async mkdir(path){const j=await this.call('createfolderifnotexists',{auth:S.set.dav.auth,path:'/'+path});if(j.result) throw new Error('pCloud: '+(j.error||j.result))}};
 
-let syncing=false,syncPending=false,dirsOk=false,syncTimer=null,syncState='off',needFull=false;
+let syncing=false,syncPending=false,syncWaiters=[],dirsOk=false,syncTimer=null,syncState='off',needFull=false;
 /* Zwei Dateien: rezepte.json (groß, selten) und einkauf.json (klein: Plan, Häkchen, eigene Einträge – für den 15-s-Abgleich) */
 function dirty(ms=4000,full=true){if(full) needFull=true;clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(needFull?'change':'live'),ms)}
 // gekocht.json: eigene Datei, damit ältere App-Versionen die Einträge beim Schreiben von einkauf.json nicht verlieren
@@ -3672,7 +3672,7 @@ function setSyncIcon(){const b=$('#syncBtn');const st=!Cloud.ready()?'off':syncS
   b.setAttribute('aria-label',st==='off'?'Abgleich einrichten':st==='err'?'Abgleich klemmt':'Jetzt abgleichen');renderShopSync()}
 async function sync(why){
   if(!Cloud.ready()){syncState='off';setSyncIcon();return false}
-  if(syncing){syncPending=true;return null}
+  if(syncing){syncPending=true;return new Promise(r=>syncWaiters.push(r))}   // läuft schon: auf den nächsten Durchgang warten
   syncing=true;syncState='busy';setSyncIcon();clearTimeout(syncTimer);
   try{
     if(!dirsOk){await ensureStructure();dirsOk=true}
@@ -3699,7 +3699,7 @@ async function sync(why){
     S.set.lastSync=Date.now();S.set.syncErr='';save('settings');syncState='ok';
     if(m.local||ph){renderAll();renderMe()}return true
   }catch(e){S.set.syncErr=(e&&e.message)||String(e);save('settings');syncState='err';return false}
-  finally{syncing=false;setSyncIcon();if(profAsk&&!syncPending){profAsk=false;setTimeout(profilePrompt,300)}if(syncPending){syncPending=false;setTimeout(()=>sync('pending'),400)}}}
+  finally{syncing=false;setSyncIcon();if(profAsk&&!syncPending){profAsk=false;setTimeout(profilePrompt,300)}if(syncPending){syncPending=false;const w=syncWaiters.splice(0);setTimeout(()=>sync('pending').then(r=>w.forEach(f=>f(r))),400)}}}
 /* Ordner anlegen und vorlauf.json lesen; fehlt sie, anlegen – eine vorhandene nie überschreiben */
 async function mkdirs(path){let acc='';for(const seg of path.split('/').filter(Boolean)){acc=acc?acc+'/'+seg:seg;await Cloud.mkdir(acc)}}
 async function ensureStructure(){const R=Cloud.root;await mkdirs(R);
