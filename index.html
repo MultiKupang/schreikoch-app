@@ -3579,12 +3579,13 @@ function listItems(lid){const map=new Map();const recs=listRecipes(lid);let reci
   return {items,recipes,recs}}
 function shopItems(off){return listItems('w'+(+off||0))}
 const wkKey=off=>weekDays(off)[0];
+let shopRecsAll=false;
 function renderShop(){const v=$('#v-shop');const lid=curList();const pre=chkPre(lid);const {items,recipes,recs}=listItems(lid);
   if(!$('#ownIn',v)) v.innerHTML=`<div class="chips shoplists" id="shopSeg"></div><div id="shopRecs"></div><form class="addrow" id="ownForm"><input id="ownIn" placeholder="Eigener Eintrag, z. B. Spülmittel" autocomplete="off" enterkeyhint="done"><button class="btn primary" aria-label="Hinzufügen">${ic('plus',24,2.6)}</button></form><div id="shopSync"></div><div id="shopList"></div>`;
   $('#shopSeg',v).innerHTML=allLists().map(l=>`<button class="chip ${l===lid?'on':''}" data-act="shop-list" data-v="${esc(l)}">${l[0]==='w'?ic('calendar-week',17):ic('list-check',17)}${esc(listName(l))}</button>`).join('')+`<button class="chip" data-act="list-new">${ic('plus',17)}Neue Liste</button>`;
   // oben: welche Rezepte drin sind, mit Link aufs Rezept
   $('#shopRecs',v).innerHTML=(lid[0]==='l'?`<div class="listhead"><b>${esc(listName(lid))}</b><button class="iconbtn sm" data-act="list-menu" data-v="${esc(lid)}" aria-label="Liste umbenennen oder löschen">${ic('dots',22)}</button></div>`:'')+
-    (recs.length?`<div class="sec">Rezepte in der Liste · ${recipes}${recipes<recs.length?' von '+recs.length:''}</div><div class="gcard">${recs.map(e=>`<div class="sitem rrow ${e.off?'off':''}"><button class="rlink" data-act="open-recipe" data-id="${esc(e.r.id)}">${phHTML(e.r,'',18)}<span class="txt">${esc(e.r.title)}<small>${e.plan?cap(dayLong(e.date)):'dazugelegt'} · ${e.srv} Port.${e.off?' · wird nicht eingekauft':e.skip.length?' · '+e.skip.length+' Zutat'+(e.skip.length>1?'en':'')+' weggelassen':''}</small></span></button><button class="iconbtn sm" data-act="rx-menu" data-k="${esc(e.key)}" aria-label="Rezept in der Liste bearbeiten">${ic('dots',22)}</button></div>`).join('')}</div>`:'');
+    (recs.length?`<div class="sec">Rezepte in der Liste · ${recipes}${recipes<recs.length?' von '+recs.length:''}</div><div class="gcard">${recs.slice(0,shopRecsAll||recs.length<=4?recs.length:3).map(e=>`<div class="sitem rrow ${e.off?'off':''}"><button class="rlink" data-act="open-recipe" data-id="${esc(e.r.id)}">${phHTML(e.r,'',18)}<span class="txt">${esc(e.r.title)}<small>${e.plan?cap(dayLong(e.date)):'dazugelegt'} · ${e.srv} Port.${e.off?' · wird nicht eingekauft':e.skip.length?' · '+e.skip.length+' Zutat'+(e.skip.length>1?'en':'')+' weggelassen':''}</small></span></button><button class="iconbtn sm" data-act="rx-menu" data-k="${esc(e.key)}" aria-label="Rezept in der Liste bearbeiten">${ic('dots',22)}</button></div>`).join('')}</div>${recs.length>4?`<button class="linkbtn" style="margin:8px 4px 0" data-act="recs-more">${shopRecsAll?'weniger zeigen':'alle '+recs.length+' Rezepte zeigen'}</button>`:''}`:'');
   const own=Object.entries(S.shop.own).filter(([,o])=>ownIn(o,lid)).map(([id,o])=>{const g=parseIng(o.text);return {own:true,id,key:'own:'+id,name:o.text,amt:'',aisle:aisleOf(baseName(g.name)),done:!!o.done,upd:o.upd}});
   const all=[...items.map(i=>({...i,done:!!(S.shop.checks[pre+i.key]&&S.shop.checks[pre+i.key].done)})),...own];
   const open=all.filter(i=>!i.done),done=all.filter(i=>i.done);
@@ -4110,6 +4111,7 @@ const ACT={
   'pick':b=>{const d=sheetEl&&sheetEl.dataset.day;if(!d) return;setPlan(d,b.dataset.id);closeSheet();renderWeek()},
   'shop-share':()=>shareShop(),
   'shop-list':b=>gotoList(b.dataset.v),
+  'recs-more':()=>{shopRecsAll=!shopRecsAll;renderShop()},
   'goto-list':b=>gotoList(b.dataset.v),
   'goto-day':b=>{const d=b.dataset.d;weekOff=Math.round((mondayOf(parseYmd(d))-mondayOf(new Date()))/(7*864e5));if(sheetEl) closeSheet(true);while(pages.length) closePage();setView('week')},
   'list-new':b=>{if(b.dataset.from==='pick'&&pick){const o={...pick,skip:pickSkip()};openListName(null,l=>openIngPick({...o,lid:l}))} else openListName(null)},
