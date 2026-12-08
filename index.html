@@ -64,6 +64,8 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.015em;margin:0}
 .syncbtn.busy .ic{animation:spin 1s linear infinite}
 .syncbtn.err{color:var(--primary)}
 .syncbtn.off{color:var(--muted)}
+.syncbtn.wait{color:var(--muted)}
+.errdet{margin:0 0 12px;font-size:13px;color:var(--muted)}.errdet summary{cursor:pointer}.errdet p{margin:6px 0 0;word-break:break-word}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 main{flex:1;position:relative;overflow:hidden}
@@ -218,10 +220,13 @@ textarea{field-sizing:content;overflow:hidden}
 .sitem .txt small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sitem.done .txt{color:var(--muted);text-decoration:line-through}
 .sitem .x{color:var(--muted)}
+.cookrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}.cookrow .t{border:0;background:none;text-align:left;display:flex;gap:12px;align-items:center;flex:1;min-width:0;padding:0;color:inherit;font:inherit}
+.cookrow .ph{width:52px;height:52px;border-radius:12px;flex:none}.cookrow .btn{min-height:40px;padding:0 14px;flex:none}
 .syncline{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:8px 2px 0}
 .syncline .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .syncline .dot.ok{background:var(--ok)}
 .syncline .dot.err{background:var(--primary)}
+.syncline .dot.wait{background:#d4a73a}
 
 /* Kochen */
 .cook{display:flex;flex-direction:column;min-height:100%}
@@ -2913,7 +2918,7 @@ var qrcode = function() {
    Daten: localStorage "kb:*". Fotos: APK als Dateien, Web in IndexedDB.
    ============================================================ */
 const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","history":"<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","login":"<path d=\"M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\" /> <path d=\"M21 12h-13l3 -3\" /> <path d=\"M11 15l-3 -3\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","qrcode":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","shopping-cart-plus":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M12.5 17h-6.5v-14h-2\" /> <path d=\"M6 5l14 1l-.86 6.017m-2.64 .983h-10.5\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","thumb-down":"<path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","user-cog":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h2.5\" /> <path d=\"M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M19.001 15.5v1.5\" /> <path d=\"M19.001 21v1.5\" /> <path d=\"M22.032 17.25l-1.299 .75\" /> <path d=\"M17.27 20l-1.3 .75\" /> <path d=\"M15.97 17.25l1.3 .75\" /> <path d=\"M20.733 20l1.3 .75\" />","user-plus":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
-const APP_VERSION="3.12 (33)";
+const APP_VERSION="3.13 (34)";
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const K=(m,o)=>window.Capacitor.nativePromise('Koch',m,o||{});
 const IOS=NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios';
@@ -3285,7 +3290,7 @@ function renderNav(){const nb=$('#navbar');
 function firstView(){return (NAV.find(([v])=>!navHidden(v))||NAV[1])[0]}
 function setView(v){if(navHidden(v)) v=firstView();curView=v;$$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);renderNav();renderView();
   $('#main').scrollTop=0;updateAwake();
-  if(v==='shop') sync('shop');}
+  if(v==='shop'&&Date.now()-letzterVersuch>=60000) sync('shop');}
 function renderView(){
   const titles={book:'Kochbuch',week:'Woche',shop:'Einkauf',cook:'Kochen'};
   $('#abTitle').innerHTML=curView==='discover'?wordmark():esc(titles[curView]);
@@ -3406,7 +3411,7 @@ function renderDetail(){const el=$('#p-detail');const r=R(det.id);if(!r){if(page
   el.innerHTML=`<div class="pbody"><div class="hero">${phHTML(r,'',72)}<button class="hb l" data-act="page-back" aria-label="Zurück">${ic('arrow-left',24,2.4)}</button><button class="hb r ${r.fav?'on':''}" data-act="toggle-fav" aria-label="Ins Buch">${ic(r.fav?'heart-f':'heart',24,2.2)}</button></div>
   <div class="dbody"><h1>${esc(r.title)}</h1>${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}${pills(r,{cat:true})}${inListsHTML(r)}${swipeRowHTML(r)}
   <div class="stars" aria-label="Bewertung">${[1,2,3,4,5].map(i=>`<button data-act="rate" data-v="${i}" aria-label="${i} Sterne">${ic(i<=(r.rating||0)?'star-f':'star',30,1.8)}</button>`).join('')}</div>
-  ${favRowHTML(r)}${avoidHTML(r)}<div class="row" style="margin:10px 0 12px"><button class="btn primary big" data-act="cook-start" data-id="${esc(r.id)}">${ic('chef-hat',24)}Kochen</button></div><div class="row" style="margin:0 0 12px"><button class="btn big" data-act="plan-add" data-id="${esc(r.id)}">${ic('calendar-week',22)}Woche</button><button class="btn big" data-act="shop-add" data-id="${esc(r.id)}">${ic('shopping-cart-plus',22)}Einkauf</button></div>
+  ${favRowHTML(r)}${avoidHTML(r)}<div class="row" style="margin:10px 0 12px"><button class="btn primary big" data-act="cook-start" data-id="${esc(r.id)}">${ic('chef-hat',24)}Kochen</button></div><div class="row" style="margin:0 0 12px">${navHidden('week')?'':`<button class="btn big" data-act="plan-add" data-id="${esc(r.id)}">${ic('calendar-week',22)}Woche</button>`}<button class="btn big" data-act="shop-add" data-id="${esc(r.id)}">${ic('shopping-cart-plus',22)}Einkauf</button></div>
   ${(()=>{const ds=cookedOf(r.id),done=isCooked(r.id,today()),yd=isCooked(r.id,yesterday());return `<div class="card ckcard"><div class="portrow"><div class="t"><b>${ds.length?ds.length+'× gekocht':'Noch nie gekocht'}</b><span>${ds.length?'zuletzt '+agoDay(ds[0])+' · '+fmtDay(ds[0]):'Tipp unten, wenn ihr es gekocht habt'}</span></div>
     <div class="ckbtns"><button class="btn ${done?'done':''}" data-act="cooked-today" data-id="${esc(r.id)}">${ic(done?'circle-check':'check',20,2.4)}${done?'Heute ✓':'Heute gekocht'}</button><button class="btn ${yd?'done':''}" data-act="cooked-yday" data-id="${esc(r.id)}">${ic(yd?'circle-check':'history',20,2.2)}${yd?'Gestern ✓':'Gestern'}</button></div></div>
     <div class="cklinks"><button class="linkbtn" data-act="cooked-other" data-id="${esc(r.id)}">anderer Tag …</button>${ds.length?`<button class="linkbtn" data-act="cal-open" data-id="${esc(r.id)}">${ic('calendar',16)}im Kalender</button>`:''}</div></div>`})()}
@@ -3589,7 +3594,8 @@ const recIngs=r=>(r.ings||[]).flatMap(g=>{const m=g.menge==null&&cleanName(g.nam
   .filter(g=>{const b=baseName(g.name);return b&&!SKIP.test(b)});
 const ingKey=g=>stem(baseName(g.name));
 function listRecipes(lid){const out=[];
-  if(lid[0]==='w') for(const d of weekDays(+lid.slice(1))){const p=S.plan[d];const r=p&&p.rid?R(p.rid):null;if(!r) continue;
+  if(lid[0]==='w'&&!navHidden('week')) for(const d of weekDays(+lid.slice(1))){   // ohne Woche (ab 3.13) zählen nur dazugelegte Rezepte
+const p=S.plan[d];const r=p&&p.rid?R(p.rid):null;if(!r) continue;
     const x=S.shop.rx['p:'+d];const ok=!!(x&&!x.del&&x.rid===r.id);
     out.push({key:'p:'+d,plan:true,date:d,r,srv:p.srv||S.set.persons,off:ok&&!!x.off,skip:ok&&x.skip||[]})}
   const st=listStore(lid);
@@ -3698,7 +3704,7 @@ async function shareShop(){const lid=curList();const pre=chkPre(lid);const {item
   try{if(navigator.share){await navigator.share({title:'Einkaufsliste',text:txt});return}}catch(e){if(e&&e.name==='AbortError') return}
   try{await navigator.clipboard.writeText(txt);toast('Liste kopiert – z. B. in WhatsApp einfügen.')}catch(e){toast('Kopieren ging nicht.')}}
 function renderShopSync(){const el=$('#shopSync');if(!el) return;
-  el.innerHTML=Cloud.ready()?`<div class="syncline"><span class="dot ${S.set.syncErr?'err':'ok'}"></span>${S.set.syncErr?'Abgleich klemmt: '+esc(S.set.syncErr):'Fast live mit dem anderen Handy · '+ago(S.set.lastSync)}</div>`:'';}
+  el.innerHTML=Cloud.ready()?`<div class="syncline"><span class="dot ${!S.set.syncErr?'ok':S.set.syncNet?'wait':'err'}"></span>${esc(syncText())}</div>`:'';}
 
 /* ================= Kochen ================= */
 let cook=load('cook',null);
@@ -3709,11 +3715,22 @@ function timesIn(t){const out=[];const re=/(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|bis)\
     if(min>0&&min<=600) out.push({min,label:m[0].replace(/\s+/g,' ')});}
   if(/eine halbe stunde/i.test(t)) out.push({min:30,label:'½ Stunde'}); else if(/eine stunde/i.test(t)) out.push({min:60,label:'1 Stunde'});
   return out}
+/* Kochen ohne Wochenplan (ab 3.13, Ticket #48): „Wir suchen die Rezepte selber aus und kochen nach Einkaufsliste.“
+   Hier stehen die Rezepte, die auf einer Einkaufsliste liegen (neueste zuerst). Gekocht seit dem Dazulegen → fällt raus. */
+const rxListName=l=>l.startsWith('l:')?listName(l):l==='w:'+wkKey(0)?'Diese Woche':l==='w:'+wkKey(1)?'Nächste Woche':'Einkauf';
+function cookList(){const lids=new Set(allLists().map(listStore)),seen=new Set(),ck=cookedList(),out=[];
+  Object.entries(S.shop.rx).filter(([k,x])=>k.startsWith('a:')&&!x.del&&lids.has(x.list)&&R(x.rid)).sort((a,b)=>(b[1].at||0)-(a[1].at||0)).forEach(([k,x])=>{
+    if(seen.has(x.rid)) return;const ab=ymd(new Date(x.at||x.upd||0));if(ck.some(c=>c.rid===x.rid&&c.date>=ab)) return;
+    seen.add(x.rid);out.push({key:k,r:R(x.rid),srv:x.srv||S.set.persons,list:rxListName(x.list)})});
+  return out}
 function renderCook(){const v=$('#v-cook');const r=cook&&R(cook.rid);
   if(!r){if(cook){cook=null;store('cook',null)}
-    const t=today(),p=S.plan[t],tr=p&&p.rid?R(p.rid):null;const rest=weekDays(0).filter(d=>d>t&&S.plan[d]&&S.plan[d].rid&&R(S.plan[d].rid));
+    const wk=!navHidden('week');const t=today(),p=wk&&S.plan[t],tr=p&&p.rid?R(p.rid):null;const rest=wk?weekDays(0).filter(d=>d>t&&S.plan[d]&&S.plan[d].rid&&R(S.plan[d].rid)):[];
+    const cl=cookList().filter(e=>!tr||e.r.id!==tr.id);const top=!tr&&cl.shift();
     v.innerHTML=`${renderTimersHTML()}${tr?`<div class="card todaycard">${phHTML(tr,'',60)}<div class="b"><span class="muted small" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em">Heute</span><h2>${esc(tr.title)}</h2>${pills(tr)}<button class="btn primary big" style="margin-top:16px" data-act="cook-start" data-id="${esc(tr.id)}">${ic('player-play',24)}Kochen starten</button><div class="row" style="margin-top:10px"><button class="btn ghost" data-act="open-recipe" data-id="${esc(tr.id)}">Rezept ansehen</button><button class="btn ${isCooked(tr.id,t)?'done':''}" data-act="cooked-today" data-id="${esc(tr.id)}">${ic(isCooked(tr.id,t)?'circle-check':'check',20,2.4)}${isCooked(tr.id,t)?'Heute ✓':'Heute gekocht'}</button></div></div></div>`
-      :`<div class="empty">${ic('chef-hat',56,1.6)}<h3>Heute ist nichts geplant</h3><p>Such dir was aus dem Buch oder plane die Woche.</p><button class="btn primary" data-act="goto" data-v="week">${ic('calendar-week',20)}Zur Woche</button><button class="btn" data-act="goto" data-v="book">${ic('book-2',20)}Kochbuch</button></div>`}
+      :top?`<div class="card todaycard">${phHTML(top.r,'',60)}<div class="b"><span class="muted small" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em">Von der Einkaufsliste · ${esc(top.list)}</span><h2>${esc(top.r.title)}</h2>${pills(top.r)}<button class="btn primary big" style="margin-top:16px" data-act="cook-start" data-id="${esc(top.r.id)}" data-srv="${top.srv}">${ic('player-play',24)}Kochen starten</button><div class="row" style="margin-top:10px"><button class="btn ghost" data-act="open-recipe" data-id="${esc(top.r.id)}">Rezept ansehen</button><button class="btn" data-act="cooked-today" data-id="${esc(top.r.id)}">${ic('check',20,2.4)}Heute gekocht</button></div></div></div>`
+      :`<div class="empty">${ic('chef-hat',56,1.6)}<h3>Nichts zum Kochen auf der Liste</h3><p>Leg im Rezept über „Einkauf“ etwas auf die Einkaufsliste – dann steht es hier zum Kochen bereit.</p><button class="btn primary" data-act="goto" data-v="book">${ic('book-2',20)}Kochbuch</button><button class="btn" data-act="goto" data-v="shop">${ic('shopping-cart',20)}Einkauf</button></div>`}
+      ${cl.length?`<div class="sec">Auch auf der Einkaufsliste</div>${cl.map(e=>`<div class="mini cookrow"><button class="t" data-act="open-recipe" data-id="${esc(e.r.id)}">${phHTML(e.r,'',20)}<span style="min-width:0"><b style="display:block">${esc(e.r.title)}</b><small class="muted">${esc(e.list)} · ${e.srv} Portionen</small></span></button><button class="btn primary" data-act="cook-start" data-id="${esc(e.r.id)}" data-srv="${e.srv}" aria-label="Kochen starten">${ic('player-play',20)}Los</button></div>`).join('')}`:''}
       ${rest.length?`<div class="sec">Diese Woche noch</div>${rest.map(d=>{const x=R(S.plan[d].rid);return `<button class="mini" data-act="open-recipe" data-id="${esc(x.id)}">${phHTML(x,'',20)}<span class="t">${esc(x.title)}<small>${cap(dayLong(d))}</small></span>${ic('chevron-right',20)}</button>`}).join('')}`:''}
       <button class="btn ghost wide" style="margin-top:14px" data-act="cal-open">${ic('calendar',20)}Was haben wir gekocht?</button>`;
     return;}
@@ -3757,7 +3774,17 @@ function alarm(t){let n=0;clearInterval(ringT);const go=()=>{beep();try{navigato
 /* Vorlauf-Hauptordner (Struktur 1, gemeinsam mit Planer, Mail, Zentrale):
    <Hauptordner>/vorlauf.json · <Hauptordner>/Kochbuch/ (rezepte.json, einkauf.json, essensplan.json, fotos/, sicherung/) */
 const VORLAUF_STRUKTUR=1;
-const Cloud={kbName:'Kochbuch',ro:false,
+/* Abgleich-Regeln (Anker\VORLAUF-ICONS\abgleich-regeln.md, Ticket #47): Netzfehler bis zu 3× wiederholen (nach 2 s, 8 s, 30 s),
+   nur bei Änderung laden (ETag + If-None-Match, in der Web-App pCloud-Prüfsumme per stat), nur mit If-Match schreiben,
+   seltener abfragen (höchstens alle 60 s), Zufallsversatz 0–20 s beim Start/Fortsetzen, ruhige Anzeige mit letztem Abgleich. */
+const NETZ_RE=/Verbindung fehlgeschlagen|failed to connect|failed to fetch|networkerror|network request failed|load failed|timeout|timed out|unable to resolve|connection (reset|refused|abort)|software caused|unexpected end of stream|Server meldet Fehler 5\d\d|Vermittler 5\d\d|pCloud-Download 5\d\d|Antwort konnte nicht gelesen/i;
+const netzFehler=e=>NETZ_RE.test(String((e&&e.message)||e||''));
+let RETRY_MS=[2000,8000,30000];
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function nochmal(fn){for(let i=0;;i++){try{return await fn()}catch(e){if(i>=RETRY_MS.length||!netzFehler(e)) throw e;
+  if(syncing){syncState='wait';setSyncIcon()}await pause(RETRY_MS[i]);if(syncing){syncState='busy';setSyncIcon()}}}}
+const ETAG={},PCH={};let ifMatchAus=false;   // pro Datei zuletzt gesehener Stand {tag|hash,txt}; ifMatchAus = Server lehnt If-Match dauernd ab
+const Cloud={kbName:'Kochbuch',ro:false,stat:{n304:0,n412:0,k412:''},
   get root(){const l=normLoc(S.set.dav.loc);return (l?l+'/':'')+HAUPTORDNER},
   /* frühere Orte (zum einmaligen Umzug und für fehlende Fotos): 1.1/1.2 „<Speicherort>/Vorlauf/Kochbuch“, 1.0 „Schreikoch“ */
   get oldDirs(){const l=normLoc(S.set.dav.loc);const v=S.set.vstruct||{};
@@ -3767,19 +3794,29 @@ const Cloud={kbName:'Kochbuch',ro:false,
   ready(){const d=S.set.dav;return this.isApi()?!!d.auth:!!(this.base()&&d.user)},
   base(){const d=S.set.dav;let b=d.server==='pcloud-us'?'https://webdav.pcloud.com/':d.server==='custom'?(d.url||'').trim():'https://ewebdav.pcloud.com/';if(b&&!b.endsWith('/')) b+='/';return b},
   url(path){return this.base()+path.split('/').map(encodeURIComponent).join('/')},
-  async dav(method,path,o={}){const d=S.set.dav,url=this.url(path);
+  dav(method,path,o={}){return nochmal(async()=>{const r=await this.dav0(method,path,o);if(r.status>=500) throw new Error('Server meldet Fehler '+r.status);return r})},
+  async dav0(method,path,o={}){const d=S.set.dav,url=this.url(path);
     if(NATIVE) return K('webdav',{method,url,user:d.user,pass:d.pass,...o});
     const h={};if(d.user) h.Authorization='Basic '+btoa(unescape(encodeURIComponent(d.user+':'+d.pass)));
+    if(o.ifNoneMatch&&method==='GET') h['If-None-Match']=o.ifNoneMatch;if(o.ifMatch&&method==='PUT') h['If-Match']=o.ifMatch;
     let body;if(method==='PUT'){if(o.blob) body=o.blob;else {body=o.body;h['Content-Type']='application/json; charset=utf-8'}}
-    const r=await fetch(url,{method,headers:h,body,cache:'no-store'});const res={status:r.status,body:''};
+    const r=await fetch(url,{method,headers:h,body,cache:'no-store'});const res={status:r.status,body:'',etag:r.headers.get('ETag')||''};
     if(method==='GET'&&r.ok){if(o.asBlob) res.blob=await r.blob();else res.body=await r.text()}return res},
-  chk(r){if(r.status===401||r.status===403) throw new Error('Benutzer oder Passwort falsch');if(r.status>=300&&r.status!==404&&r.status!==405) throw new Error('Server meldet Fehler '+r.status);return r},
-  async get(path){if(this.isApi()) return PC.getText(path);const r=this.chk(await this.dav('GET',path));return r.status===404?null:r.body},
+  chk(r){if(r.status===401||r.status===403) throw new Error('Benutzer oder Passwort falsch');if(r.status>=300&&![304,404,405,412].includes(r.status)) throw new Error('Server meldet Fehler '+r.status);return r},
+  async get(path){if(this.isApi()) return PC.getTextNeu(path);const c=ETAG[path];
+    const r=this.chk(await this.dav('GET',path,c?{ifNoneMatch:c.tag}:{}));
+    if(r.status===304){if(c){this.stat.n304++;return c.txt}delete ETAG[path];return this.get(path)}
+    if(r.status===404){delete ETAG[path];return null}
+    if(r.etag) ETAG[path]={tag:r.etag,txt:r.body};else delete ETAG[path];return r.body},
   /* Vorkochen schreibt nur in <Hauptordner>/Kochbuch/… – nie Tresor, Zentrale, Planer usw. vorlauf.json nur in der eigenen Cloud (anlegen). */
   schreibOk(path){const n=x=>String(x).replace(/^\/+|\/+$/g,'');const p=n(path);
     if(p.startsWith(n(this.dir)+'/')) return true;
     return p===n(this.root)+'/vorlauf.json'&&!S.set.dav.hh},
-  async put(path,text){if(!this.schreibOk(path)) throw new Error('Vorkochen schreibt nur in den Kochbuch-Ordner');if(this.isApi()) return PC.putBlob(path,new Blob([text],{type:'application/json'}));this.chk(await this.dav('PUT',path,{body:text}))},
+  async put(path,text){if(!this.schreibOk(path)) throw new Error('Vorkochen schreibt nur in den Kochbuch-Ordner');if(this.isApi()){const h=await PC.putBlob(path,new Blob([text],{type:'application/json'}));if(h) PCH[path]={hash:h,txt:text};else delete PCH[path];return}
+    const c=ETAG[path];const r=await this.dav('PUT',path,{body:text,...(c&&!ifMatchAus&&!/^W\//.test(c.tag)?{ifMatch:c.tag}:{})});
+    if(r.status===412){delete ETAG[path];this.stat.n412++;if(this.stat.k412===path) ifMatchAus=true;this.stat.k412=path;
+      const e=new Error('Datei wurde gerade woanders geändert');e.konflikt=true;throw e}
+    this.chk(r);this.stat.k412='';if(r.etag) ETAG[path]={tag:r.etag,txt:text};else delete ETAG[path]},
   async mkdir(path){const n=x=>String(x).replace(/^\/+|\/+$/g,'');const p=n(path),R=n(this.root);
     if(!(R===p||R.startsWith(p+'/')||(p.startsWith(R+'/')&&!S.set.dav.hh)||p.startsWith(n(this.dir)+'/')||p===n(this.dir))) throw new Error('Vorkochen legt nur den Kochbuch-Ordner an');
     if(this.isApi()) return PC.mkdir(path);this.chk(await this.dav('MKCOL',path+'/'))},
@@ -3795,7 +3832,8 @@ const PCLOUD_CLIENT_ID='UMNk3TeoCLS';
 /* Vorkochen-Vermittler (tools/vermittler/worker.js bei Cloudflare): lädt Dateien für die Web-App */
 const VERMITTLER='https://vorkochen-vermittler.ch-s-schreier.workers.dev/';
 const PC={host(){return S.set.dav.server==='pcloud-us'?'https://api.pcloud.com':'https://eapi.pcloud.com'},
-  async call(m,params,form){if(S.set.dav.oauth&&params.auth){params={...params,access_token:params.auth};delete params.auth}const r=await fetch(this.host()+'/'+m+(form?'?'+new URLSearchParams(params):''),{method:'POST',body:form||new URLSearchParams(params)});const j=await r.json();
+  call(m,params,form){return nochmal(()=>this.call0(m,params,form))},
+  async call0(m,params,form){if(S.set.dav.oauth&&params.auth){params={...params,access_token:params.auth};delete params.auth}const r=await fetch(this.host()+'/'+m+(form?'?'+new URLSearchParams(params):''),{method:'POST',body:form||new URLSearchParams(params)});if(r.status>=500) throw new Error('Server meldet Fehler '+r.status);const j=await r.json();
     if(j.result===1000||j.result===2000||j.result===2094){S.set.dav.auth='';save('settings');throw new Error('Bitte in den Einstellungen neu bei pCloud anmelden')}return j},
   async login(user,pass){for(const sv of [...new Set([S.set.dav.server,'pcloud-eu','pcloud-us'])]){if(sv==='custom') continue;S.set.dav.server=sv;
       const r=await fetch(this.host()+'/userinfo',{method:'POST',body:new URLSearchParams({getauth:1,logout:1,username:user,password:pass})});let j=await r.json();
@@ -3819,7 +3857,8 @@ const PC={host(){return S.set.dav.server==='pcloud-us'?'https://api.pcloud.com':
     throw new Error(/code/i.test(j.error||'')||j.result===2064?'Der Code stimmt nicht – bitte nochmal':(j.error||'Bestätigung fehlgeschlagen'))},
   async tfaSms(t){const r=await fetch(this.host()+'/tfa_sendcodeviasms',{method:'POST',body:new URLSearchParams({token:t.token})});const j=await r.json();
     if(j.result) throw new Error(j.error||'SMS ging nicht');return true},
-  async getBlob(path){
+  getBlob(path){return nochmal(()=>this.getBlob0(path))},
+  async getBlob0(path){
     // Mit pCloud-Anmeldung (OAuth) über den Vorkochen-Vermittler: pCloud lässt Webseiten selbst nichts herunterladen (Fehler 7010)
     if(S.set.dav.oauth&&VERMITTLER){const r=await fetch(VERMITTLER+'?'+new URLSearchParams({path:'/'+path,host:S.set.dav.server==='pcloud-us'?'us':'eu'}),{headers:{Authorization:'Bearer '+S.set.dav.auth},cache:'no-store'});
       if(r.headers.get('X-PC')){const j=await r.json();if([2002,2005,2009].includes(j.result)) return null;
@@ -3830,13 +3869,27 @@ const PC={host(){return S.set.dav.server==='pcloud-us'?'https://api.pcloud.com':
     if([2002,2005,2009].includes(j.result)) return null;if(j.result) throw new Error('pCloud: '+(j.error||j.result));
     const r=await fetch('https://'+j.hosts[0]+j.path,{cache:'no-store'});if(!r.ok) throw new Error('pCloud-Download '+r.status);return r.blob()},
   async getText(path){const b=await this.getBlob(path);return b?b.text():null},
+  /* nur bei Änderung laden: erst die Prüfsumme (stat, klein), Datei nur holen, wenn sie sich geändert hat */
+  async getTextNeu(path){const j=await this.call('stat',{auth:S.set.dav.auth,path:'/'+path});
+    if([2002,2005,2009].includes(j.result)){delete PCH[path];return null}
+    const h=!j.result&&j.metadata&&j.metadata.hash,c=PCH[path];
+    if(h&&c&&c.hash===h){Cloud.stat.n304++;return c.txt}
+    const t=await this.getText(path);if(h&&t!=null) PCH[path]={hash:h,txt:t};else delete PCH[path];return t},
   async putBlob(path,blob){const i=path.lastIndexOf('/');const fd=new FormData();fd.append('file',blob,path.slice(i+1));
-    const j=await this.call('uploadfile',{auth:S.set.dav.auth,path:'/'+path.slice(0,i),filename:path.slice(i+1),nopartial:1},fd);if(j.result) throw new Error('pCloud: '+(j.error||j.result))},
+    const j=await this.call('uploadfile',{auth:S.set.dav.auth,path:'/'+path.slice(0,i),filename:path.slice(i+1),nopartial:1},fd);if(j.result) throw new Error('pCloud: '+(j.error||j.result));return j.metadata&&j.metadata[0]&&j.metadata[0].hash},
   async mkdir(path){const j=await this.call('createfolderifnotexists',{auth:S.set.dav.auth,path:'/'+path});if(j.result) throw new Error('pCloud: '+(j.error||j.result))}};
 
-let syncing=false,syncPending=false,syncWaiters=[],dirsOk=false,syncTimer=null,syncState='off',needFull=false;
+let syncing=false,syncPending=false,syncWaiters=[],dirsOk=false,syncTimer=null,syncState='off',needFull=false,letzterVersuch=0,netzN=0,baldT=null;
+/* Nach Netzfehler später von selbst nochmal (1, 3, 10, dann alle 15 Min, plus Zufall) */
+function planeNochmal(){const ms=[60e3,180e3,600e3,900e3][Math.min(netzN++,3)];clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync('retry'),ms+Math.random()*20e3)}
+/* Beim Start/Fortsetzen: 0–20 s Zufallsversatz, damit nicht alle Vorlauf-Apps gleichzeitig fragen; nicht öfter als alle 60 s */
+function syncBald(why,max=20000){if(Date.now()-letzterVersuch<60000) return;clearTimeout(baldT);baldT=setTimeout(()=>sync(why),Math.random()*max)}
+const uhr=t=>{const d=new Date(t);return (ymd(d)===today()?'heute ':ymd(d)===yesterday()?'gestern ':d.getDate()+'.'+(d.getMonth()+1)+'. ')+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function syncText(){const s=S.set;if(!s.syncErr) return 'Zuletzt abgeglichen '+(s.lastSync?uhr(s.lastSync):'noch nie');
+  if(s.syncNet) return 'Abgleich pausiert, versucht es gleich wieder'+(s.lastSync?' · zuletzt '+uhr(s.lastSync):'');
+  return 'Klemmt: '+s.syncErr}
 /* Zwei Dateien: rezepte.json (groß, selten) und einkauf.json (klein: Plan, Häkchen, eigene Einträge – für den 15-s-Abgleich) */
-function dirty(ms=4000,full=true){if(full) needFull=true;clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(needFull?'change':'live'),ms)}
+function dirty(ms=5000,full=true){if(full) needFull=true;clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(needFull?'change':'live'),ms)}
 // gekocht.json: eigene Datei, damit ältere App-Versionen die Einträge beim Schreiben von einkauf.json nicht verlieren
 const PARTS=[['rezepte.json',['recipes']],['einkauf.json',['plan','checks','own']],['gekocht.json',['cooked']],['listen.json',['lists','rx']],['haushalt.json',['profile']]];
 const localMap=k=>k==='profile'?S.hh.profile:k==='recipes'?S.recipes:k==='plan'?S.plan:k==='checks'?S.shop.checks:k==='cooked'?S.cooked:k==='lists'?S.shop.lists:k==='rx'?S.shop.rx:S.shop.own;
@@ -3849,12 +3902,12 @@ function mergeMap(loc,rem){let toLocal=false,toRemote=false;rem=rem||{};
 function mergeAll(rem){const res=[mergeMap(S.hh.profile,rem.profile),mergeMap(S.pf,rem.profilDaten),mergeMap(S.cooked,rem.cooked),mergeMap(S.recipes,rem.recipes),mergeMap(S.plan,rem.plan),mergeMap(S.shop.checks,rem.checks),mergeMap(S.shop.own,rem.own),mergeMap(S.shop.lists,rem.lists),mergeMap(S.shop.rx,rem.rx)];
   return {local:res.some(x=>x[0]),remote:res.some(x=>x[1])}}
 function setSyncIcon(){const b=$('#syncBtn');const st=!Cloud.ready()?'off':syncState;
-  b.className='iconbtn syncbtn '+st;b.innerHTML=ic(st==='busy'?'refresh':st==='off'||st==='err'?'cloud-off':'cloud',24);
-  b.setAttribute('aria-label',st==='off'?'Abgleich einrichten':st==='err'?'Abgleich klemmt':'Jetzt abgleichen');renderShopSync()}
+  b.className='iconbtn syncbtn '+st;b.innerHTML=ic(st==='busy'?'refresh':st==='off'||st==='err'?'cloud-off':'cloud',24);b.title=Cloud.ready()?syncText():'';
+  b.setAttribute('aria-label',st==='off'?'Abgleich einrichten':st==='err'?'Abgleich klemmt':st==='wait'?'Abgleich pausiert':'Jetzt abgleichen');renderShopSync()}
 async function sync(why){
   if(!Cloud.ready()){syncState='off';setSyncIcon();return false}
   if(syncing){syncPending=true;return new Promise(r=>syncWaiters.push(r))}   // läuft schon: auf den nächsten Durchgang warten
-  syncing=true;syncState='busy';setSyncIcon();clearTimeout(syncTimer);
+  syncing=true;syncState='busy';setSyncIcon();clearTimeout(syncTimer);letzterVersuch=Date.now();
   try{
     if(!dirsOk){await ensureStructure();dirsOk=true}
     if(!Cloud.ro) await migrateOnce();
@@ -3877,9 +3930,10 @@ async function sync(why){
     if(live&&m.local&&Object.values(S.plan).some(p=>p.rid&&!S.recipes[p.rid])) setTimeout(()=>dirty(200,true),0);
     let ph=false;if(!live){ph=await syncPhotos();
       const day=today();if(S.set.lastBackupDay!==day){await Cloud.put(D+'/sicherung/schreikoch-'+day+'.json',JSON.stringify(dataPack()));S.set.lastBackupDay=day}}
-    S.set.lastSync=Date.now();S.set.syncErr='';save('settings');syncState='ok';
+    S.set.lastSync=Date.now();S.set.syncErr='';S.set.syncNet=false;netzN=0;save('settings');syncState='ok';
     if(m.local||ph){renderAll();renderMe()}return true
-  }catch(e){S.set.syncErr=(e&&e.message)||String(e);save('settings');syncState='err';return false}
+  }catch(e){if(e&&e.konflikt){syncPending=true;return new Promise(r=>syncWaiters.push(r))}   // gerade woanders geschrieben: neu laden, mischen, nochmal
+    S.set.syncErr=(e&&e.message)||String(e);S.set.syncNet=netzFehler(e);save('settings');syncState=S.set.syncNet?'wait':'err';if(S.set.syncNet) planeNochmal();return false}
   finally{syncing=false;setSyncIcon();if(profAsk&&!syncPending){profAsk=false;setTimeout(profilePrompt,300)}if(syncPending){syncPending=false;const w=syncWaiters.splice(0);setTimeout(()=>sync('pending').then(r=>w.forEach(f=>f(r))),400)}}}
 /* Ordner anlegen und vorlauf.json lesen; fehlt sie, anlegen – eine vorhandene nie überschreiben */
 async function mkdirs(path){let acc='';for(const seg of path.split('/').filter(Boolean)){acc=acc?acc+'/'+seg:seg;await Cloud.mkdir(acc)}}
@@ -4029,7 +4083,8 @@ function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=
   <div class="card portrow" style="margin-bottom:12px"><div class="t"><b>Wir sind</b><span>Standard für Portionen und Einkauf</span></div><div class="stepper"><button data-act="persons" data-v="-1" aria-label="weniger">${ic('minus',20,2.6)}</button><b>${S.set.persons}</b><button data-act="persons" data-v="1" aria-label="mehr">${ic('plus',20,2.6)}</button></div></div>
   ${fold('me','user','Ich & Haushalt',esc(meSub()),'<div id="meBox"></div>')}
   ${fold('import','download','Rezepte holen',allR().filter(r=>r.id.startsWith('il-')).length+' von Immer lecker essen','<div id="impBox"></div>')}
-  ${fold('sync',Cloud.ready()?'cloud':'cloud-off','Abgleich mit pCloud',Cloud.ready()?(S.set.syncErr?'Klemmt: '+esc(S.set.syncErr):'Zuletzt '+ago(S.set.lastSync)):'Noch nicht eingerichtet',`
+  ${fold('sync',Cloud.ready()?'cloud':'cloud-off','Abgleich mit pCloud',Cloud.ready()?esc(syncText()):'Noch nicht eingerichtet',`
+    ${Cloud.ready()&&S.set.syncErr?`<details class="errdet"><summary>Fehlerdetail</summary><p class="small muted">${esc(S.set.syncErr)}</p></details>`:''}
     <p class="hint" style="margin:0 0 12px">Beide Handys nutzen denselben Ordner. Pro Eintrag gewinnt die neuere Änderung.</p>
     ${S.set.vstruct&&S.set.vstruct.migMsg?`<p class="card pad small" style="margin:0 0 12px;display:flex;gap:10px;align-items:flex-start">${ic('check',18,2.4)}<span>${esc(S.set.vstruct.migMsg)}</span></p>`:''}
     <label class="field"><span>Speicherort</span><input id="davLoc" value="${esc(S.set.dav.loc||'')}" placeholder="leer = ganz oben, z. B. Automatisch" autocapitalize="off" autocorrect="off"><p class="hint">Ergibt: <b id="davLocOut">${esc(Cloud.root)}</b> – den Ordner „Vorlauf-Hauptordner“ legt die App selbst an, gemeinsam mit den anderen Vorlauf-Apps. Vorkochen speichert in „${esc(Cloud.dir)}“. Auf beiden Handys gleich eintragen.</p></label>
@@ -4079,7 +4134,7 @@ function pcOauthReturn(){if(!/access_token=/.test(location.hash)) return false;c
   if(st&&h.get('state')!==st){toast('pCloud-Anmeldung abgelehnt (falscher Rückweg)',{ms:4500});return false}
   Object.assign(S.set.dav,{auth:h.get('access_token'),oauth:true,pass:'',hh:false,server:/^api\./.test(h.get('hostname')||'')||h.get('locationid')==='1'?'pcloud-us':'pcloud-eu',user:S.set.dav.user||'pCloud-Konto'});
   save('settings');return true}
-async function davConnected(){dirsOk=false;const ok=await sync('setup');renderSettings();toast(ok?'Verbunden – Abgleich läuft':'Abgleich ging nicht: '+S.set.syncErr,{ms:4500})}
+async function davConnected(){dirsOk=false;const ok=await sync('setup');renderSettings();toast(ok?'Verbunden – Abgleich läuft':syncText(),{ms:4500})}
 /* pCloud mit Zwei-Faktor-Schutz: Bestätigungscode abfragen */
 function openTfa(t){
   openSheet(`<h2>Bestätigungscode</h2><p class="sub">${t.token?'Dein pCloud-Konto ist zusätzlich geschützt. Gib den 6-stelligen Code aus deiner Authenticator-App oder SMS ein.':'pCloud kennt dieses Gerät noch nicht und will einen Code. Schau in dein E-Mail-Postfach (auch im Spam), ob pCloud dir einen geschickt hat, und tipp ihn hier ein.'}</p>
@@ -4102,7 +4157,7 @@ const ACT={
   'widget-pin':async b=>{try{const r=await K('widgetAnheften',{art:b.dataset.v});if(!r||!r.ok) toast('Geht hier nicht: lange auf den Startbildschirm drücken → Widgets → Vorkochen',{ms:5000})}catch(e){toast('Geht hier nicht: lange auf den Startbildschirm drücken → Widgets → Vorkochen',{ms:5000})}},
   'goto-cook':()=>setView('cook'),
   'open-settings':()=>openSettings(),
-  'sync-now':async()=>{if(!Cloud.ready()){openSettings();const f=$('#p-settings details[data-f=sync]');if(f) f.open=true;return}const ok=await sync('button');toast(ok?'Abgeglichen':'Abgleich ging nicht: '+S.set.syncErr,{ms:ok?2000:4500});if(pages.includes('settings')) renderSettings()},
+  'sync-now':async()=>{if(!Cloud.ready()){openSettings();const f=$('#p-settings details[data-f=sync]');if(f) f.open=true;return}const ok=await sync('button');toast(ok?'Abgeglichen':syncText(),{ms:ok?2000:4500});if(pages.includes('settings')) renderSettings()},
   'page-back':()=>closePage(),
   'sheet-close':()=>closeSheet(),
   'disc-filter':b=>{discFilter=b.dataset.v;renderDiscover()},
@@ -4140,7 +4195,7 @@ const ACT={
   'rate':b=>{const r=R(det.id);const v=+b.dataset.v;r.rating=r.rating===v?0:v;if(r.rating&&!r.own) r.fav=true;putRecipe(r);renderDetail()},
   'srv':b=>{det.srv=Math.max(1,Math.min(20,det.srv+ +b.dataset.v));renderDetail()},
   'open-src':()=>{const u=R(det.id).src;if(NATIVE) K('openUrl',{url:u}).catch(()=>{});else window.open(u,'_blank','noopener')},
-  'cook-start':b=>startCook(b.dataset.id,pages.includes('detail')&&det.id===b.dataset.id?det.srv:0),
+  'cook-start':b=>startCook(b.dataset.id,+b.dataset.srv||(pages.includes('detail')&&det.id===b.dataset.id?det.srv:0)),
   'plan-add':b=>openPlanAdd(b.dataset.id),
   'plan-day':b=>{setPlan(b.dataset.d,b.dataset.id);closeSheet();toast('Eingeplant für '+dayLong(b.dataset.d))},
   'ed-eff':b=>{ed.effort=b.dataset.v;$$('#edEff button').forEach(x=>x.classList.toggle('on',x===b))},
@@ -4251,7 +4306,7 @@ async function checkWidget(){if(!NATIVE||IOS) return;let r;try{r=await K('widget
   if(r.ziel==='week'||r.ziel==='shop'){if(sheetEl) closeSheet(true);while(pages.length) closePage();setView(r.ziel)}}
 
 /* ================= Start ================= */
-async function boot(){applyTheme();applyTextScale();const oauthBack=!NATIVE&&pcOauthReturn();if(oauthBack) setTimeout(async()=>{try{const j=await PC.call('userinfo',{auth:S.set.dav.auth});if(j.email){S.set.dav.user=j.email;save('settings')}}catch(e){}davConnected()},800);
+async function boot(){if(!S.set.ohneWoche){S.set.ohneWoche=1;S.set.navHide=[...new Set([...(S.set.navHide||[]),'week'])];save('settings')}applyTheme();applyTextScale();const oauthBack=!NATIVE&&pcOauthReturn();if(oauthBack) setTimeout(async()=>{try{const j=await PC.call('userinfo',{auth:S.set.dav.auth});if(j.email){S.set.dav.user=j.email;save('settings')}}catch(e){}davConnected()},800);
   if(typeof VORLAUF_LOGO_CSS==='string'){const st=document.createElement('style');st.textContent=VORLAUF_LOGO_CSS;document.head.appendChild(st)}
   // Glas-Optik (Vorlauf-Baustein): eigene Klassen eintragen; verschachtelte Karten nicht doppelt verglasen
   if(typeof vorlaufGlassCSS==='function'){const st=document.createElement('style');st.id='vl-glass-css';
@@ -4270,13 +4325,13 @@ async function boot(){applyTheme();applyTextScale();const oauthBack=!NATIVE&&pcO
   try{await Photos.init()}catch(e){}
   renderNav();initNavPress();setView(zielNachBoot||(cook&&R(cook.rid)?'cook':firstView()));bootFertig=true;setSyncIcon();
   setInterval(timerTick,500);
-  setInterval(()=>{if(curView==='shop'&&!document.hidden&&!pages.length) sync('live')},15000);
-  document.addEventListener('visibilitychange',()=>{updateAwake();if(!document.hidden){checkWidget().finally(()=>sync('resume'));timerTick()}});
-  setTimeout(()=>sync('start'),700);
+  setInterval(()=>{if(curView==='shop'&&!document.hidden&&!pages.length&&Date.now()-letzterVersuch>=60000) sync('live')},15000);
+  document.addEventListener('visibilitychange',()=>{updateAwake();if(!document.hidden){checkWidget().finally(()=>syncBald('resume'));timerTick()}});
+  setTimeout(()=>sync('start'),700+Math.random()*20000);
   if(!NATIVE&&/[#&]vk=/.test(location.hash)){const o=parseJoin(location.hash);history.replaceState(null,'',location.pathname+location.search);store('onb',1);setTimeout(()=>applyJoin(o),900)} else profileStart();lokalStand();checkWidget();setTimeout(()=>checkShared(),300);setTimeout(fetchMissingPhotos,5000);
   if(!NATIVE&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&window.__PWA) navigator.serviceWorker.register('sw.js').catch(()=>{});}
 /* Für den automatischen Test */
-window.KB={holi,discPool,resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
+window.KB={cookList,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
 /* Mitwachsen auch dort, wo field-sizing fehlt (ältere iPhones); einzeilige Felder: Enter = fertig statt neue Zeile */
 const autoGrow=t=>{if(!t||t.tagName!=='TEXTAREA') return;if(CSS.supports&&CSS.supports('field-sizing','content')) return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
 document.addEventListener('input',e=>autoGrow(e.target));
