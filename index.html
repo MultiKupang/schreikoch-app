@@ -58,6 +58,8 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.015em;margin:0}
 .wm-n{display:flex;flex-direction:column;line-height:1}
 .wm-by{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-top:3px}
 .wm-t{font-family:var(--font-display);font-weight:800;font-size:25px;letter-spacing:-.03em;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mkbox{width:38px;height:38px;display:grid;place-items:center;flex:none}.mkbox svg{display:block}
+.mkpick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}.mkpick span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted);gap:2px}
 .iconbtn{width:46px;height:46px;border-radius:15px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink);flex:none}
 .iconbtn:active{background:var(--primary-soft)}
 .iconbtn.sm{width:40px;height:40px;border-radius:13px}
@@ -399,6 +401,7 @@ textarea{field-sizing:content;overflow:hidden}
   <header class="appbar">
     <h1 id="abTitle"></h1>
     <button class="iconbtn mebtn" id="meBtn" data-act="who" aria-label="Wer bist du?" hidden></button>
+    <span class="mkbox" id="mkBox" aria-hidden="true"></span>
     <button class="iconbtn syncbtn" id="syncBtn" data-act="sync-now" aria-label="Abgleichen"></button>
     <button class="iconbtn" data-act="open-settings" aria-label="Einstellungen" id="setBtn"></button>
   </header>
@@ -2927,7 +2930,7 @@ var qrcode = function() {
    Daten: localStorage "kb:*". Fotos: APK als Dateien, Web in IndexedDB.
    ============================================================ */
 const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","history":"<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","login":"<path d=\"M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\" /> <path d=\"M21 12h-13l3 -3\" /> <path d=\"M11 15l-3 -3\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","qrcode":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","shopping-cart-plus":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M12.5 17h-6.5v-14h-2\" /> <path d=\"M6 5l14 1l-.86 6.017m-2.64 .983h-10.5\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","thumb-down":"<path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","user-cog":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h2.5\" /> <path d=\"M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M19.001 15.5v1.5\" /> <path d=\"M19.001 21v1.5\" /> <path d=\"M22.032 17.25l-1.299 .75\" /> <path d=\"M17.27 20l-1.3 .75\" /> <path d=\"M15.97 17.25l1.3 .75\" /> <path d=\"M20.733 20l1.3 .75\" />","user-plus":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
-const APP_VERSION="3.14 (35)";
+const APP_VERSION="3.15 (36)";
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const K=(m,o)=>window.Capacitor.nativePromise('Koch',m,o||{});
 const IOS=NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios';
@@ -3363,7 +3366,7 @@ function fly(el,kind){if(!el||el.dataset.gone) return;el.dataset.gone='1';const 
   el.style.transition='transform .32s ease-in';el.style.transform=kind==='want'?`translate(${w*1.3}px,-30px) rotate(24deg)`:kind==='nope'?`translate(${-w*1.3}px,-30px) rotate(-24deg)`:`translate(0,${innerHeight}px) rotate(-6deg)`;
   setStamp(el,kind==='want'?'like':'nope',1);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}setTimeout(()=>swipeCommit(el.dataset.id,kind),280)}
 function swipeCommit(id,kind){const r=R(id);if(!r) return;const prev={swipe:r.swipe,swipeAt:r.swipeAt,fav:r.fav};let msg;r.swipeAt=Date.now();
-  if(kind==='want'){r.swipe='want';msg='Auf „Will ich kochen“ (Kochbuch)'}
+  if(kind==='want'){r.swipe='want';msg='Auf „Will ich kochen“ (Kochbuch)';mkZeig('freut')}
   else if(kind==='bad'){r.swipe='shame';msg='Ins Archiv der Schande – kommt nie mehr'}
   else {r.swipe='nope';const d=S.set.nopeDays;msg=d>0?'Weggewischt – kommt in '+d+' Tagen wieder':'Weggewischt'}
   putRecipe(r);lastSwipe={id,prev};renderDiscover();toast(msg,{action:'Rückgängig',fn:undoSwipe})}
@@ -3431,7 +3434,7 @@ function renderDetail(){const el=$('#p-detail');const r=R(det.id);if(!r){if(page
   <div class="links">${r.src?`<button class="btn ghost" data-act="open-src">${ic('external-link',18)}Quelle</button>`:''}<button class="btn ghost" data-act="edit-recipe">${ic('pencil',18)}Bearbeiten</button>${r.own?`<button class="btn ghost" data-act="del-recipe">${ic('trash',18)}Löschen</button>`:r.fav?`<button class="btn ghost" data-act="toggle-fav">${ic('heart',18)}Aus dem Buch</button>`:''}</div>
   </div></div>`;
   el.querySelector('.pbody').scrollTop=st;hydrate(el);
-  $('#noteTa').addEventListener('change',e=>{const x=R(det.id);if(!x) return;x.note=e.target.value.trim();putRecipe(x);e.target.closest('.note').classList.toggle('leer',!x.note);toast('Notiz gespeichert')});}
+  $('#noteTa').addEventListener('change',e=>{const x=R(det.id);if(!x) return;x.note=e.target.value.trim();putRecipe(x);mkZeig('tippt',1800);e.target.closest('.note').classList.toggle('leer',!x.note);toast('Notiz gespeichert')});}
 
 /* ================= Gekocht (nur bestätigte Einträge landen im Kalender) ================= */
 const ckId=(d,rid)=>d+'_'+rid;
@@ -3442,7 +3445,7 @@ const cookedOf=rid=>cookedList().filter(c=>c.rid===rid).map(c=>c.date).sort().re
 const fmtDay=d=>{const x=parseYmd(d);return x.getDate()+'. '+MN[x.getMonth()]+(x.getFullYear()!==new Date().getFullYear()?' '+x.getFullYear():'')};
 function agoDay(d){const n=Math.round((parseYmd(today())-parseYmd(d))/864e5);
   return n<=0?'heute':n===1?'gestern':n<7?'vor '+n+' Tagen':n<14?'vor einer Woche':n<60?'vor '+Math.round(n/7)+' Wochen':n<730?'vor '+Math.round(n/30)+' Monaten':'vor '+Math.round(n/365)+' Jahren'}
-function setCooked(rid,d,on,quiet){S.cooked[ckId(d,rid)]=ckEntry(rid,d,on);save('cooked');renderAll();
+function setCooked(rid,d,on,quiet){S.cooked[ckId(d,rid)]=ckEntry(rid,d,on);save('cooked');renderAll();if(on&&!quiet) mkZeig('freut');
   if(!quiet) toast(on?(d===today()?'Als heute gekocht eingetragen':'Eingetragen: gekocht am '+fmtDay(d)):'Eintrag entfernt',{action:'Rückgängig',fn:()=>setCooked(rid,d,!on,true)});if(on&&!quiet) askAfterCook(rid)}
 function openCookedOther(rid){const max=today();
   openSheet(`<h2>Wann gekocht?</h2><p class="sub">${esc(R(rid).title)}</p>
@@ -3787,6 +3790,122 @@ function alarm(t){let n=0;clearInterval(ringT);const go=()=>{beep();try{navigato
 /* ================= Abgleich (pCloud) ================= */
 /* Vorlauf-Hauptordner (Struktur 1, gemeinsam mit Planer, Mail, Zentrale):
    <Hauptordner>/vorlauf.json · <Hauptordner>/Kochbuch/ (rezepte.json, einkauf.json, essensplan.json, fotos/, sicherung/) */
+/*@MASKOTTCHEN@*/
+/* Vorlauf-Maskottchen (#82) – gemeinsamer Baustein für alle Vorlauf-Apps. 1:1 einbetten (wie tresor.js), keine Abhängigkeiten.
+   Figuren: kiesel (Standard), pfeilchen, woelkchen, lotse. Zustände: ruhig, denkt, tippt, arbeitet, freut, schlaeft.
+   Nutzung:
+     VorlaufMaskottchen.css();                                  // einmal: Animations-CSS in <head> einfügen
+     el.innerHTML = VorlaufMaskottchen.svg('kiesel','denkt',48); // SVG-Text, optional 4. Parameter: zusätzliche CSS-Klasse
+     VorlaufMaskottchen.FIGUREN  → [{k,name,text}], VorlaufMaskottchen.STANDARD → 'kiesel'
+   Auswahl über alle Apps: <Wissen>/KI/einstellungen.json {v:1, maskottchen:"kiesel", stand:ms, von} (neuerer Stand gewinnt, PUT mit If-Match).
+   Bewegung: sanftes Atmen/Schweben, Blinzeln, Denkblasen, Tippen, Zahnrad, Hüpfen mit Stern, Schlaf-Zs. prefers-reduced-motion schaltet alles ab. */
+const VorlaufMaskottchen = (() => {
+  const FIGUREN = [
+    { k: 'kiesel', name: 'Kiesel', text: 'Runder, weicher Begleiter mit Pfeil-Schopf' },
+    { k: 'pfeilchen', name: 'Pfeilchen', text: 'Der Vorlauf-Pfeil als Figur' },
+    { k: 'woelkchen', name: 'Wölkchen', text: 'Leichtes Wolken-Wesen mit Pfeil-Schweif' },
+    { k: 'lotse', name: 'Lotse', text: 'Kleiner Helfer mit Visier und Pfeil auf der Brust' }
+  ];
+  const STANDARD = 'kiesel', ZUSTAENDE = ['ruhig', 'denkt', 'tippt', 'arbeitet', 'freut', 'schlaeft'];
+  let seq = 0;
+  const INK = '#13222B';
+  const EYES = (x1, x2, y, s, m) => {
+    if (m === 'schlaeft') return `<path d="M${x1 - s},${y} q${s},${s * .8} ${s * 2},0 M${x2 - s},${y} q${s},${s * .8} ${s * 2},0" stroke="${INK}" stroke-width="${s * .55}" fill="none" stroke-linecap="round"/>`;
+    if (m === 'freut') return `<path d="M${x1 - s},${y + s * .3} q${s},-${s * 1.3} ${s * 2},0 M${x2 - s},${y + s * .3} q${s},-${s * 1.3} ${s * 2},0" stroke="${INK}" stroke-width="${s * .55}" fill="none" stroke-linecap="round"/>`;
+    const dx = m === 'denkt' ? s * .35 : m === 'tippt' ? 0 : 0, dy = m === 'denkt' ? -s * .4 : m === 'tippt' || m === 'arbeitet' ? s * .3 : 0;
+    return `<g class="vmk-eyes"><ellipse cx="${x1}" cy="${y}" rx="${s}" ry="${s * 1.15}" fill="${INK}"/><ellipse cx="${x2}" cy="${y}" rx="${s}" ry="${s * 1.15}" fill="${INK}"/>
+      <circle cx="${x1 + s * .35 + dx}" cy="${y - s * .45 + dy}" r="${s * .38}" fill="#fff"/><circle cx="${x2 + s * .35 + dx}" cy="${y - s * .45 + dy}" r="${s * .38}" fill="#fff"/></g>`;
+  };
+  const EXTRA = (m, x, y) =>
+    m === 'denkt' ? `<g class="vmk-x vmk-dots" fill="#F2A04A"><circle cx="${x}" cy="${y}" r="3"/><circle cx="${x + 9}" cy="${y - 6}" r="4"/><circle cx="${x + 20}" cy="${y - 14}" r="5.5"/></g>`
+    : m === 'tippt' ? `<g class="vmk-x vmk-keys"><rect x="${x - 34}" y="${y}" width="68" height="14" rx="4" fill="#2B3A4C"/><g fill="#9FB3C8">${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${x - 30 + i * 10.5}" y="${y + 3}" width="8" height="3.5" rx="1"/><rect x="${x - 30 + i * 10.5}" y="${y + 8}" width="8" height="3.5" rx="1"/>`).join('')}</g></g>`
+    : m === 'arbeitet' ? `<g class="vmk-x vmk-gear" fill="none" stroke="#F2A04A" stroke-width="4" stroke-linecap="round"><circle cx="${x + 10}" cy="${y - 6}" r="7"/><path d="M${x + 10} ${y - 19}v4M${x + 10} ${y + 3}v4M${x - 3} ${y - 6}h4M${x + 19} ${y - 6}h4M${x + 1} ${y - 15}l3 3M${x + 16} ${y}l3 3M${x + 1} ${y + 3}l3 -3M${x + 16} ${y - 12}l3 -3"/></g>`
+    : m === 'schlaeft' ? `<g class="vmk-x vmk-zz" fill="#7CC4FF" font-weight="700" font-family="Segoe UI,system-ui,sans-serif"><text x="${x}" y="${y}" font-size="16">z</text><text x="${x + 11}" y="${y - 11}" font-size="12">z</text></g>`
+    : m === 'freut' ? `<g class="vmk-x vmk-star" fill="#F2A04A"><path d="M${x},${y} l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1z"/></g>` : '';
+  const F = {
+    pfeilchen: { vb: '0 0 160 140', svg: (m, id) => `<defs><linearGradient id="${id}a" x1="0" x2="1"><stop offset="0" stop-color="#7CC4FF"/><stop offset="1" stop-color="#F2A04A"/></linearGradient></defs>
+      <g class="vmk-body"><path d="M18,112 C48,112 58,70 80,62 C92,58 102,57 120,57" fill="none" stroke="url(#${id}a)" stroke-width="30" stroke-linecap="round"/>
+      <path d="M108,34 L134,57 L108,80" fill="none" stroke="#F2A04A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>${EYES(96, 116, 56, 4.6, m)}
+      ${m === 'freut' ? `<path d="M100,68 q8,7 16,0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>` : ''}</g>
+      ${EXTRA(m, m === 'tippt' ? 100 : 134, m === 'tippt' ? 100 : 22)}` },
+    kiesel: { vb: '0 0 160 150', svg: (m, id) => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD3FF"/><stop offset="1" stop-color="#5FA8F0"/></linearGradient></defs>
+      <g class="vmk-body"><g class="vmk-tuft"><path d="M74,30 C76,18 86,12 98,14" fill="none" stroke="#F2A04A" stroke-width="7" stroke-linecap="round"/>
+      <path d="M92,7 L100,14 L92,21" fill="none" stroke="#F2A04A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M80,30 C118,30 136,58 136,88 C136,118 112,132 80,132 C48,132 24,118 24,88 C24,58 42,30 80,30z" fill="url(#${id}a)"/>
+      <ellipse cx="58" cy="56" rx="14" ry="8" fill="#fff" opacity=".35"/>${EYES(64, 96, 82, 5.6, m)}
+      <ellipse cx="50" cy="98" rx="7" ry="4" fill="#FF9AA8" opacity=".55"/><ellipse cx="110" cy="98" rx="7" ry="4" fill="#FF9AA8" opacity=".55"/>
+      ${m === 'freut' ? `<path d="M70,100 q10,9 20,0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>` : m === 'schlaeft' ? '' : `<path d="M74,102 q6,3 12,0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}</g>
+      ${EXTRA(m, m === 'tippt' ? 80 : 128, m === 'tippt' ? 124 : 34)}` },
+    woelkchen: { vb: '0 0 170 140', svg: (m, id) => `<defs><radialGradient id="${id}a" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F7"/></radialGradient></defs>
+      <g class="vmk-body"><path d="M14,104 C30,104 36,96 44,90" fill="none" stroke="#7CC4FF" stroke-width="9" stroke-linecap="round"/>
+      <path d="M48,110 C30,110 26,92 38,84 C34,64 54,54 66,62 C72,42 100,40 108,58 C124,52 142,64 136,82 C150,88 146,110 128,110 Z" fill="url(#${id}a)" stroke="#C9D9EE" stroke-width="2"/>
+      <path d="M136,96 L156,96 M148,88 L157,96 L148,104" fill="none" stroke="#F2A04A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${EYES(80, 106, 84, 5, m)}
+      ${m === 'freut' ? `<path d="M84,96 q9,8 18,0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>` : ''}</g>
+      ${EXTRA(m, m === 'tippt' ? 92 : 132, m === 'tippt' ? 114 : 46)}` },
+    lotse: { vb: '0 0 160 160', svg: (m, id) => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC98A"/><stop offset="1" stop-color="#F2A04A"/></linearGradient></defs>
+      <g class="vmk-body"><line x1="80" y1="22" x2="80" y2="10" stroke="#9FB3C8" stroke-width="4" stroke-linecap="round"/><circle class="vmk-ant" cx="80" cy="9" r="6" fill="${m === 'denkt' || m === 'arbeitet' ? '#F2A04A' : '#7CC4FF'}"/>
+      <rect x="30" y="22" width="100" height="78" rx="34" fill="url(#${id}a)"/><rect x="42" y="40" width="76" height="42" rx="21" fill="${INK}"/>
+      ${m === 'schlaeft' ? '<path d="M58,62 q8,6 16,0 M86,62 q8,6 16,0" stroke="#7CC4FF" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+        : m === 'freut' ? '<path d="M58,64 q8,-10 16,0 M86,64 q8,-10 16,0" stroke="#7CC4FF" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+        : `<g class="vmk-eyes"><rect x="${m === 'denkt' ? 62 : 58}" y="${m === 'denkt' ? 52 : 54}" width="12" height="16" rx="6" fill="#7CC4FF"/><rect x="${m === 'denkt' ? 90 : 86}" y="${m === 'denkt' ? 52 : 54}" width="12" height="16" rx="6" fill="#7CC4FF"/></g>`}
+      <rect x="46" y="98" width="68" height="44" rx="20" fill="#1E4FA8"/>
+      <path d="M60,124 C68,124 70,114 78,112 C82,111 86,111 94,111 M89,106 L96,111 L89,116" fill="none" stroke="#F2A04A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      ${EXTRA(m, m === 'tippt' ? 80 : 122, m === 'tippt' ? 140 : 30)}` }
+  };
+  /** SVG-Text einer Figur in einem Zustand. Unbekannte Figur → Standard, unbekannter Zustand → ruhig. */
+  function svg(figur, zustand, size, cls) {
+    const k = F[figur] ? figur : STANDARD, m = ZUSTAENDE.includes(zustand) ? zustand : 'ruhig', w = size || 40, id = 'vmk' + (++seq);
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="vmk vmk-${k} vmk-${m}${cls ? ' ' + cls : ''}" width="${w}" height="${w}" viewBox="${F[k].vb}" aria-hidden="true">${F[k].svg(m, id)}</svg>`;
+  }
+  const CSS = `.vmk{display:inline-block;flex:none;overflow:visible}
+.vmk *{transform-box:fill-box;transform-origin:center}
+.vmk-ruhig .vmk-body{animation:vmkBreath 4.2s ease-in-out infinite}
+.vmk-ruhig .vmk-eyes,.vmk-tippt .vmk-eyes,.vmk-arbeitet .vmk-eyes{animation:vmkBlink 5s infinite}
+.vmk-denkt .vmk-body{animation:vmkTilt 2.4s ease-in-out infinite}
+.vmk-denkt .vmk-dots>*{animation:vmkDot 1.2s infinite}.vmk-denkt .vmk-dots>:nth-child(2){animation-delay:.2s}.vmk-denkt .vmk-dots>:nth-child(3){animation-delay:.4s}
+.vmk-tippt .vmk-body{animation:vmkNod .5s ease-in-out infinite alternate}
+.vmk-tippt .vmk-keys g>*{animation:vmkKey .45s infinite alternate}.vmk-tippt .vmk-keys g>:nth-child(3n){animation-delay:.15s}.vmk-tippt .vmk-keys g>:nth-child(3n+1){animation-delay:.3s}
+.vmk-arbeitet .vmk-body{animation:vmkBreath 1.6s ease-in-out infinite}.vmk-arbeitet .vmk-gear{animation:vmkSpin 2.4s linear infinite}
+.vmk-arbeitet .vmk-ant,.vmk-denkt .vmk-ant{animation:vmkGlow 1s ease-in-out infinite alternate}
+.vmk-freut .vmk-body{animation:vmkHop .7s ease-out 3}.vmk-freut .vmk-star{animation:vmkPop .9s ease-out both}
+.vmk-schlaeft .vmk-body{animation:vmkSleep 4.8s ease-in-out infinite}.vmk-schlaeft .vmk-zz>*{animation:vmkZ 3s ease-in-out infinite}.vmk-schlaeft .vmk-zz>:nth-child(2){animation-delay:1.2s}
+.vmk-kiesel.vmk-ruhig .vmk-tuft{animation:vmkSway 3.5s ease-in-out infinite;transform-origin:0% 100%}
+@keyframes vmkBreath{50%{transform:translateY(-1.5%) scale(1.015)}}
+@keyframes vmkBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes vmkTilt{50%{transform:rotate(-4deg)}}
+@keyframes vmkDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes vmkNod{to{transform:translateY(2%)}}
+@keyframes vmkKey{to{opacity:.35;transform:translateY(1px)}}
+@keyframes vmkSpin{to{transform:rotate(360deg)}}
+@keyframes vmkGlow{to{opacity:.45}}
+@keyframes vmkHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-12%) scale(1.03,.97)}}
+@keyframes vmkPop{0%{opacity:0;transform:scale(.2) rotate(-40deg)}60%{opacity:1;transform:scale(1.25) rotate(10deg)}100%{transform:scale(1)}}
+@keyframes vmkSleep{50%{transform:scale(1.025,.975) translateY(1%)}}
+@keyframes vmkZ{0%{opacity:0;transform:translate(0,4px)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+@keyframes vmkSway{50%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.vmk *{animation:none!important}}`;
+  function css() { if (typeof document === 'undefined' || document.getElementById('vmk-css')) return; const s = document.createElement('style'); s.id = 'vmk-css'; s.textContent = CSS; document.head.appendChild(s); }
+  return { FIGUREN, STANDARD, ZUSTAENDE, svg, css, CSS };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = VorlaufMaskottchen;
+/*@MASKOTTCHEN-ENDE@*/
+/* Maskottchen in Vorkochen (ab 3.15, #82, Anker\VORLAUF-ICONS\ki-seele-maskottchen.md). Vorkochen hat keine KI und keinen Chat:
+   keine Seele, kein Gedächtnis, kein „denkt“. Die Figur kommt aus <Hauptordner>/<Wissen>/KI/einstellungen.json (nur lesen,
+   Vorkochen schreibt nur in den Kochbuch-Ordner; im Haushalt einer fremden Cloud wird sie nicht gelesen), Standard Kiesel.
+   Zustände: arbeitet (Abgleich, Rezepte holen), freut (gekocht, „Will ich kochen“), tippt (Notiz/Rezept gespeichert),
+   schlaeft (nachts 23–6 Uhr, Vorkochen hat kein „Nicht stören“), sonst ruhig. */
+let mkKurz=null,mkKurzT=null,mkZuletzt='';
+const mkFigur=()=>{const k=S.set.maskottchen&&S.set.maskottchen.k;return VorlaufMaskottchen.FIGUREN.some(f=>f.k===k)?k:VorlaufMaskottchen.STANDARD};
+function mkZustand(){if(mkKurz) return mkKurz;if(syncing||(imp&&imp.running)) return 'arbeitet';const h=new Date().getHours();return h>=23||h<6?'schlaeft':'ruhig'}
+function mkUpdate(){const el=document.getElementById('mkBox');if(!el) return;const f=mkFigur(),z=mkZustand(),key=f+'|'+z;if(key===mkZuletzt) return;mkZuletzt=key;
+  el.innerHTML=VorlaufMaskottchen.svg(f,z,34);el.dataset.z=z;el.dataset.f=f;el.title=VorlaufMaskottchen.FIGUREN.find(x=>x.k===f).name}
+function mkZeig(z,ms){mkKurz=z;clearTimeout(mkKurzT);mkUpdate();mkKurzT=setTimeout(()=>{mkKurz=null;mkUpdate()},ms||2600)}
+let mkGelesen=0;
+async function mkLesen(force){if(S.set.dav.hh||Cloud.ro||(!force&&Date.now()-mkGelesen<30*60000)) return;mkGelesen=Date.now();
+  try{const t=await Cloud.get(Cloud.root+'/'+Cloud.wiName+'/KI/einstellungen.json');if(!t) return;const j=JSON.parse(t);const alt=S.set.maskottchen||{};
+    if(j&&typeof j.maskottchen==='string'&&(+j.stand||0)>=(+alt.stand||0)&&(j.maskottchen!==alt.k||+j.stand!==+alt.stand)){S.set.maskottchen={k:j.maskottchen,stand:+j.stand||0};save('settings');mkUpdate();if(pages.includes('settings')) renderSettings()}
+  }catch(e){}}
+setInterval(mkUpdate,60000);
 const VORLAUF_STRUKTUR=1;
 /* Abgleich-Regeln (Anker\VORLAUF-ICONS\abgleich-regeln.md, Ticket #47): Netzfehler bis zu 3× wiederholen (nach 2 s, 8 s, 30 s),
    nur bei Änderung laden (ETag + If-None-Match, in der Web-App pCloud-Prüfsumme per stat), nur mit If-Match schreiben,
@@ -3798,7 +3917,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function nochmal(fn){for(let i=0;;i++){try{return await fn()}catch(e){if(i>=RETRY_MS.length||!netzFehler(e)) throw e;
   if(syncing){syncState='wait';setSyncIcon()}await pause(RETRY_MS[i]);if(syncing){syncState='busy';setSyncIcon()}}}}
 const ETAG={},PCH={};let ifMatchAus=false;   // pro Datei zuletzt gesehener Stand {tag|hash,txt}; ifMatchAus = Server lehnt If-Match dauernd ab
-const Cloud={kbName:'Kochbuch',ro:false,stat:{n304:0,n412:0,k412:''},
+const Cloud={kbName:'Kochbuch',wiName:'Wissen',ro:false,stat:{n304:0,n412:0,k412:''},
   get root(){const l=normLoc(S.set.dav.loc);return (l?l+'/':'')+HAUPTORDNER},
   /* frühere Orte (zum einmaligen Umzug und für fehlende Fotos): 1.1/1.2 „<Speicherort>/Vorlauf/Kochbuch“, 1.0 „Schreikoch“ */
   get oldDirs(){const l=normLoc(S.set.dav.loc);const v=S.set.vstruct||{};
@@ -3915,7 +4034,7 @@ function mergeMap(loc,rem){let toLocal=false,toRemote=false;rem=rem||{};
   return [toLocal,toRemote]}
 function mergeAll(rem){const res=[mergeMap(S.hh.profile,rem.profile),mergeMap(S.pf,rem.profilDaten),mergeMap(S.cooked,rem.cooked),mergeMap(S.recipes,rem.recipes),mergeMap(S.plan,rem.plan),mergeMap(S.shop.checks,rem.checks),mergeMap(S.shop.own,rem.own),mergeMap(S.shop.lists,rem.lists),mergeMap(S.shop.rx,rem.rx)];
   return {local:res.some(x=>x[0]),remote:res.some(x=>x[1])}}
-function setSyncIcon(){const b=$('#syncBtn');const st=!Cloud.ready()?'off':syncState;
+function setSyncIcon(){mkUpdate();const b=$('#syncBtn');const st=!Cloud.ready()?'off':syncState;
   b.className='iconbtn syncbtn '+st;b.innerHTML=ic(st==='busy'?'refresh':st==='off'||st==='err'?'cloud-off':'cloud',24);b.title=Cloud.ready()?syncText():'';
   b.setAttribute('aria-label',st==='off'?'Abgleich einrichten':st==='err'?'Abgleich klemmt':st==='wait'?'Abgleich pausiert':'Jetzt abgleichen');renderShopSync()}
 async function sync(why){
@@ -3940,6 +4059,7 @@ async function sync(why){
     if(m.local) storeAll();
     if(Cloud.ro) throw new Error('Bitte App aktualisieren – der Vorlauf-Ordner hat eine neuere Struktur');
     await writeEssensplan();
+    if(!live) await mkLesen(why==='button');
     // Plan zeigt auf ein Rezept, das hier noch fehlt (gerade vom anderen Handy angelegt) → gleich voll abgleichen
     if(live&&m.local&&Object.values(S.plan).some(p=>p.rid&&!S.recipes[p.rid])) setTimeout(()=>dirty(200,true),0);
     let ph=false;if(!live){ph=await syncPhotos();
@@ -3960,6 +4080,7 @@ async function ensureStructure(){const R=Cloud.root;await mkdirs(R);
     t=await Cloud.get(R+'/vorlauf.json');                       // inzwischen von einer anderen App angelegt?
     if(t){try{vj=JSON.parse(t)}catch(e){vj={}}} else await Cloud.put(R+'/vorlauf.json',JSON.stringify(vj));}
   Cloud.kbName=String((vj.ordner&&vj.ordner.kochbuch)||'Kochbuch').replace(/^\/+|\/+$/g,'')||'Kochbuch';
+  Cloud.wiName=String((vj.ordner&&vj.ordner.wissen)||'Wissen').replace(/^\/+|\/+$/g,'')||'Wissen';
   Cloud.ro=(+vj.struktur||1)>VORLAUF_STRUKTUR;
   if(!Cloud.ro){await Cloud.mkdir(Cloud.dir);await Cloud.mkdir(Cloud.dir+'/fotos');await Cloud.mkdir(Cloud.dir+'/sicherung');await Cloud.mkdir(Cloud.dir+'/profile')}}
 /* Einmaliger Umzug vom alten Ort (z. B. „Schreikoch/“): kopieren, nur wenn am neuen Ort noch nichts liegt; alt bleibt stehen */
@@ -4048,7 +4169,7 @@ async function importSite(onlyNew,limit){
   }catch(e){imp.err=e.message;imp.fatal=true}
   imp.running=false;renderImp();renderAll();updateAwake();dirty(1500);
   toast(imp.fatal?'Rezepte holen ging nicht: '+imp.err:imp.total===0?'Keine neuen Rezepte gefunden':`${imp.ok} Rezepte geholt${imp.fail?` · ${imp.fail} gingen nicht`:''}`,{ms:4000})}
-function renderImp(){const el=$('#impBox');if(!el) return;const n=allR().filter(r=>r.id.startsWith('il-')).length;
+function renderImp(){mkUpdate();const el=$('#impBox');if(!el) return;const n=allR().filter(r=>r.id.startsWith('il-')).length;
   if(imp&&imp.running) el.innerHTML=`<p style="margin:0"><b>${imp.total?`Rezept ${imp.done} von ${imp.total}`:'Lese Rezeptliste …'}</b></p><div class="progress"><i style="width:${imp.total?imp.done/imp.total*100:3}%"></i></div><p class="hint" style="margin-bottom:12px">Eins nach dem anderen, damit die Seite nicht überlastet wird. Der Bildschirm bleibt so lange an – du kannst die App nebenbei benutzen.</p><button class="btn ghost wide" data-act="import-cancel">Abbrechen</button>`;
   else el.innerHTML=`<p style="margin:0 0 12px">${n} von „Immer lecker essen“ im Fundus.${imp&&imp.err&&!imp.fatal?` <span class="muted small">Zuletzt: ${esc(imp.err)}</span>`:''}</p>
     ${NATIVE?`<button class="btn primary wide" data-act="import-new">${ic('refresh',20)}Neue Rezepte suchen</button><button class="btn ghost wide" style="margin-top:10px" data-act="import-all">${ic('download',20)}Alle Rezepte holen (ca. 8 Min)</button><p class="hint">${IOS?'Tipp: Über das „+“ im Kochbuch holst du jedes Rezept per Link.':'Tipp: In jeder App „Teilen“ → Vorkochen holt das Rezept einer Webseite direkt ins Buch.'}</p>`:`<p class="hint">Rezepte holen geht nur in der Handy-App. Hier kommen sie über den Abgleich.</p>`}`;}
@@ -4121,6 +4242,8 @@ function renderSettings(){const el=$('#p-settings');const d=S.set.dav;const api=
     <p class="hint">Feiertage am Pfeil, z. B. Adventskerzen. Gilt nur für dieses Gerät.</p></div>
     <div class="opt" style="margin:16px 0 0"><b>Glas-Optik</b><div class="chips" style="margin:0;padding:0;flex-wrap:wrap">${[['an','An'],['aus','Aus']].map(([k,l])=>`<button class="chip ${((typeof vlGlassOn==='function'&&vlGlassOn())?'an':'aus')===k?'on':''}" data-act="glass" data-v="${k}">${l}</button>`).join('')}</div>
     <p class="hint">Durchscheinende Flächen, die Vorlauf-Farben fließen dahinter. Gilt nur für dieses Gerät.</p></div>
+    <div class="opt" style="margin:16px 0 0"><b>Maskottchen: ${esc(VorlaufMaskottchen.FIGUREN.find(x=>x.k===mkFigur()).name)}</b><div class="mkpick">${[['ruhig','ruhig'],['arbeitet','arbeitet'],['freut','freut sich'],['tippt','tippt'],['schlaeft','schläft']].map(([z,l])=>`<span>${VorlaufMaskottchen.svg(mkFigur(),z,44)}${l}</span>`).join('')}</div>
+    <p class="hint">Gemeinsam für alle Vorlauf-Apps. Die Figur suchst du im Vorplaner aus (Ich → Maskottchen), Vorkochen übernimmt sie beim Abgleich.</p></div>
     <button class="btn ghost wide" style="margin-top:12px" data-act="nav-edit">${ic('settings',20)}Untere Leiste anpassen</button><p class="hint">Oder lange auf die Leiste drücken.</p>`)}
   ${NATIVE&&!IOS?fold('widgets','calendar-week','Widgets','Für den Startbildschirm',`<div class="row"><button class="btn" data-act="widget-pin" data-v="heute">${ic('calendar-week',20)}Heute essen wir</button><button class="btn" data-act="widget-pin" data-v="einkauf">${ic('shopping-cart',20)}Einkauf</button></div><p class="hint">„Heute essen wir“ zeigt das Gericht von heute mit Bild und morgen darunter. Im „Einkauf“ hakst du direkt im Widget ab. Geht auch ohne App offen und im Haushalt einer anderen Cloud. Oder: lange auf den Startbildschirm drücken → Widgets → Vorkochen.</p>`):''}
   ${fold('more','cards','Entdecken',allR().filter(r=>r.swipe==='nope').length+' weggewischt · '+shameList().length+' im Archiv',`<p class="small muted" style="margin:0 0 4px">Weggewischte kommen wieder nach</p><div class="chips" style="margin-bottom:4px">${NOPE_DAYS.map(d=>`<button class="chip ${S.set.nopeDays===d?'on':''}" data-act="nope-days" data-v="${d}">${d?d+' Tagen':'nie'}</button>`).join('')}</div>
@@ -4321,7 +4444,7 @@ async function checkWidget(){if(!NATIVE||IOS) return;let r;try{r=await K('widget
   if(r.ziel==='week'||r.ziel==='shop'){if(sheetEl) closeSheet(true);while(pages.length) closePage();setView(r.ziel)}}
 
 /* ================= Start ================= */
-async function boot(){if(!S.set.ohneWoche){S.set.ohneWoche=1;S.set.navHide=[...new Set([...(S.set.navHide||[]),'week'])];save('settings')}applyTheme();applyTextScale();const oauthBack=!NATIVE&&pcOauthReturn();if(oauthBack) setTimeout(async()=>{try{const j=await PC.call('userinfo',{auth:S.set.dav.auth});if(j.email){S.set.dav.user=j.email;save('settings')}}catch(e){}davConnected()},800);
+async function boot(){try{VorlaufMaskottchen.css();mkUpdate()}catch(e){}if(!S.set.ohneWoche){S.set.ohneWoche=1;S.set.navHide=[...new Set([...(S.set.navHide||[]),'week'])];save('settings')}applyTheme();applyTextScale();const oauthBack=!NATIVE&&pcOauthReturn();if(oauthBack) setTimeout(async()=>{try{const j=await PC.call('userinfo',{auth:S.set.dav.auth});if(j.email){S.set.dav.user=j.email;save('settings')}}catch(e){}davConnected()},800);
   if(typeof VORLAUF_LOGO_CSS==='string'){const st=document.createElement('style');st.textContent=VORLAUF_LOGO_CSS;document.head.appendChild(st)}
   // Glas-Optik (Vorlauf-Baustein): eigene Klassen eintragen; verschachtelte Karten nicht doppelt verglasen
   if(typeof vorlaufGlassCSS==='function'){const st=document.createElement('style');st.id='vl-glass-css';
@@ -4346,7 +4469,7 @@ async function boot(){if(!S.set.ohneWoche){S.set.ohneWoche=1;S.set.navHide=[...n
   if(!NATIVE&&/[#&]vk=/.test(location.hash)){const o=parseJoin(location.hash);history.replaceState(null,'',location.pathname+location.search);store('onb',1);setTimeout(()=>applyJoin(o),900)} else profileStart();lokalStand();checkWidget();setTimeout(()=>checkShared(),300);setTimeout(fetchMissingPhotos,5000);
   if(!NATIVE&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&window.__PWA) navigator.serviceWorker.register('sw.js').catch(()=>{});}
 /* Für den automatischen Test */
-window.KB={cookList,cookWide,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
+window.KB={mk:{figur:()=>mkFigur(),zustand:()=>mkZustand(),zeig:mkZeig,lesen:mkLesen},cookList,cookWide,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
 /* Mitwachsen auch dort, wo field-sizing fehlt (ältere iPhones); einzeilige Felder: Enter = fertig statt neue Zeile */
 const autoGrow=t=>{if(!t||t.tagName!=='TEXTAREA') return;if(CSS.supports&&CSS.supports('field-sizing','content')) return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
 document.addEventListener('input',e=>autoGrow(e.target));
