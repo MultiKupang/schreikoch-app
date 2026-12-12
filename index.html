@@ -301,6 +301,26 @@ textarea{field-sizing:content;overflow:hidden}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .edphoto{border-radius:22px;overflow:hidden;margin-bottom:10px}
 .edphoto .ph{aspect-ratio:4/3;width:100%}
+/* Fotos je Rezept (#123) */
+.edgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.edgal .gi{position:relative}
+.edgal .gp{display:block;width:100%;padding:0;border:3px solid transparent;border-radius:16px;overflow:hidden;background:none}
+.edgal .gi.on .gp{border-color:var(--primary)}
+.edgal .ph{aspect-ratio:1;width:100%}
+.edgal .tb{position:absolute;left:6px;bottom:6px;background:var(--primary);color:var(--primary-ink);font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px}
+.edgal .gx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.dgal{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}
+.dgal .gt{flex:0 0 auto;width:62px;height:62px;padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;background:none}
+.dgal .gt.on{border-color:var(--primary)}
+.dgal .gt .ph{width:100%;height:100%}
+.dgal .gt.add{display:grid;place-items:center;align-content:center;gap:0;border:2px dashed var(--line);color:var(--muted);cursor:pointer}
+.dgal .gt.add small{font-size:11px}
+.phbig .ph{width:100%;max-height:70vh;aspect-ratio:auto;border-radius:18px;overflow:hidden}
+.phbig .ph img{object-fit:contain;position:static;width:100%;height:auto;max-height:70vh}
+.impnote{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;border-left:4px solid var(--primary)}
+.impnote b{display:flex;align-items:center;gap:6px}
+.impnote span{font-size:14px;opacity:.85}
+.srcline{margin:4px 0 8px;word-break:break-word}
 .savebar{position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--page) 30%)}
 .fold{background:var(--card);border-radius:22px;box-shadow:var(--shadow);margin-bottom:12px}
 .fold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
@@ -2929,8 +2949,8 @@ var qrcode = function() {
    Vorkochen (früher Schreikoch) by Vorlauf – privates Kochbuch. Ein Code für APK, iPhone und Web-App.
    Daten: localStorage "kb:*". Fotos: APK als Dateien, Web in IndexedDB.
    ============================================================ */
-const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","history":"<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","login":"<path d=\"M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\" /> <path d=\"M21 12h-13l3 -3\" /> <path d=\"M11 15l-3 -3\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","qrcode":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","shopping-cart-plus":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M12.5 17h-6.5v-14h-2\" /> <path d=\"M6 5l14 1l-.86 6.017m-2.64 .983h-10.5\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","thumb-down":"<path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","user-cog":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h2.5\" /> <path d=\"M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M19.001 15.5v1.5\" /> <path d=\"M19.001 21v1.5\" /> <path d=\"M22.032 17.25l-1.299 .75\" /> <path d=\"M17.27 20l-1.3 .75\" /> <path d=\"M15.97 17.25l1.3 .75\" /> <path d=\"M20.733 20l1.3 .75\" />","user-plus":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
-const APP_VERSION="3.15 (36)";
+const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","file-import":"<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","history":"<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","login":"<path d=\"M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\" /> <path d=\"M21 12h-13l3 -3\" /> <path d=\"M11 15l-3 -3\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","qrcode":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","shopping-cart-plus":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M12.5 17h-6.5v-14h-2\" /> <path d=\"M6 5l14 1l-.86 6.017m-2.64 .983h-10.5\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","thumb-down":"<path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","user-cog":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h2.5\" /> <path d=\"M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M19.001 15.5v1.5\" /> <path d=\"M19.001 21v1.5\" /> <path d=\"M22.032 17.25l-1.299 .75\" /> <path d=\"M17.27 20l-1.3 .75\" /> <path d=\"M15.97 17.25l1.3 .75\" /> <path d=\"M20.733 20l1.3 .75\" />","user-plus":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
+const APP_VERSION="3.17 (38)";
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const K=(m,o)=>window.Capacitor.nativePromise('Koch',m,o||{});
 const IOS=NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios';
@@ -2972,7 +2992,7 @@ function storeAll(){store('recipes',S.recipes);store('plan',S.plan);store('shop'
    geprüften ContentProvider. Wichtig, wenn der Haushalt in einer fremden Cloud liegt. Keine Zugangsdaten, keine Profile. */
 function lokalStandDoc(){const t=today(),d0=parseYmd(t),tage=[];
   for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=ymd(d);const p=S.plan[k],r=p&&p.rid?R(p.rid):null;
-    tage.push({datum:k,gerichte:r?[{id:r.id,titel:r.title,portionen:p.srv||S.set.persons,gekocht:isCooked(r.id,k),zeit:r.time||null,foto:r.img&&r.img.startsWith('f-')&&Photos.have.has(r.img)?r.img:null}]:[]})}
+    tage.push({datum:k,gerichte:r?[{id:r.id,titel:r.title,portionen:p.srv||S.set.persons,gekocht:isCooked(r.id,k),zeit:r.time||null,foto:(t=>t&&t.startsWith('f-')&&Photos.have.has(t)?t:null)(titelBild(r))}]:[]})}
   const wk=wkKey(0);const {items}=shopItems(0);
   const einkauf=[...items.map(i=>({id:wk+'|'+i.key,text:i.name,menge:i.amt||'',kat:i.aisle,erledigt:!!(S.shop.checks[wk+'|'+i.key]&&S.shop.checks[wk+'|'+i.key].done)})),
     ...Object.entries(S.shop.own).filter(([,o])=>!o.del&&!o.list).map(([id,o])=>({id:'own:'+id,text:o.text,menge:'',kat:aisleOf(baseName(parseIng(o.text).name)),erledigt:!!o.done}))];
@@ -3256,7 +3276,10 @@ const Photos={have:new Set(),dir:'',urls:new Map(),
   src(id){ if(!id||!this.have.has(id)) return null; if(NATIVE) return window.Capacitor.convertFileSrc('file://'+this.dir+'/'+id); return this.urls.get(id)||null },
   async webUrl(id){ if(this.urls.has(id)) return this.urls.get(id); const b=await IDB.get(id); if(!b) return null; const u=URL.createObjectURL(b); this.urls.set(id,u); return u },
   async saveDataUrl(id,data){ if(NATIVE) await K('photoSave',{id,data}); else await IDB.put(id,await (await fetch(data)).blob()); this.have.add(id) }};
-function phHTML(r,cls='',isz=40){const id=r&&r.img||'',fb=r&&r.imgUrl||'';const src=Photos.src(id);
+/* Fotos je Rezept (#123): r.img = Bild der Quelle bzw. erstes eigenes, r.imgs = weitere eigene Fotos (f-…), r.cover = gewähltes Titelbild */
+function galerie(r){return r?[...new Set([r.img,...(r.imgs||[])].filter(Boolean))]:[]}
+function titelBild(r){if(!r) return '';const g=galerie(r);return r.cover&&g.includes(r.cover)?r.cover:(r.img||g[0]||'')}
+function phHTML(r,cls='',isz=40){const id=titelBild(r),fb=r&&r.imgUrl||'';const src=Photos.src(id);
   return `<div class="ph ${cls}"><span class="phi">${ic('chef-hat',isz,1.5)}</span>${(id||fb)?`<img alt="" loading="lazy" data-ph="${esc(id)}" data-fb="${esc(fb)}"${src?` src="${esc(src)}"`:''}>`:''}</div>`}
 function hydrate(root=document){
   $$('img[data-ph]:not([src])',root).forEach(async im=>{const id=im.dataset.ph;let u=Photos.src(id);
@@ -3421,6 +3444,7 @@ function openDetail(id){if(!R(id)) return;det={id,srv:S.set.persons};pushPage('d
 function renderDetail(){const el=$('#p-detail');const r=R(det.id);if(!r){if(pages.includes('detail')) closePage('detail');return}
   const f=det.srv/(r.servings||det.srv||1);const st=el.querySelector('.pbody')?el.querySelector('.pbody').scrollTop:0;
   el.innerHTML=`<div class="pbody"><div class="hero">${phHTML(r,'',72)}<button class="hb l" data-act="page-back" aria-label="Zurück">${ic('arrow-left',24,2.4)}</button><button class="hb r ${r.fav?'on':''}" data-act="toggle-fav" aria-label="Ins Buch">${ic(r.fav?'heart-f':'heart',24,2.2)}</button></div>
+  ${(()=>{const g=galerie(r),tb=titelBild(r);return `<div class="dgal" id="dGal">${g.length>1?g.map(id=>`<button class="gt ${id===tb?'on':''}" data-act="ph-big" data-id="${esc(id)}" data-fb="${esc(id===r.img?r.imgUrl||'':'')}" aria-label="Foto ansehen">${phHTML({img:id,imgUrl:id===r.img?r.imgUrl:''},'',20)}</button>`).join(''):''}<label class="gt add" aria-label="Foto hinzufügen">${ic('camera',20)}<small>Foto</small><input type="file" accept="image/*" multiple hidden id="dPhIn"></label></div>`})()}
   <div class="dbody"><h1>${esc(r.title)}</h1>${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}<div class="card pad note top ${r.note?'':'leer'}"><div class="nl">Meine Notiz</div><textarea id="noteTa" rows="${r.note?2:1}" placeholder="z. B. „mehr Knoblauch“, „mit Reis statt Nudeln“">${esc(r.note||'')}</textarea></div>${pills(r,{cat:true})}${inListsHTML(r)}${swipeRowHTML(r)}
   <div class="stars" aria-label="Bewertung">${[1,2,3,4,5].map(i=>`<button data-act="rate" data-v="${i}" aria-label="${i} Sterne">${ic(i<=(r.rating||0)?'star-f':'star',30,1.8)}</button>`).join('')}</div>
   ${favRowHTML(r)}${avoidHTML(r)}<div class="row" style="margin:10px 0 12px"><button class="btn primary big" data-act="cook-start" data-id="${esc(r.id)}">${ic('chef-hat',24)}Kochen</button></div><div class="row" style="margin:0 0 12px">${navHidden('week')?'':`<button class="btn big" data-act="plan-add" data-id="${esc(r.id)}">${ic('calendar-week',22)}Woche</button>`}<button class="btn big" data-act="shop-add" data-id="${esc(r.id)}">${ic('shopping-cart-plus',22)}Einkauf</button></div>
@@ -3431,9 +3455,13 @@ function renderDetail(){const el=$('#p-detail');const r=R(det.id);if(!r){if(page
   <div class="card portrow"><div class="t"><b>Portionen</b><span>Rezept ist für ${r.servings||'?'}</span></div><div class="stepper"><button data-act="srv" data-v="-1" aria-label="weniger">${ic('minus',20,2.6)}</button><b id="srvN">${det.srv}</b><button data-act="srv" data-v="1" aria-label="mehr">${ic('plus',20,2.6)}</button></div></div>${naehrHTML(r)}
   <div class="sec">Zutaten</div><div class="card"><ul class="ings">${(r.ings||[]).map(g=>{const a=fmtAmt(g,f);return `<li><b>${a?esc(a):'<span class="nb">nach Bedarf</span>'}</b><span>${esc(g.name)}</span></li>`}).join('')||'<li class="muted">Keine Zutaten eingetragen</li>'}</ul></div>
   <div class="sec">Zubereitung</div><ol class="steps">${(r.steps||[]).map(s=>`<li><span>${esc(s)}</span></li>`).join('')||'<li class="muted">Keine Schritte eingetragen</li>'}</ol>
-  <div class="links">${r.src?`<button class="btn ghost" data-act="open-src">${ic('external-link',18)}Quelle</button>`:''}<button class="btn ghost" data-act="edit-recipe">${ic('pencil',18)}Bearbeiten</button>${r.own?`<button class="btn ghost" data-act="del-recipe">${ic('trash',18)}Löschen</button>`:r.fav?`<button class="btn ghost" data-act="toggle-fav">${ic('heart',18)}Aus dem Buch</button>`:''}</div>
+  ${r.src&&!/^https?:\/\//i.test(r.src)?`<p class="muted small srcline">Quelle: ${esc(r.src)}</p>`:''}
+  <div class="links">${/^https?:\/\//i.test(r.src||'')?`<button class="btn ghost" data-act="open-src">${ic('external-link',18)}Quelle</button>`:''}<button class="btn ghost" data-act="edit-recipe">${ic('pencil',18)}Bearbeiten</button>${r.own?`<button class="btn ghost" data-act="del-recipe">${ic('trash',18)}Löschen</button>`:r.fav?`<button class="btn ghost" data-act="toggle-fav">${ic('heart',18)}Aus dem Buch</button>`:''}</div>
   </div></div>`;
   el.querySelector('.pbody').scrollTop=st;hydrate(el);
+  $('#dPhIn').addEventListener('change',async e=>{const fs=[...(e.target.files||[])];const x=R(det.id);if(!fs.length||!x) return;let n=0;
+    for(const f of fs){try{const id=neuesFotoId(x.id);await Photos.saveDataUrl(id,await fileToJpeg(f));if(!x.img) x.img=id; else x.imgs=[...(x.imgs||[]),id];n++}catch(er){toast('Foto ging nicht: '+er.message)}}
+    if(n){putRecipe(x);renderDetail();toast(n>1?n+' Fotos dazu':'Foto dazu')}});
   $('#noteTa').addEventListener('change',e=>{const x=R(det.id);if(!x) return;x.note=e.target.value.trim();putRecipe(x);mkZeig('tippt',1800);e.target.closest('.note').classList.toggle('leer',!x.note);toast('Notiz gespeichert')});}
 
 /* ================= Gekocht (nur bestätigte Einträge landen im Kalender) ================= */
@@ -3483,11 +3511,13 @@ function openEditor(id){const r=id?R(id):null;
   ed=r?JSON.parse(JSON.stringify(r)):{id:'o-'+uid(),title:'',desc:'',src:'',img:'',imgUrl:'',time:30,servings:S.set.persons,cats:[],diet:'',effort:'',ings:[],steps:[],note:'',rating:0,fav:true,own:true,swipe:'',added:Date.now()};
   ed._new=!r;pushPage('editor');renderEditor()}
 function renderEditor(){const el=$('#p-editor');const r=ed;
-  el.innerHTML=`<div class="pbar"><button class="iconbtn" data-act="page-back" aria-label="Zurück">${ic('arrow-left',24,2.4)}</button><h2>${r._new?'Neues Rezept':'Rezept bearbeiten'}</h2></div>
+  const gal=galerie(r),tb=titelBild(r);
+  el.innerHTML=`<div class="pbar"><button class="iconbtn" data-act="page-back" aria-label="Zurück">${ic('arrow-left',24,2.4)}</button><h2>${r._imp?'Rezept prüfen':r._new?'Neues Rezept':'Rezept bearbeiten'}</h2></div>
   <div class="pbody" style="padding:4px 16px 0">
+  ${r._imp?`<div class="card pad impnote" id="impNote"><b>${ic('download',18)} ${esc(r._imp)}</b><span>Schau kurz drüber – alles lässt sich noch ändern. Erst mit „Speichern“ kommt es ins Buch.</span></div>`:''}
   <label class="field"><span>Name</span><textarea id="edTitle" rows="1" class="grow one" placeholder="z. B. Omas Linsensuppe">${esc(r.title)}</textarea></label>
-  <div class="edphoto card" id="edPhoto">${phHTML(r,'',56)}</div>
-  <div class="row" style="margin-bottom:16px"><label class="btn">${ic('camera',20)}Kamera<input type="file" accept="image/*" capture="environment" hidden data-photo></label><label class="btn">${ic('photo',20)}Galerie<input type="file" accept="image/*" hidden data-photo></label></div>
+  ${gal.length?`<div class="edgal" id="edGal">${gal.map(id=>`<div class="gi ${id===tb?'on':''}"><button type="button" class="gp" data-act="ed-ph-title" data-id="${esc(id)}" aria-label="Als Titelbild">${phHTML({img:id,imgUrl:id===r.img?r.imgUrl:''},'',28)}${id===tb?'<span class="tb">Titelbild</span>':''}</button><button type="button" class="gx" data-act="ed-ph-del" data-id="${esc(id)}" aria-label="Foto entfernen">${ic('x',16,2.6)}</button></div>`).join('')}</div>${gal.length>1?'<p class="hint" style="margin-top:-6px">Tippe ein Foto an, um es zum Titelbild zu machen.</p>':''}`:`<div class="edphoto card" id="edPhoto">${phHTML(r,'',56)}</div>`}
+  <div class="row" style="margin-bottom:16px"><label class="btn">${ic('camera',20)}Kamera<input type="file" accept="image/*" capture="environment" hidden data-photo></label><label class="btn">${ic('photo',20)}Galerie<input type="file" accept="image/*" multiple hidden data-photo></label></div>
   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Zeit (Minuten)</span><input id="edTime" type="number" inputmode="numeric" min="0" value="${r.time||''}"></label>
   <label class="field" style="flex:1"><span>Portionen</span><input id="edSrv" type="number" inputmode="numeric" min="1" value="${r.servings||2}"></label></div>
   ${(()=>{const n=r.naehr||{},val=k=>n[k]!=null?n[k]:'';return `<div class="field"><span>Nährwerte pro Portion (wenn bekannt)</span><div class="nrow">${[['edKcal','kcal','kcal'],['edEw','eiweiss','Eiweiß g'],['edKh','kh','Kohlenh. g'],['edFett','fett','Fett g']].map(([id,k,l])=>`<label><input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${val(k)}"><small>${l}</small></label>`).join('')}</div></div>`})()}
@@ -3497,13 +3527,22 @@ function renderEditor(){const el=$('#p-editor');const r=ed;
   <label class="field"><span>Zutaten (eine pro Zeile)</span><textarea id="edIngs" rows="7" placeholder="200 g Nudeln&#10;1 Zwiebel&#10;2 EL Olivenöl&#10;Salz">${esc((r.ings||[]).map(g=>g.raw).join('\n'))}</textarea></label>
   <label class="field"><span>Schritte (einer pro Zeile)</span><textarea id="edSteps" rows="7" placeholder="Zwiebel würfeln.&#10;Nudeln 10 Minuten kochen.">${esc((r.steps||[]).join('\n'))}</textarea></label>
   <label class="field"><span>Kurzbeschreibung</span><textarea id="edDesc" rows="1" class="grow" placeholder="optional">${esc(r.desc||'')}</textarea></label>
+  <label class="field"><span>Quelle</span><input id="edSrc" value="${esc(r.src||'')}" placeholder="optional, z. B. Link oder „Omas Kochbuch“" autocapitalize="off"></label>
   <div class="savebar"><button class="btn primary big" data-act="ed-save">${ic('check',24,2.6)}Speichern</button></div></div>`;
   hydrate(el);
-  el.querySelectorAll('[data-photo]').forEach(inp=>inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];if(!f) return;
-    try{await setEditorPhoto(await fileToJpeg(f))}catch(e){toast('Foto ging nicht: '+e.message)}}));}
-async function setEditorPhoto(dataUrl){readEditor();const id='f-'+ed.id.replace(/[^a-z0-9-]/gi,'')+'-'+Date.now().toString(36)+'.jpg';
-  await Photos.saveDataUrl(id,dataUrl);ed.img=id;renderEditor();toast('Foto übernommen')}
+  el.querySelectorAll('[data-photo]').forEach(inp=>inp.addEventListener('change',async()=>{const fs=[...(inp.files||[])];if(!fs.length) return;
+    readEditor();let n=0;for(const f of fs){try{await addEditorPhoto(await fileToJpeg(f));n++}catch(e){toast('Foto ging nicht: '+e.message)}}
+    if(n){renderEditor();toast(n>1?n+' Fotos übernommen':'Foto übernommen')}}));}
+function neuesFotoId(rid){return 'f-'+String(rid).replace(/[^a-z0-9-]/gi,'').slice(0,60)+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+'.jpg'}
+/* eigenes Foto dazu (#123): erstes wird Titelbild, weitere kommen in die Galerie */
+async function addEditorPhoto(dataUrl){const id=neuesFotoId(ed.id);await Photos.saveDataUrl(id,dataUrl);
+  if(!ed.img) ed.img=id; else ed.imgs=[...(ed.imgs||[]),id]}
+async function setEditorPhoto(dataUrl){readEditor();await addEditorPhoto(dataUrl);renderEditor();toast('Foto übernommen')}
+function edPhTitle(id){readEditor();ed.cover=id===ed.img?'':id;renderEditor()}
+function edPhDel(id){readEditor();if(id===ed.img){ed.img=(ed.imgs||[])[0]||'';ed.imgUrl='';ed.imgs=(ed.imgs||[]).slice(1)} else ed.imgs=(ed.imgs||[]).filter(x=>x!==id);
+  if(ed.cover===id||ed.cover===ed.img) ed.cover='';renderEditor();toast('Foto entfernt')}
 function readEditor(){const v=s=>$(s)?$(s).value:'';if(!$('#edTitle')) return;
+  if($('#edSrc')) ed.src=v('#edSrc').trim();
   ed.title=v('#edTitle').replace(/\s*\n\s*/g,' ').trim();ed.time=parseInt(v('#edTime'))||0;ed.servings=Math.max(1,parseInt(v('#edSrv'))||2);
   ed.cats=v('#edCats').split(',').map(s=>s.trim()).filter(Boolean);ed.desc=v('#edDesc').trim();
   ed.ings=v('#edIngs').split('\n').map(s=>s.trim()).filter(Boolean).map(parseIng);
@@ -3513,8 +3552,8 @@ function readEditor(){const v=s=>$(s)?$(s).value:'';if(!$('#edTitle')) return;
     if(Object.values(nv).every(x=>x==null)) delete ed.naehr;
     else if(Object.keys(nv).some(k=>(o[k]!=null?o[k]:null)!==nv[k])){const n={...o,...nv,quelle:'manuell',upd:Date.now()};Object.keys(n).forEach(k=>n[k]==null&&delete n[k]);ed.naehr=n}}}
 function saveEditor(){readEditor();if(!ed.title){toast('Bitte gib dem Rezept einen Namen.');$('#edTitle').focus();return}
-  const isNew=ed._new;delete ed._new;const r=ed;ed=null;putRecipe(r);closePage('editor');
-  if(isNew) setTimeout(()=>openDetail(r.id),150); else renderDetail();toast(isNew?'Rezept gespeichert':'Änderungen gespeichert')}
+  const isNew=ed._new,imp=ed._imp;delete ed._new;delete ed._imp;const r=ed;ed=null;if(imp){r.fav=true;r.del=false}putRecipe(r);closePage('editor');
+  if(isNew||imp) setTimeout(()=>openDetail(r.id),150); else renderDetail();toast(imp?'Ins Buch gelegt: '+r.title:isNew?'Rezept gespeichert':'Änderungen gespeichert')}
 
 /* ================= Woche ================= */
 let weekOff=0;
@@ -3791,12 +3830,14 @@ function alarm(t){let n=0;clearInterval(ringT);const go=()=>{beep();try{navigato
 /* Vorlauf-Hauptordner (Struktur 1, gemeinsam mit Planer, Mail, Zentrale):
    <Hauptordner>/vorlauf.json · <Hauptordner>/Kochbuch/ (rezepte.json, einkauf.json, essensplan.json, fotos/, sicherung/) */
 /*@MASKOTTCHEN@*/
-/* Vorlauf-Maskottchen (#82) – gemeinsamer Baustein für alle Vorlauf-Apps. 1:1 einbetten (wie tresor.js), keine Abhängigkeiten.
+/* Vorlauf-Maskottchen (#82, #95 eigene Begleiter) – gemeinsamer Baustein für alle Vorlauf-Apps. 1:1 einbetten (wie tresor.js), keine Abhängigkeiten.
    Figuren: kiesel (Standard), pfeilchen, woelkchen, lotse. Zustände: ruhig, denkt, tippt, arbeitet, freut, schlaeft.
    Nutzung:
      VorlaufMaskottchen.css();                                  // einmal: Animations-CSS in <head> einfügen
      el.innerHTML = VorlaufMaskottchen.svg('kiesel','denkt',48); // SVG-Text, optional 4. Parameter: zusätzliche CSS-Klasse
      VorlaufMaskottchen.FIGUREN  → [{k,name,text}], VorlaufMaskottchen.STANDARD → 'kiesel'
+     const s = VorlaufMaskottchen.schwebe(el, {figur:'kiesel', zustand:'ruhig', groesse:140, onTipp:()=>…}); // #86: große schwebende Figur
+       s.set('denkt'); s.figur('lotse'); s.klein(true); s.groesse(120); s.weg();   // Zustand, Figur, klein/groß, Größe, abbauen
    Auswahl über alle Apps: <Wissen>/KI/einstellungen.json {v:1, maskottchen:"kiesel", stand:ms, von} (neuerer Stand gewinnt, PUT mit If-Match).
    Bewegung: sanftes Atmen/Schweben, Blinzeln, Denkblasen, Tippen, Zahnrad, Hüpfen mit Stern, Schlaf-Zs. prefers-reduced-motion schaltet alles ab. */
 const VorlaufMaskottchen = (() => {
@@ -3852,10 +3893,55 @@ const VorlaufMaskottchen = (() => {
       <path d="M60,124 C68,124 70,114 78,112 C82,111 86,111 94,111 M89,106 L96,111 L89,116" fill="none" stroke="#F2A04A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
       ${EXTRA(m, m === 'tippt' ? 80 : 122, m === 'tippt' ? 140 : 30)}` }
   };
+  /* #95 Eigene Begleiter (Vororganisieren 1.0.7, Vorschlag für alle Apps): per KI erzeugte Figuren.
+     Datei <Wissen>/KI/begleiter.json = {v:1, art:'begleiter', begleiter:[{id, name, text, vb, koerper, augen:{x1,x2,y,s}, mund:{x,y,b}, extra:{x,y}, stand, von, del?}]}.
+     koerper = SVG-Stück ohne Gesicht (Augen/Mund zeichnet der Baustein, damit alle 6 Zustände gleich funktionieren); Verläufe heißen __ID__a, __ID__b …
+     eigene(liste) meldet sie an: Schlüssel 'eigen:<id>', erscheinen in FIGUREN; unbekannte/gelöschte fallen wie immer auf Kiesel zurück. */
+  const ERLAUBT_TAG = new Set(['g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'defs', 'linearGradient', 'radialGradient', 'stop']);
+  const ERLAUBT_ATTR = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'x2', 'y1', 'y2', 'width', 'height', 'points', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
+    'stroke-dasharray', 'opacity', 'fill-opacity', 'stroke-opacity', 'fill-rule', 'transform', 'id', 'offset', 'stop-color', 'stop-opacity', 'gradientUnits', 'gradientTransform', 'fx', 'fy']);
+  /** SVG-Stück auf erlaubte Formen/Attribute beschränken (kein Script, keine Links, keine Bilder, kein Text). */
+  function bereinigen(t) {
+    t = String(t || '').slice(0, 20000); let out = '', tiefe = 0;
+    t.replace(/<(\/?)([a-zA-Z]+)([^<>]*?)(\/?)>/g, (all, zu, tag, attrs, selbst) => {
+      if (!ERLAUBT_TAG.has(tag)) return '';
+      if (zu) { if (tiefe > 0) { tiefe--; out += '</' + tag + '>'; } return ''; }
+      let a = ''; attrs.replace(/([a-zA-Z-]+)\s*=\s*"([^"]*)"/g, (x, n, v) => {
+        if (!ERLAUBT_ATTR.has(n)) return '';
+        if (/[<>&]|javascript:|expression/i.test(v)) return '';
+        if (/url\(/i.test(v) && !/^url\(#[\w-]+\)$/.test(v.trim())) return '';
+        if (n === 'id' && !/^[\w-]{1,40}$/.test(v)) return '';
+        a += ' ' + n + '="' + v + '"'; return ''; });
+      if (selbst) out += '<' + tag + a + '/>'; else { out += '<' + tag + a + '>'; tiefe++; }
+      return ''; });
+    return out;
+  }
+  const num = (v, lo, hi, d) => { v = +v; return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  /** Eigene Begleiter anmelden (ersetzt die bisherigen). Gibt die Liste der gültigen Schlüssel zurück. */
+  function eigene(liste) {
+    for (const k of Object.keys(F)) if (k.startsWith('eigen:')) delete F[k];
+    for (let i = FIGUREN.length - 1; i >= 0; i--) if (FIGUREN[i].k.startsWith('eigen:')) FIGUREN.splice(i, 1);
+    const ok = [];
+    for (const d of (Array.isArray(liste) ? liste : [])) {
+      if (!d || d.del || !/^[\w-]{3,40}$/.test(String(d.id || ''))) continue;
+      const vbz = String(d.vb || '0 0 160 150').split(/[\s,]+/).map(Number); if (vbz.length !== 4 || vbz.some(n => !isFinite(n)) || vbz[2] <= 0 || vbz[3] <= 0) continue;
+      const W = vbz[0] + vbz[2], H = vbz[1] + vbz[3], koerper = bereinigen(d.koerper); if (!koerper) continue;
+      const au = d.augen || {}, mu = d.mund || {}, ex = d.extra || {};
+      const x1 = num(au.x1, 0, W, W * .4), x2 = num(au.x2, 0, W, W * .6), ay = num(au.y, 0, H, H * .5), as = num(au.s, 2, 12, 5.5);
+      const mx = num(mu.x, 0, W, (x1 + x2) / 2), my = num(mu.y, 0, H, ay + as * 3.5), mb = num(mu.b, 6, 40, 14), exx = num(ex.x, 0, W, W * .8), exy = num(ex.y, 0, H, H * .22);
+      const k = 'eigen:' + d.id, nk = koerper;
+      F[k] = { vb: vbz.join(' '), svg: (m, id) => `<g class="vmk-body">${nk.replace(/__ID__/g, id)}${EYES(x1, x2, ay, as, m)}
+        ${m === 'freut' ? `<path d="M${mx - mb / 2},${my} q${mb / 2},${mb * .55} ${mb},0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>` : m === 'schlaeft' ? '' : `<path d="M${mx - mb * .3},${my} q${mb * .3},${mb * .2} ${mb * .6},0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}</g>
+        ${EXTRA(m, m === 'tippt' ? mx : exx, m === 'tippt' ? Math.min(H - 16, my + as * 6) : exy)}` };
+      FIGUREN.push({ k, name: String(d.name || 'Eigener Begleiter').slice(0, 40), text: String(d.text || 'Eigener Begleiter').slice(0, 120), eigen: true });
+      ok.push(k);
+    }
+    return ok;
+  }
   /** SVG-Text einer Figur in einem Zustand. Unbekannte Figur → Standard, unbekannter Zustand → ruhig. */
   function svg(figur, zustand, size, cls) {
     const k = F[figur] ? figur : STANDARD, m = ZUSTAENDE.includes(zustand) ? zustand : 'ruhig', w = size || 40, id = 'vmk' + (++seq);
-    return `<svg xmlns="http://www.w3.org/2000/svg" class="vmk vmk-${k} vmk-${m}${cls ? ' ' + cls : ''}" width="${w}" height="${w}" viewBox="${F[k].vb}" aria-hidden="true">${F[k].svg(m, id)}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="vmk vmk-${k.replace(/[^\w-]/g, '-')} vmk-${m}${cls ? ' ' + cls : ''}" width="${w}" height="${w}" viewBox="${F[k].vb}" aria-hidden="true">${F[k].svg(m, id)}</svg>`;
   }
   const CSS = `.vmk{display:inline-block;flex:none;overflow:visible}
 .vmk *{transform-box:fill-box;transform-origin:center}
@@ -3883,9 +3969,59 @@ const VorlaufMaskottchen = (() => {
 @keyframes vmkSleep{50%{transform:scale(1.025,.975) translateY(1%)}}
 @keyframes vmkZ{0%{opacity:0;transform:translate(0,4px)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
 @keyframes vmkSway{50%{transform:rotate(-8deg)}}
-@media (prefers-reduced-motion:reduce){.vmk *{animation:none!important}}`;
+.vmk-sw{--vmk-sw:140px;--vmk-glow:rgba(110,170,255,.30);position:relative;width:var(--vmk-sw);height:calc(var(--vmk-sw)*1.14);display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 55%;transition:transform .55s cubic-bezier(.3,1.35,.5,1),opacity .4s;outline:none}
+.vmk-sw.vmk-sw-klein{transform:scale(var(--vmk-k,.42))}
+.vmk-sw:focus-visible .vmk-sw-ring{box-shadow:0 0 0 3px rgba(110,170,255,.6)}
+.vmk-sw-ring{position:absolute;inset:4% 4% 16%;border-radius:50%;background:radial-gradient(circle,var(--vmk-glow),transparent 68%);animation:vmkSwGlow 5.2s ease-in-out infinite;pointer-events:none}
+.vmk-sw-ring::after{content:'';position:absolute;inset:-3%;border-radius:50%;border:2px dashed transparent}
+.vmk-sw-move{position:relative;transition:transform .7s ease-out;will-change:transform}
+.vmk-sw-float{animation:vmkSwY 5.2s ease-in-out infinite}
+.vmk-sw-float>svg{display:block;animation:vmkSwX 7.3s ease-in-out infinite}
+.vmk-sw-shadow{position:absolute;bottom:1%;left:27%;width:46%;height:7%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.30),transparent 70%);animation:vmkSwSh 5.2s ease-in-out infinite;pointer-events:none}
+.vmk-sw[data-st=denkt]{--vmk-glow:rgba(160,130,255,.34)}.vmk-sw[data-st=denkt] .vmk-sw-ring{animation-duration:1.8s}
+.vmk-sw[data-st=tippt]{--vmk-glow:rgba(110,200,255,.32)}.vmk-sw[data-st=tippt] .vmk-sw-float{animation-duration:2.6s}
+.vmk-sw[data-st=arbeitet] .vmk-sw-ring::after{border-color:rgba(110,170,255,.45);animation:vmkSpin 7s linear infinite}
+.vmk-sw[data-st=freut]{--vmk-glow:rgba(255,200,90,.38)}.vmk-sw[data-st=freut] .vmk-sw-float{animation:vmkSwJoy .9s ease-out 2,vmkSwY 5.2s ease-in-out 1.8s infinite}
+.vmk-sw[data-st=schlaeft]{--vmk-glow:rgba(120,140,200,.16)}.vmk-sw[data-st=schlaeft] .vmk-sw-float{animation-duration:9s}.vmk-sw[data-st=schlaeft] .vmk-sw-float>svg{animation-duration:12s}
+.vmk-sw.vmk-sw-tap .vmk-sw-move>.vmk-sw-float{animation:vmkSwTap .5s ease-out}
+@keyframes vmkSwY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7%)}}
+@keyframes vmkSwX{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(3%) rotate(2deg)}70%{transform:translateX(-3%) rotate(-2deg)}}
+@keyframes vmkSwSh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.78);opacity:.55}}
+@keyframes vmkSwGlow{50%{transform:scale(1.08);opacity:.7}}
+@keyframes vmkSwJoy{0%,100%{transform:translateY(0)}35%{transform:translateY(-16%) scale(1.04,.96)}65%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes vmkSwTap{0%{transform:scale(1)}35%{transform:scale(1.12,.9)}70%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.vmk *,.vmk-sw *{animation:none!important}.vmk-sw,.vmk-sw *{transition:none!important}}`;
+  /* #86: große, schwebende Figur. el = leerer Container. Schwebt und atmet sanft, neigt sich leicht zum Zeiger,
+     reagiert mit Leuchten/Ring auf den Zustand, federt beim Antippen. klein(true) skaliert sie herunter (z. B. wenn der Chat Inhalt hat). */
+  function schwebe(el, o) {
+    o = o || {}; css();
+    let fig = F[o.figur] ? o.figur : STANDARD, st = ZUSTAENDE.includes(o.zustand) ? o.zustand : 'ruhig', size = o.groesse || 140, kl = !!o.klein, raf = 0, tapT = 0;
+    el.classList.add('vmk-sw'); el.setAttribute('role', 'button'); el.tabIndex = 0;
+    if (o.label) el.setAttribute('aria-label', o.label);
+    el.innerHTML = '<div class="vmk-sw-ring"></div><div class="vmk-sw-move"><div class="vmk-sw-float"></div></div><div class="vmk-sw-shadow"></div>';
+    const mv = el.querySelector('.vmk-sw-move'), fl = el.querySelector('.vmk-sw-float');
+    const draw = () => { fl.innerHTML = svg(fig, st, Math.round(size * 0.86)); el.dataset.st = st; el.dataset.fig = fig; el.style.setProperty('--vmk-sw', size + 'px'); el.classList.toggle('vmk-sw-klein', kl); };
+    const lean = e => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (!el.isConnected || kl) { mv.style.transform = ''; return; }
+      const r = el.getBoundingClientRect(), W = window.innerWidth || 1, H = window.innerHeight || 1;
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (W / 2))), dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (H / 2)));
+      mv.style.transform = 'translate(' + (dx * 10).toFixed(1) + 'px,' + (dy * 6).toFixed(1) + 'px) rotate(' + (dx * 5).toFixed(1) + 'deg)'; }); };
+    const tipp = e => { el.classList.remove('vmk-sw-tap'); void el.offsetWidth; el.classList.add('vmk-sw-tap'); clearTimeout(tapT); tapT = setTimeout(() => el.classList.remove('vmk-sw-tap'), 520); if (o.onTipp) o.onTipp(e); };
+    const key = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tipp(e); } };
+    el.addEventListener('click', tipp); el.addEventListener('keydown', key);
+    if (typeof window !== 'undefined') window.addEventListener('pointermove', lean, { passive: true });
+    draw();
+    return {
+      el,
+      set(z) { z = ZUSTAENDE.includes(z) ? z : 'ruhig'; if (z !== st) { st = z; draw(); } },
+      figur(k) { k = F[k] ? k : STANDARD; if (k !== fig) { fig = k; draw(); } },
+      klein(b) { b = !!b; if (b !== kl) { kl = b; el.classList.toggle('vmk-sw-klein', kl); if (kl) mv.style.transform = ''; } },
+      groesse(px) { if (px && px !== size) { size = px; draw(); } },
+      zustand() { return st; },
+      weg() { el.removeEventListener('click', tipp); el.removeEventListener('keydown', key); if (typeof window !== 'undefined') window.removeEventListener('pointermove', lean); el.classList.remove('vmk-sw', 'vmk-sw-klein', 'vmk-sw-tap'); el.innerHTML = ''; }
+    };
+  }
   function css() { if (typeof document === 'undefined' || document.getElementById('vmk-css')) return; const s = document.createElement('style'); s.id = 'vmk-css'; s.textContent = CSS; document.head.appendChild(s); }
-  return { FIGUREN, STANDARD, ZUSTAENDE, svg, css, CSS };
+  return { FIGUREN, STANDARD, ZUSTAENDE, svg, css, schwebe, CSS, eigene, bereinigen };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = VorlaufMaskottchen;
 /*@MASKOTTCHEN-ENDE@*/
@@ -4095,13 +4231,13 @@ async function migrateOnce(){const v=S.set.vstruct||(S.set.vstruct={});if((v.mig
 const naehrOut=r=>{const n=r.naehr;if(!n) return null;const o={};['kcal','eiweiss','kh','fett','ballaststoffe','zucker','salz'].forEach(k=>{if(n[k]!=null) o[k]=n[k]});return Object.keys(o).length?o:null};
 function essensplanDoc(){const from=new Date();from.setDate(from.getDate()-7);const f=ymd(from);const to=new Date();to.setDate(to.getDate()+28);const t=ymd(to);
   const tage=Object.keys(S.plan).filter(d=>d>=f&&d<=t&&S.plan[d].rid&&R(S.plan[d].rid)).sort().map(d=>{const p=S.plan[d],r=R(p.rid);
-    return {datum:d,rezept:r.title,rezeptId:r.id,zeitMin:r.time||null,aufwand:effR(r),portionen:p.srv||S.set.persons,festgehalten:!!p.lock,gekocht:isCooked(r.id,d),bild:/^https:\/\//.test(r.imgUrl||'')?r.imgUrl:null,bildDatei:r.img&&r.img.startsWith('f-')?'fotos/'+r.img:null,quelle:r.src||null,naehrProPortion:naehrOut(r),gegessenVon:((S.cooked[ckId(d,r.id)]||{}).wer)||[]}});
+    return {datum:d,rezept:r.title,rezeptId:r.id,zeitMin:r.time||null,aufwand:effR(r),portionen:p.srv||S.set.persons,festgehalten:!!p.lock,gekocht:isCooked(r.id,d),bild:/^https:\/\//.test(r.imgUrl||'')?r.imgUrl:null,bildDatei:(t=>t&&t.startsWith('f-')?'fotos/'+t:null)(titelBild(r)),quelle:r.src||null,naehrProPortion:naehrOut(r),gegessenVon:((S.cooked[ckId(d,r.id)]||{}).wer)||[]}});
   return {app:'schreikoch',art:'essensplan',version:1,tage}}
 async function writeEssensplan(){const doc=essensplanDoc();const key='eplan:'+Cloud.dir;const sig=JSON.stringify(doc.tage);
   if(load(key,'')===sig) return;doc.aktualisiert=Date.now();await Cloud.put(Cloud.dir+'/essensplan.json',JSON.stringify(doc,null,1));store(key,sig)}
 const photoMiss={};
 async function syncPhotos(){const key='photoup:'+Cloud.dir;const up=new Set(load(key,[]));let changed=false;const olds=Cloud.oldDirs;
-  for(const id of [...allR().map(r=>r.img),...profs().map(p=>p.bild)]){if(!id||!id.startsWith('f-')) continue;
+  for(const id of [...allR().flatMap(r=>galerie(r)),...profs().map(p=>p.bild)]){if(!id||!id.startsWith('f-')) continue;
     if(Photos.have.has(id)){if(!up.has(id)){await Cloud.putPhoto(id);up.add(id);store(key,[...up])}}
     else if(!photoMiss[id]||Date.now()-photoMiss[id]>120000){
       if(await Cloud.getPhoto(id)){Photos.have.add(id);up.add(id);store(key,[...up]);changed=true;continue}
@@ -4149,13 +4285,17 @@ function naehrHTML(r){const n=r.naehr;if(!n) return '';const it=[[n.kcal,'kcal']
 function fromLDfix(r){if(!r.time&&r.steps.length){r.time=estTime(r.steps);r.timeEst=true}return r}
 async function importUrl(url,o={}){
   const res=await K('fetchText',{url});if(res.status!==200) throw new Error('Seite antwortet mit Fehler '+res.status);
-  const ld=findRecipeLD(res.body);if(!ld) throw new Error('Auf dieser Seite ist kein Rezept zu finden');
+  const ld=findRecipeLD(res.body);if(!ld&&o.site) throw new Error('Auf dieser Seite ist kein Rezept zu finden');
   const id=idFromUrl(res.url||url),old=S.recipes[id];if(old&&old.del&&o.site) return null;
-  const rec=fromLDfix(fromLD(ld,id,url));
+  let rec;
+  if(ld) rec=fromLDfix(fromLD(ld,id,url));
+  else{const p=pageRecipe(res.body,url);if(!p.ings.length&&!p.steps.length) throw new Error('Auf dieser Seite ist kein Rezept zu finden');
+    rec=draftFrom({...p,id,src:url,own:false});rec.textImp=true}
   if(old) for(const k of ['note','rating','fav','swipe','swipeAt','added','cats','effort']) if(old[k]!==undefined&&!(k==='cats'&&!old.own)) rec[k]=old[k];
   if(rec.imgUrl){const pid=id+(/\.webp(\?|$)/i.test(rec.imgUrl)?'.webp':'.jpg');rec.img=pid;
     if(!Photos.have.has(pid)||!old||old.imgUrl!==rec.imgUrl){try{await K('downloadPhoto',{url:rec.imgUrl,id:pid});Photos.have.add(pid)}catch(e){}}}
-  if(o.fav) rec.fav=true;rec.upd=Date.now();S.recipes[id]=rec;store('recipes',S.recipes);return rec}
+  if(o.fav) rec.fav=true;if(old&&old.imgs) rec.imgs=old.imgs;if(old&&old.cover) rec.cover=old.cover;if(o.draft) return rec;
+  rec.upd=Date.now();S.recipes[id]=rec;store('recipes',S.recipes);return rec}
 async function importSite(onlyNew,limit){
   if(!NATIVE){toast('Rezepte holen geht nur in der Handy-App. Hier kommen sie über den Abgleich.');return}
   if(imp&&imp.running) return;imp={running:true,done:0,total:0,ok:0,fail:0,cancel:false,err:'',onlyNew};renderImp();updateAwake();
@@ -4173,13 +4313,148 @@ function renderImp(){mkUpdate();const el=$('#impBox');if(!el) return;const n=all
   if(imp&&imp.running) el.innerHTML=`<p style="margin:0"><b>${imp.total?`Rezept ${imp.done} von ${imp.total}`:'Lese Rezeptliste …'}</b></p><div class="progress"><i style="width:${imp.total?imp.done/imp.total*100:3}%"></i></div><p class="hint" style="margin-bottom:12px">Eins nach dem anderen, damit die Seite nicht überlastet wird. Der Bildschirm bleibt so lange an – du kannst die App nebenbei benutzen.</p><button class="btn ghost wide" data-act="import-cancel">Abbrechen</button>`;
   else el.innerHTML=`<p style="margin:0 0 12px">${n} von „Immer lecker essen“ im Fundus.${imp&&imp.err&&!imp.fatal?` <span class="muted small">Zuletzt: ${esc(imp.err)}</span>`:''}</p>
     ${NATIVE?`<button class="btn primary wide" data-act="import-new">${ic('refresh',20)}Neue Rezepte suchen</button><button class="btn ghost wide" style="margin-top:10px" data-act="import-all">${ic('download',20)}Alle Rezepte holen (ca. 8 Min)</button><p class="hint">${IOS?'Tipp: Über das „+“ im Kochbuch holst du jedes Rezept per Link.':'Tipp: In jeder App „Teilen“ → Vorkochen holt das Rezept einer Webseite direkt ins Buch.'}</p>`:`<p class="hint">Rezepte holen geht nur in der Handy-App. Hier kommen sie über den Abgleich.</p>`}`;}
+/* Teilen → Vorkochen: Link, Rezepttext oder Datei (PDF, Foto, Word, Text) */
 async function checkShared(){if(!NATIVE) return;let r;try{r=await K('getShared')}catch(e){return}if(!r||!r.has) return;
-  const m=(r.text||'').match(/https:\/\/[^\s<>"']+/);if(!m){toast('Im geteilten Text ist kein Link (https://…)');return}
-  await importLink(m[0])}
+  if(r.fehler){toast('Datei ging nicht: '+r.fehler,{ms:4500});return}
+  if(r.file){try{const bin=atob(r.file);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      await importRecipeFile(new File([u8],r.name||'Datei',{type:r.mime||''}))}catch(e){toast('Datei ging nicht: '+e.message,{ms:4500})}return}
+  const m=(r.text||'').match(/https?:\/\/[^\s<>"']+/);
+  if(m&&(r.text||'').replace(m[0],'').trim().length<200){await importLink(m[0]);return}
+  if((r.text||'').trim().length>30){importText(r.text,'Geteilter Text');return}
+  toast('Im geteilten Text ist kein Rezept und kein Link',{ms:4000})}
 async function importLink(url){if(!NATIVE){toast('Links holen geht nur in der Handy-App');return}
   closeSheet(true);toast('Hole Rezept …',{ms:20000});
-  try{const rec=await importUrl(url,{fav:true});rec.del=false;putRecipe(rec);renderView();toast('Ins Buch gelegt: '+rec.title);openDetail(rec.id)}
+  try{const rec=await importUrl(url,{fav:true,draft:true});rec.del=false;rec.fav=true;
+    openImportPreview(rec,rec.textImp?'Aus dem Text der Webseite gelesen':'Von der Webseite übernommen')}
   catch(e){toast(e.message||'Das ging nicht',{ms:4500})}}
+
+/* ================= Import aus Text und Dateien (#122) ================= */
+function openImportPreview(rec,label){closeSheet(true);ed=JSON.parse(JSON.stringify(rec));const old=S.recipes[rec.id];ed._new=!old||!!old.del;ed._imp=label||'Übernommen';
+  pushPage('editor');renderEditor();toast('Bitte kurz prüfen und speichern',{ms:2200})}
+function draftFrom(o){const r={id:o.id||'o-'+uid(),title:(o.title||'').trim(),desc:o.desc||'',src:o.src||'',img:o.img||'',imgUrl:o.imgUrl||'',time:o.time||0,servings:o.servings||S.set.persons||2,
+    cats:o.cats||[],diet:o.diet||'',effort:'',ings:(o.ings||[]).map(s=>typeof s==='string'?parseIng(s):s).filter(g=>g&&g.raw),steps:(o.steps||[]).filter(Boolean),
+    note:'',rating:0,fav:true,own:o.own!==false,swipe:'',added:Date.now()};
+  if(!r.diet){const all=(r.title+' '+r.desc).toLowerCase();r.diet=/\bvegan/.test(all)?'vegan':/vegetari/.test(all)?'vegetarisch':''}
+  if(!r.time&&r.steps.length){r.time=estTime(r.steps);r.timeEst=true}return r}
+/* HTML → Text mit Zeilen (für Seiten ohne Rezept-Daten und HTML-Dateien) */
+function htmlMeta(html){const d=new DOMParser().parseFromString(html,'text/html');const meta=n=>{const m=d.querySelector(`meta[property="${n}"],meta[name="${n}"]`);return m?(m.getAttribute('content')||'').trim():''};
+  const h1=d.querySelector('h1');const title=meta('og:title')||(h1?h1.textContent.trim():'')||(d.title||'').trim();
+  d.querySelectorAll('script,style,noscript,nav,footer,header,aside,form,iframe,svg,button,select').forEach(e=>e.remove());
+  d.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));d.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,tr,section,article,dt,dd,figcaption').forEach(e=>e.append('\n'));
+  const text=(d.body?d.body.textContent:'').replace(/[ \t ]+/g,' ').split('\n').map(s=>s.trim()).filter(Boolean).join('\n');
+  return {title:title.replace(/\s*[|–-]\s*[^|–-]{2,40}$/,'').trim(),img:meta('og:image'),desc:meta('og:description')||meta('description'),text}}
+function pageRecipe(html,url){const m=htmlMeta(html);const p=parseRecipeText(m.text,{title:m.title});
+  let img='';try{if(m.img) img=new URL(m.img,url||undefined).href}catch(e){}if(!/^https:/.test(img)) img='';
+  return {...p,imgUrl:img,desc:p.desc||(m.desc||'').slice(0,240)}}
+/* Rezept aus freiem Text: Überschriften „Zutaten“ / „Zubereitung“ suchen, sonst Mengen-Zeilen = Zutaten, Sätze = Schritte */
+const RX_ZUT=/^(die\s+)?(zutaten|zutatenliste|ingredients|du brauchst|ihr braucht|das brauchst du|was du brauchst|einkaufsliste)\b/i;
+const RX_ZUB=/^(die\s+)?(zubereitung|anleitung|so geht'?s|so wird'?s gemacht|arbeitsschritte|schritte|vorgehen|instructions|directions|method|preparation)\b/i;
+const RX_END=/^(nährwerte|naehrwerte|tipps?\b|hinweis|notiz|kommentare?|comments|das könnte|ähnliche rezepte|mehr rezepte|weitere rezepte|teilen|guten appetit|rezept drucken|bewertung|newsletter|werbung)/i;
+const RX_MENGE=/^([\d½¼¾⅓⅔⅛]|ca\.?\s*\d|eine?\s|einige|etwas|prise|msp|pck|bund|dose|n\.\s*b\.|nach\s+(belieben|geschmack|bedarf)|zum\s)/i;
+function parseRecipeText(text,meta={}){
+  let lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/^\s*(#{1,6}|>|[*\-–•·▪◦●○□☐✓✔])\s*/,'').replace(/\*\*|__|`/g,'').replace(/\s+/g,' ').trim()).filter(Boolean);
+  const head=(l,rx)=>l.length<48&&rx.test(l.replace(/^[\d.)\s]+/,''));
+  const iZ=lines.findIndex(l=>head(l,RX_ZUT));let iS=lines.findIndex((l,i)=>i>iZ&&head(l,RX_ZUB));if(iS<0&&iZ<0) iS=lines.findIndex(l=>head(l,RX_ZUB));
+  const endFrom=i=>{const e=lines.findIndex((l,j)=>j>i&&l.length<60&&RX_END.test(l));return e<0?lines.length:e};
+  let ings=[],steps=[];
+  const isSub=l=>/:$/.test(l)&&l.length<40&&!RX_MENGE.test(l);   // „Für den Teig:“
+  const stepClean=l=>l.replace(/^(schritt\s*)?\d{1,2}\s*[.):]\s*/i,'').trim();
+  if(iZ>=0){const to=iS>iZ?iS:Math.min(endFrom(iZ),iZ+60);ings=lines.slice(iZ+1,to).filter(l=>l.length<140&&!isSub(l)&&!head(l,RX_ZUT))}
+  if(iS>=0){steps=lines.slice(iS+1,endFrom(iS)).map(stepClean).filter(l=>l.length>2&&!isSub(l)).slice(0,60)}
+  if(iZ<0&&iS<0){for(const l of lines.slice(1)){if(RX_END.test(l)&&l.length<60) break;if(RX_MENGE.test(l)&&l.length<90) ings.push(l);else if(l.length>=35) steps.push(stepClean(l))}}
+  else if(iZ>=0&&iS<0){const rest=lines.slice(iZ+1+ings.length);steps=rest.filter(l=>l.length>=25&&!RX_END.test(l)).map(stepClean).slice(0,60)}
+  // Zeilen, die nach dem Umbruch mitten im Satz weitergehen, an den vorigen Schritt hängen
+  steps=steps.reduce((a,s)=>{if(a.length&&/^[a-zäöüß(]/.test(s)&&!/[.!?:]$/.test(a[a.length-1])) a[a.length-1]+=' '+s;else a.push(s);return a},[]);
+  let title=(meta.title||'').trim();
+  if(!title){const first=lines.find((l,i)=>(iZ<0||i<iZ)&&l.length>2&&l.length<90&&!RX_MENGE.test(l)&&!head(l,RX_ZUB)&&!/^(für|portionen|zeit|zubereitungszeit)\b/i.test(l));title=first||''}
+  const all=lines.join('\n');let servings=0,time=0;
+  const sv=all.match(/für\s+(\d{1,2})\s*(personen|portionen|pers\.?|stück|leute)/i)||all.match(/(\d{1,2})\s*(portionen|personen)\b/i)||all.match(/portionen\s*:?\s*(\d{1,2})/i);if(sv) servings=+sv[1];
+  const tm=all.match(/(gesamt|zubereitungs|arbeits|koch)?zeit\s*:?\s*(ca\.?\s*)?(\d{1,3})\s*(std|stunden|h)\b(\s*(\d{1,2})\s*min)?/i);
+  if(tm) time=(+tm[3])*60+(+tm[6]||0);else{const t2=all.match(/(gesamt|zubereitungs|arbeits)zeit\s*:?\s*(ca\.?\s*)?(\d{1,3})\s*min/i);if(t2) time=+t2[3]}
+  return {title,ings,steps,servings,time}}
+function importText(text,src,o={}){const p=o.html?pageRecipe(text,''):parseRecipeText(text,{title:o.title});
+  if(!p.ings.length&&!p.steps.length){const ls=String(o.html?htmlMeta(text).text:text).split('\n').map(s=>s.trim()).filter(Boolean);p.steps=ls.slice(p.title?1:0,80)}
+  if(!p.title&&o.name) p.title=o.name.replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_-]+/g,' ').trim();
+  const rec=draftFrom({...p,src:src||'',own:true});openImportPreview(rec,(p.ings.length||!p.steps.length?'Rezept erkannt':'Text übernommen – bitte Zutaten und Schritte prüfen')+(src?' · '+src:''));return rec}
+/* Datei → Rezept: HTML/JSON-LD, Text, Markdown, PDF, Word (docx), Foto (Texterkennung in der Handy-App) */
+async function importRecipeFile(file){const name=file.name||'Datei',type=(file.type||'').toLowerCase(),ext=((name.match(/\.([a-z0-9]+)$/i)||[])[1]||'').toLowerCase();
+  const src='Datei: '+name;toast('Lese „'+name+'“ …',{ms:30000});
+  try{const buf=new Uint8Array(await file.arrayBuffer());
+    if(type.startsWith('image/')||/^(jpe?g|png|webp|heic|heif|gif|bmp)$/.test(ext)){
+      if(!NATIVE||IOS){toast('Text aus Fotos lesen geht in der Android-App. Hier: bitte abtippen.',{ms:4500});const rec=draftFrom({title:name.replace(/\.[a-z0-9]+$/i,''),src,own:true});
+        try{const id=neuesFotoId(rec.id);await Photos.saveDataUrl(id,await fileToJpeg(file));rec.img=id}catch(e){}openImportPreview(rec,'Foto übernommen – Text bitte abtippen');return}
+      const t=await ocrBytes(buf,type||'image/jpeg');if(!t.trim()) throw new Error('Auf dem Foto ist kein Text zu erkennen');return importText(t,src,{name})}
+    if(type==='application/pdf'||ext==='pdf'){let t='';try{t=await pdfText(buf)}catch(e){}
+      if(!gutText(t)&&NATIVE&&!IOS){try{t=await ocrBytes(buf,'application/pdf')}catch(e){}}
+      if(!t.trim()) throw new Error(NATIVE&&!IOS?'In der PDF ist kein Text zu finden':'Aus dieser PDF kann ich hier keinen Text lesen – in der Handy-App geht es per Texterkennung');
+      return importText(t,src,{name})}
+    if(ext==='docx'||/wordprocessingml/.test(type)){const t=await docxText(buf);if(!t.trim()) throw new Error('Im Dokument ist kein Text');return importText(t,src,{name})}
+    if(ext==='doc'||ext==='odt'||ext==='pages') throw new Error('Dieses Format kenne ich nicht – bitte als PDF oder .docx speichern');
+    const t=new TextDecoder().decode(buf);
+    if(/"app"\s*:\s*"schreikoch"/.test(t.slice(0,400))) return importFile(file);
+    if(/^(html?|xhtml|mhtml)$/.test(ext)||/html/.test(type)||/<(html|body|script|div|p)[\s>]/i.test(t.slice(0,4000))){const ld=findRecipeLD(t);
+      if(ld){const rec=fromLDfix(fromLD(ld,'o-'+uid(),''));rec.own=true;rec.fav=true;rec.src=src;rec.imgUrl=/^https:/.test(rec.imgUrl)?rec.imgUrl:'';openImportPreview(rec,'Rezept erkannt · '+src);return rec}
+      return importText(t,src,{name,html:true})}
+    if(ext==='json'){try{const j=JSON.parse(t);const ld=findRecipeLD('<script type="application/ld+json">'+JSON.stringify(j)+'<\/script>');
+      if(ld){const rec=fromLDfix(fromLD(ld,'o-'+uid(),''));rec.own=true;rec.src=src;openImportPreview(rec,'Rezept erkannt · '+src);return rec}}catch(e){}}
+    return importText(t,src,{name})}
+  catch(e){toast('Import ging nicht: '+e.message,{ms:5000})}}
+function gutText(t){t=String(t||'');if(t.replace(/\s/g,'').length<40) return false;const ok=(t.match(/[A-Za-zÄÖÜäöüß0-9 .,:;()\-\n%/]/g)||[]).length;return ok/t.length>.85}
+function u8ToB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+async function ocrBytes(u8,mime){const r=await K('ocr',{data:u8ToB64(u8),mime});return (r&&r.text)||''}
+async function inflate(u8,fmt){const ds=new DecompressionStream(fmt);const w=ds.writable.getWriter();w.write(u8).catch(()=>{});w.close().catch(()=>{});
+  const rd=ds.readable.getReader(),parts=[];let n=0;try{for(;;){const {done,value}=await rd.read();if(done) break;parts.push(value);n+=value.length}}catch(e){}
+  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
+/* Word (.docx): ZIP lesen, word/document.xml entpacken, Absätze als Zeilen */
+async function docxText(u8){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--) if(dv.getUint32(i,true)===0x06054b50){e=i;break}if(e<0) throw new Error('Keine gültige .docx-Datei');
+  const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const dec=new TextDecoder();
+  for(let k=0;k<cnt;k++){if(dv.getUint32(p,true)!==0x02014b50) break;const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const nm=dec.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(nm!=='word/document.xml') continue;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);const raw=u8.subarray(ds,ds+csz);const xml=dec.decode(meth===8?await inflate(raw,'deflate-raw'):raw);
+    return decodeEnt(xml.replace(/<w:tab\/>/g,' ').replace(/<w:br\/>|<\/w:p>/g,'\n').replace(/<[^>]+>/g,''))}
+  throw new Error('Im Dokument ist kein Text')}
+/* PDF: Textebene lesen (Flate-Streams, Tj/TJ, ToUnicode-Tabellen). Gescannte PDFs → in der Handy-App per Texterkennung */
+async function pdfText(u8){const s=new TextDecoder('latin1').decode(u8);const streams=[];const re=/stream\r?\n/g;let m;
+  while((m=re.exec(s))){const st=m.index+m[0].length,en=s.indexOf('endstream',st);if(en<0) break;const dict=s.slice(Math.max(0,m.index-400),m.index);const d=dict.slice(dict.lastIndexOf('<<'));
+    let b=u8.subarray(st,en);if(/FlateDecode/.test(d)) b=await inflate(b,'deflate');else if(/\/Filter/.test(d)){re.lastIndex=en;continue}
+    streams.push(new TextDecoder('latin1').decode(b));re.lastIndex=en}
+  const cm1={},cm2={};
+  for(const t of streams){if(!/begincmap/.test(t)) continue;const two=/<0000>\s*<FFFF>/i.test(t);const tgt=two?cm2:cm1;const hexU=h=>{let o='';for(let i=0;i+4<=h.length;i+=4) o+=String.fromCharCode(parseInt(h.slice(i,i+4),16));return o};
+    for(const blk of t.match(/beginbfchar[\s\S]*?endbfchar/g)||[]) for(const x of blk.matchAll(/<([0-9a-f]+)>\s*<([0-9a-f]+)>/gi)) tgt[parseInt(x[1],16)]=hexU(x[2]);
+    for(const blk of t.match(/beginbfrange[\s\S]*?endbfrange/g)||[]) for(const x of blk.matchAll(/<([0-9a-f]+)>\s*<([0-9a-f]+)>\s*(<([0-9a-f]+)>|\[([^\]]*)\])/gi)){const a=parseInt(x[1],16),z=parseInt(x[2],16);
+      if(x[4]){const base=parseInt(x[4],16);for(let c=a;c<=z&&c-a<2000;c++) tgt[c]=String.fromCharCode(base+c-a)} else {const arr=[...x[5].matchAll(/<([0-9a-f]+)>/gi)];arr.forEach((y,i)=>tgt[a+i]=hexU(y[1]))}}}
+  const has2=Object.keys(cm2).length>0,has1=Object.keys(cm1).length>0;
+  const decBytes=(bytes,hex)=>{if(has2&&(hex?bytes.length%2===0:bytes.length%2===0&&bytes.every((_,i)=>i%2||cm2[(bytes[i]<<8)|bytes[i+1]]!==undefined))){let o='';for(let i=0;i+1<bytes.length;i+=2){const c=(bytes[i]<<8)|bytes[i+1];o+=cm2[c]!==undefined?cm2[c]:''}if(o||hex) return o}
+    let o='';for(const b of bytes) o+=has1&&cm1[b]!==undefined?cm1[b]:String.fromCharCode(b);return o};
+  const lit=str=>{const out=[];for(let i=0;i<str.length;i++){let c=str[i];if(c!=='\\'){out.push(c.charCodeAt(0)&255);continue}c=str[++i];
+      const map={n:10,r:13,t:9,b:8,f:12,'(':40,')':41,'\\':92};if(c in map) out.push(map[c]);else if(/[0-7]/.test(c)){let o=c;while(o.length<3&&/[0-7]/.test(str[i+1])) o+=str[++i];out.push(parseInt(o,8)&255)}}return out};
+  let text='';
+  for(const t of streams){if(!/\bBT\b/.test(t)||!/T[jJ]/.test(t)) continue;
+    const tok=/\((?:\\.|[^\\)])*\)|<[0-9a-fA-F\s]*>|\[|\]|-?\d*\.?\d+|\/[^\s/<>[\]()]+|[A-Za-z'"*]+/g;let x,arr=null,args=[],line='';
+    const flush=()=>{if(line.trim()) text+=line.replace(/\s+/g,' ').trim()+'\n';line=''};
+    while((x=tok.exec(t))){const v=x[0];
+      if(v==='['){arr=[];continue}if(v===']'){args.push(arr);arr=null;continue}
+      let val=v;if(v[0]==='(') val={s:decBytes(lit(v.slice(1,-1)),false)};else if(v[0]==='<'){const h=v.slice(1,-1).replace(/\s/g,'');const bs=[];for(let i=0;i+1<h.length;i+=2) bs.push(parseInt(h.slice(i,i+2),16));val={s:decBytes(bs,true)}}
+      else if(/^-?\d*\.?\d+$/.test(v)) val=+v;
+      if(arr){arr.push(val);continue}
+      if(typeof val==='object'||typeof val==='number'||v[0]==='/'){args.push(val);continue}
+      if(v==='Tj'||v==="'"||v==='"'){if(v!=='Tj') flush();const a=args[args.length-1];if(a&&a.s!=null) line+=a.s}
+      else if(v==='TJ'){const a=args[args.length-1]||[];for(const y of a){if(typeof y==='number'){if(y<-180) line+=' '}else if(y&&y.s!=null) line+=y.s}}
+      else if(v==='Td'||v==='TD'){const ty=args[args.length-1];if(typeof ty==='number'&&Math.abs(ty)>.5) flush();else line+=line&&!/\s$/.test(line)?'':''}
+      else if(v==='T*'||v==='ET') flush();
+      else if(v==='Tm'){const ty=args[args.length-1];if(typeof ty==='number'&&line) flush()}
+      args=[]}
+    flush()}
+  return text.replace(/\u0000/g,'').replace(/[ \t]+\n/g,'\n')}
+function openImportSheet(){openSheet(`<h2>Rezept importieren</h2><p class="sub">Aus einer Datei oder von einer Webseite – du siehst vorher alles und kannst es ändern.</p>
+  <label class="btn primary big wide">${ic('file-import',22)}Datei wählen<input type="file" id="impFile" hidden accept=".pdf,.txt,.md,.markdown,.html,.htm,.docx,.json,application/pdf,text/*,image/*,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+  <p class="hint">PDF, Word (.docx), Text, Markdown, HTML${NATIVE&&!IOS?' oder ein Foto/Screenshot (Text wird erkannt)':' – Fotos mit Texterkennung gehen in der Handy-App'}.</p>
+  ${NATIVE?`<div class="sec">Von einer Webseite</div><form id="linkForm2" class="addrow" style="margin-top:0"><input id="linkIn2" type="url" placeholder="https://… Link zum Rezept" autocapitalize="off"><button class="btn primary" aria-label="Holen">${ic('download',22)}</button></form><p class="hint">${IOS?'Tipp: In Safari „Teilen“ → „Kopieren“, dann hier einfügen.':'Noch einfacher: In jeder App „Teilen“ → Vorkochen – geht auch mit PDFs, Fotos und Text.'}</p>`:''}
+  <div class="sec">Text einfügen</div><textarea id="impTa" rows="5" placeholder="Rezepttext hier einfügen (z. B. aus einer Nachricht)"></textarea><button class="btn wide" style="margin-top:8px" id="impTaGo">${ic('check',20)}Text übernehmen</button>`,
+  {onMount:s=>{$('#impFile',s).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f){closeSheet(true);importRecipeFile(f)}});
+    const f=$('#linkForm2',s);if(f) f.addEventListener('submit',e=>{e.preventDefault();const u=$('#linkIn2',s).value.trim();if(u) importLink(u)});
+    $('#impTaGo',s).onclick=()=>{const t=$('#impTa',s).value;if(t.trim().length<10){toast('Bitte erst Text einfügen');return}closeSheet(true);importText(t,'')}}})}
 
 /* ================= Sicherung als Datei ================= */
 async function exportFile(){const t=JSON.stringify(dataPack(),null,1);const name='vorkochen-sicherung-'+today()+'.json';
@@ -4322,10 +4597,15 @@ const ACT={
     await editPdat(ME,d=>{const i=d.lieblinge.indexOf(id);if(i<0){d.lieblinge.push(id);on=true} else d.lieblinge.splice(i,1)});renderDetail();toast(on?'Bei deinen Lieblingen':'Aus deinen Lieblingen')},
   'book-add':()=>openSheet(`<h2>Rezept hinzufügen</h2><p class="sub">Wie möchtest du es anlegen?</p>
     <button class="btn primary big" data-act="new-recipe">${ic('pencil',22)}Selbst schreiben</button>
+    <button class="btn big" style="margin-top:10px" data-act="imp-open">${ic('file-import',22)}Importieren (Datei, Foto, Text)</button>
     ${NATIVE?`<div class="sec">Oder von einer Webseite</div><form id="linkForm" class="addrow" style="margin-top:0"><input id="linkIn" type="url" placeholder="https://… Link zum Rezept" autocapitalize="off"><button class="btn primary" aria-label="Holen">${ic('download',22)}</button></form><p class="hint">${IOS?'Tipp: In Safari auf der Rezeptseite „Teilen“ → „Kopieren“, dann hier einfügen.':'Noch einfacher: Auf der Rezeptseite „Teilen“ → Vorkochen.'}</p>`:''}`,
     {onMount:s=>{const f=$('#linkForm',s);if(f) f.addEventListener('submit',e=>{e.preventDefault();const u=$('#linkIn',s).value.trim();if(u) importLink(u)})}}),
   'new-recipe':()=>{closeSheet(true);openEditor(null)},
+  'imp-open':()=>{closeSheet(true);setTimeout(openImportSheet,80)},
   'edit-recipe':()=>openEditor(det.id),
+  'ed-ph-title':b=>edPhTitle(b.dataset.id),'ed-ph-del':b=>edPhDel(b.dataset.id),
+  'ph-big':b=>openSheet(`<div class="phbig">${phHTML({img:b.dataset.id,imgUrl:b.dataset.fb||''},'',56)}</div><div class="row" style="margin-top:12px">${b.dataset.id!==titelBild(R(det.id))?`<button class="btn" data-act="ph-cover" data-id="${esc(b.dataset.id)}">${ic('star',20)}Als Titelbild</button>`:''}<button class="btn primary" data-act="sheet-close">Schließen</button></div>`,{onMount:s=>hydrate(s)}),
+  'ph-cover':b=>{const r=R(det.id);if(!r) return;r.cover=b.dataset.id===r.img?'':b.dataset.id;putRecipe(r);closeSheet();renderDetail();toast('Titelbild geändert')},
   'del-recipe':()=>openSheet(`<h2>Rezept löschen?</h2><p class="sub">${esc(R(det.id).title)} verschwindet auf beiden Handys.</p><div class="row"><button class="btn ghost" data-act="sheet-close">Behalten</button><button class="btn primary" data-act="del-yes">${ic('trash',20)}Löschen</button></div>`),
   'del-yes':()=>{const r=R(det.id);closeSheet();if(!r) return;r.del=true;putRecipe(r);Object.keys(S.plan).forEach(d=>{if(S.plan[d].rid===r.id) clearPlan(d)});closePage('detail');toast('Gelöscht')},
   'toggle-fav':()=>{const r=R(det.id);r.fav=!r.fav;if(r.fav&&(r.swipe==='nope'||r.swipe==='shame')) r.swipe='like';putRecipe(r);renderDetail();toast(r.fav?'Im Buch':'Aus dem Buch genommen')},
@@ -4469,7 +4749,7 @@ async function boot(){try{VorlaufMaskottchen.css();mkUpdate()}catch(e){}if(!S.se
   if(!NATIVE&&/[#&]vk=/.test(location.hash)){const o=parseJoin(location.hash);history.replaceState(null,'',location.pathname+location.search);store('onb',1);setTimeout(()=>applyJoin(o),900)} else profileStart();lokalStand();checkWidget();setTimeout(()=>checkShared(),300);setTimeout(fetchMissingPhotos,5000);
   if(!NATIVE&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&window.__PWA) navigator.serviceWorker.register('sw.js').catch(()=>{});}
 /* Für den automatischen Test */
-window.KB={mk:{figur:()=>mkFigur(),zustand:()=>mkZustand(),zeig:mkZeig,lesen:mkLesen},cookList,cookWide,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
+window.KB={mk:{figur:()=>mkFigur(),zustand:()=>mkZustand(),zeig:mkZeig,lesen:mkLesen},einlesen:{parseRecipeText,pageRecipe,importText,importRecipeFile,pdfText,docxText,checkShared,galerie,titelBild,get ed(){return ed}},cookList,cookWide,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
 /* Mitwachsen auch dort, wo field-sizing fehlt (ältere iPhones); einzeilige Felder: Enter = fertig statt neue Zeile */
 const autoGrow=t=>{if(!t||t.tagName!=='TEXTAREA') return;if(CSS.supports&&CSS.supports('field-sizing','content')) return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
 document.addEventListener('input',e=>autoGrow(e.target));
