@@ -3069,7 +3069,7 @@ var qrcode = function() {
    Daten: localStorage "kb:*". Fotos: APK als Dateien, Web in IndexedDB.
    ============================================================ */
 const ICONS={"alarm":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","arrows-sort":"<path d=\"M3 9l4 -4l4 4m-4 -4v14\" /> <path d=\"M21 15l-4 4l-4 -4m4 4v-14\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /> <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /> <path d=\"M9 8h6\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" />","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M7 14h.013\" /> <path d=\"M10.01 14h.005\" /> <path d=\"M13.01 14h.005\" /> <path d=\"M16.015 14h.005\" /> <path d=\"M13.015 17h.005\" /> <path d=\"M7.01 17h.005\" /> <path d=\"M10.01 17h.005\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\" /> <path d=\"M6.161 17.009l11.839 -.009\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","device-floppy":"<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />","dice-5":"<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","file-import":"<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3\" />","flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","heart-f":"<path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" />","history":"<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" /> <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","lock-open":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 11v-5a4 4 0 0 1 8 0\" />","login":"<path d=\"M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\" /> <path d=\"M21 12h-13l3 -3\" /> <path d=\"M11 15l-3 -3\" />","minus":"<path d=\"M5 12l14 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","player-pause":"<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","qrcode":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","shopping-cart-plus":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M12.5 17h-6.5v-14h-2\" /> <path d=\"M6 5l14 1l-.86 6.017m-2.64 .983h-10.5\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","star-f":"<path d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\" />","thumb-down":"<path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","user-cog":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h2.5\" /> <path d=\"M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M19.001 15.5v1.5\" /> <path d=\"M19.001 21v1.5\" /> <path d=\"M22.032 17.25l-1.299 .75\" /> <path d=\"M17.27 20l-1.3 .75\" /> <path d=\"M15.97 17.25l1.3 .75\" /> <path d=\"M20.733 20l1.3 .75\" />","user-plus":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4\" />","wand":"<path d=\"M6 21l15 -15l-3 -3l-15 15l3 3\" /> <path d=\"M15 6l3 3\" /> <path d=\"M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" /> <path d=\"M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
-const APP_VERSION="3.20 (41)";
+const APP_VERSION="3.21 (42)";
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const K=(m,o)=>window.Capacitor.nativePromise('Koch',m,o||{});
 const IOS=NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios';
@@ -4196,14 +4196,16 @@ const Cloud={kbName:'Kochbuch',wiName:'Wissen',ro:false,stat:{n304:0,n412:0,k412
   async dav0(method,path,o={}){const d=S.set.dav,url=this.url(path);
     if(NATIVE) return K('webdav',{method,url,user:d.user,pass:d.pass,...o});
     const h={};if(d.user) h.Authorization='Basic '+btoa(unescape(encodeURIComponent(d.user+':'+d.pass)));
-    if(o.ifNoneMatch&&method==='GET') h['If-None-Match']=o.ifNoneMatch;if(o.ifMatch&&method==='PUT') h['If-Match']=o.ifMatch;
+    if(o.ifNoneMatch&&(method==='GET'||method==='PUT')) h['If-None-Match']=o.ifNoneMatch;if(o.ifMatch&&method==='PUT') h['If-Match']=o.ifMatch;
     let body;if(method==='PUT'){if(o.blob) body=o.blob;else {body=o.body;h['Content-Type']='application/json; charset=utf-8'}}
     const r=await fetch(url,{method,headers:h,body,cache:'no-store'});const res={status:r.status,body:'',etag:r.headers.get('ETag')||''};
     if(method==='GET'&&r.ok){if(o.asBlob) res.blob=await r.blob();else res.body=await r.text()}return res},
   chk(r){if(r.status===401||r.status===403) throw new Error('Benutzer oder Passwort falsch');if(r.status>=300&&![304,404,405,412].includes(r.status)) throw new Error('Server meldet Fehler '+r.status);return r},
-  /* #191: jeder Text-Lesezugriff entschlüsselt Hülle v2; ab Modus „schreiben“ bei 404 die unkenntliche id */
-  async get(path){let t=await this.getRoh(path);
-    if(t==null&&VKS.keys&&VKS.modus!=='lesen'){const p=await vkIdPfad(path).catch(()=>'');if(p&&p!==path) t=await this.getRoh(p)}
+  /* #191: jeder Text-Lesezugriff entschlüsselt Hülle v2; ab Modus „schreiben“ zuerst die unkenntliche id, dann der Klarname */
+  async get(path){let t=null;const z=vkStufe2(path)?await vkZiel(path):null;
+    if(z) t=await this.getRoh(z.idPath);
+    if(t==null) t=await this.getRoh(path);
+    if(z){if(t==null) VKS.fehlte.add(path);else VKS.fehlte.delete(path)}
     return vkText(t,path)},
   async getRoh(path){if(this.isApi()) return PC.getTextNeu(path);const c=ETAG[path];
     const r=this.chk(await this.dav('GET',path,c?{ifNoneMatch:c.tag}:{}));
@@ -4214,17 +4216,32 @@ const Cloud={kbName:'Kochbuch',wiName:'Wissen',ro:false,stat:{n304:0,n412:0,k412
   schreibOk(path){const n=x=>String(x).replace(/^\/+|\/+$/g,'');const p=n(path);
     if(p.startsWith(n(this.dir)+'/')) return true;
     return p===n(this.root)+'/vorlauf.json'&&!S.set.dav.hh},
-  async put(path,text){if(!this.schreibOk(path)) throw new Error('Vorkochen schreibt nur in den Kochbuch-Ordner');vkSchreibOk();if(this.isApi()){const h=await PC.putBlob(path,new Blob([text],{type:'application/json'}));if(h) PCH[path]={hash:h,txt:text};else delete PCH[path];return}
+  async put(path,text,o={}){if(!this.schreibOk(path)) throw new Error('Vorkochen schreibt nur in den Kochbuch-Ordner');vkSchreibOk();
+    if(vkStufe2(path)) return vkPut(path,text,o);
+    if(this.isApi()){const h=await PC.putBlob(path,new Blob([text],{type:'application/json'}));if(h) PCH[path]={hash:h,txt:text};else delete PCH[path];return}
     const c=ETAG[path];const r=await this.dav('PUT',path,{body:text,...(c&&!ifMatchAus&&!/^W\//.test(c.tag)?{ifMatch:c.tag}:{})});
     if(r.status===412){delete ETAG[path];this.stat.n412++;if(this.stat.k412===path) ifMatchAus=true;this.stat.k412=path;
       const e=new Error('Datei wurde gerade woanders geändert');e.konflikt=true;throw e}
     this.chk(r);this.stat.k412='';if(r.etag) ETAG[path]={tag:r.etag,txt:text};else delete ETAG[path]},
   async mkdir(path){const n=x=>String(x).replace(/^\/+|\/+$/g,'');const p=n(path),R=n(this.root);
     if(!(R===p||R.startsWith(p+'/')||(p.startsWith(R+'/')&&!S.set.dav.hh)||p.startsWith(n(this.dir)+'/')||p===n(this.dir))) throw new Error('Vorkochen legt nur den Kochbuch-Ordner an');
-    if(this.isApi()) return PC.mkdir(path);this.chk(await this.dav('MKCOL',path+'/'))},
-  async putPhoto(id){const path=this.dir+'/fotos/'+id;vkSchreibOk();if(NATIVE) return this.chk(await this.dav('PUT',path,{bodyPhoto:id}));
+    if(vkModusSchreiben()&&p.startsWith(R+'/')){vkSchreibOk();return vkOrdnerSicher(path,true)}   // #191 Stufe 2: Ordner als ids
+    return this.mkdirRoh(path)},
+  async mkdirRoh(path){if(this.isApi()){const j=await PC.call('createfolderifnotexists',{auth:S.set.dav.auth,path:'/'+path});if(j.result) throw new Error('pCloud: '+(j.error||j.result));return j.created?201:405}
+    return this.chk(await this.dav('MKCOL',path+'/')).status},
+  async putPhoto(id){const path=this.dir+'/fotos/'+id;vkSchreibOk();
+    if(vkStufe2(path)) return vkPutFoto(path,id);
+    if(NATIVE) return this.chk(await this.dav('PUT',path,{bodyPhoto:id}));
     const b=await IDB.get(id);if(!b) return;if(this.isApi()) return PC.putBlob(path,b);this.chk(await this.dav('PUT',path,{blob:b}))},
+  /* Löschen (bisher nirgends gebraucht; #191 Stufe 2: id und Klardatei löschen, Grabstein im _vl) */
+  async del(path){if(!this.schreibOk(path)) throw new Error('Vorkochen löscht nur im Kochbuch-Ordner');vkSchreibOk();
+    if(vkStufe2(path)) return vkLoeschen(path);
+    if(this.isApi()){const j=await PC.call('deletefile',{auth:S.set.dav.auth,path:'/'+path});delete PCH[path];return !j.result}
+    const r=await this.dav('DELETE',path);delete ETAG[path];return r.status<300},
   async getPhoto(id,dir){const path=(dir||this.dir)+'/fotos/'+id;
+    if(vkStufe2(path)){const z=await vkZiel(path);if(await this.getPhotoRoh(id,z.idPath)) return true}   // #191 Stufe 2: zuerst die id
+    return this.getPhotoRoh(id,path)},
+  async getPhotoRoh(id,path){
     if(NATIVE){const r=this.chk(await this.dav('GET',path,{savePhoto:id}));
       if(r.vk&&r.vk!=='ok'){vkFotoFehler(r.vk,id);return false}return r.status===200&&!!r.saved}
     let b=this.isApi()?await PC.getBlob(path):(r=>r.status===200?r.blob:null)(this.chk(await this.dav('GET',path,{asBlob:true})));
@@ -4283,35 +4300,81 @@ const PC={host(){return S.set.dav.server==='pcloud-us'?'https://api.pcloud.com':
     const j=await this.call('uploadfile',{auth:S.set.dav.auth,path:'/'+path.slice(0,i),filename:path.slice(i+1),nopartial:1},fd);if(j.result) throw new Error('pCloud: '+(j.error||j.result));return j.metadata&&j.metadata[0]&&j.metadata[0].hash},
   async mkdir(path){const j=await this.call('createfolderifnotexists',{auth:S.set.dav.auth,path:'/'+path});if(j.result) throw new Error('pCloud: '+(j.error||j.result))}};
 
-/* ===== #191 Verschlüsselung des Vorlauf-Hauptordners – Stufe a „alle lesen beides“ (Anker\VORLAUF-ICONS\verschluesselung.md, Fassung 2) =====
-   - Jeder Lesezugriff entschlüsselt Hülle v2 (Kochbuch-JSON, Wissen) und VLX2 (Fotos; am Handy in KochPlugin/Datenschluessel.java).
-   - Ohne Datenschlüssel: Fehler, nichts wird überschrieben (der Abgleich bricht ab, bevor er schreibt). Beschädigt: Fehler.
-   - Schreiben bleibt unverändert (Klartext). Steht schluessel.json nicht mehr auf „lesen“, schreibt Vorkochen gar nicht (Update nötig).
-   - Datenschlüssel: Handy Android Keystore (setUnlockedDeviceRequired), Web IndexedDB eingepackt mit nicht exportierbarem CryptoKey.
-     Einmal mit dem Master-Passwort aus schluessel.json auspacken (Master von Vorlauf/Vormail per ZugangTeilen oder einmal eintippen; nie gespeichert).
-   - Danach in schluessel.json unter „leser“ eintragen (mit If-Match). Vorkochen listet keine Ordner, darum kein _vl nötig. */
-const VK191_STUFE=1,VK=VorlaufKrypto;   // gemeinsamer Baustein vlkrypto.js (globale const, nicht an window)
-const VKS={keys:null,pruef:{},aktiv:'',namen:'',doc:null,modus:'lesen',err:'',fotoErr:'',ablage:false,geladen:0,laden:null};
+/* ===== #191 Verschlüsselung des Vorlauf-Hauptordners (Anker\VORLAUF-ICONS\verschluesselung.md) – 3.20 Stufe 1 „lesen“, 3.21 Stufe 2 „schreiben“ =====
+   - Lesen: Hülle v2 (Kochbuch-JSON, Wissen) und VLX2 (Fotos; am Handy in Datenschluessel.java). Ohne Schlüssel: Fehler, nichts wird überschrieben.
+   - Stufe 2 (schluessel.json modus „schreiben“/„alles“): jede geänderte/neue Datei unter Hauptordner als Hülle v2 bzw. VLX2 unter der unkenntlichen id,
+     Eltern-Ordner als ids (MKCOL), Einträge im _vl des Elternordners, danach die Klardatei löschen. Lesen erst id, dann Klarname.
+     Bedingungen: If-Match (ETag der gelesenen Fassung); kam sie vom Klarnamen: Klardatei unverändert? → id mit If-None-Match: *; neue Datei → If-None-Match: *.
+     Ausnahmen (bleiben klar): schluessel.json, vorlauf.json, tresor.json, _vl, alles außerhalb des Hauptordners.
+     Ohne Schlüssel bzw. unbekannter Modus: nichts schreiben (Hinweis). schluessel.json beim Start, beim Zurückkommen und alle 10 Min neu lesen.
+   - Schlüssel: Handy Keystore (Java hält die Rohbytes für die Fotos), in der Oberfläche nur nicht exportierbare CryptoKeys (AES-GCM + HMAC für die Namen).
+     Web: genau diese CryptoKeys in IndexedDB – die Rohbytes gibt es nur kurz beim Auspacken mit dem Master.
+   - Vorkochen listet keine Ordner und löscht keine Dateien in der Cloud (darum kein Listen/Grabstein-Weg). */
+const VK191_STUFE=2,VK=VorlaufKrypto;   // gemeinsamer Baustein vlkrypto.js (globale const, nicht an window)
+const VKS={keys:null,pruef:{},aktiv:'',namen:'',doc:null,modus:'lesen',err:'',fotoErr:'',ablage:false,geladen:0,laden:null,da:new Set(),idxOk:new Set(),klarWeg:new Set(),fehlte:new Set()};
 const vkGeraet=()=>{let g=load('vk191geraet','');if(!g){g=uid();store('vk191geraet',g)}return g};
 const vkFehler=(code,text)=>Object.assign(new Error(text),{code});
+/* --- Krypto mit nicht exportierbaren CryptoKeys (gleiches Format wie vlkrypto.js; Gegenprobe im Test) --- */
+const VKC=(()=>{const S=crypto.subtle,te=s=>new TextEncoder().encode(s),td=new TextDecoder(),B32='abcdefghijklmnopqrstuvwxyz234567',CS=1048576,MAGIE=[0x56,0x4c,0x58,0x32];
+  const b32=u=>{let s='',bits=0,v=0;for(const b of u){v=(v<<8)|b;bits+=8;while(bits>=5){s+=B32[(v>>>(bits-5))&31];bits-=5}}return s};
+  const nonce=(n,i,letzt)=>{const o=new Uint8Array(12);o.set(n);new DataView(o.buffer).setUint32(7,i);o[11]=letzt?1:0;return o};
+  const fehler=(code,text)=>vkFehler(code,text);
+  async function aus(raw){const a=await S.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+    const h=await S.importKey('raw',raw,'HKDF',false,['deriveKey']);
+    const n=await S.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:te('vorlauf-namen-v1')},h,{name:'HMAC',hash:'SHA-256',length:256},false,['sign']);
+    return {a,n}}
+  async function nameZu(name,kid,a){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await S.encrypt({name:'AES-GCM',iv,additionalData:te('vorlauf-name|2|'+kid)},a,te(String(name).normalize('NFC'))));
+    const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return VK.b64(o)}
+  async function nameAuf(nm,kid,a){const u=VK.unb64(nm);return td.decode(await S.decrypt({name:'AES-GCM',iv:u.slice(0,12),additionalData:te('vorlauf-name|2|'+kid)},a,u.slice(12)))}
+  async function huelleBauen(inhalt,o){const kid=o.kid,a=o.keys[kid].a,typ=o.typ||'json',iv=crypto.getRandomValues(new Uint8Array(12));
+    const data=new Uint8Array(await S.encrypt({name:'AES-GCM',iv,additionalData:te('vorlauf-enc|2|'+kid+'|'+typ)},a,typeof inhalt==='string'?te(inhalt):inhalt));
+    let s=VK.PRAEFIX+',"k":'+JSON.stringify(kid)+',"typ":'+JSON.stringify(typ)+',"iv":"'+VK.b64(iv)+'","data":"'+VK.b64(data)+'"';
+    if(o.name) s+=',"nm":"'+await nameZu(o.name,kid,a)+'"';return s+'}'}
+  async function huelleOeffnen(text,keys){let h;try{h=JSON.parse(text)}catch(e){throw fehler('KAPUTT','Hülle beschädigt')}
+    const k=keys&&keys[h.k];if(!k) throw fehler('SCHLUESSEL','Datenschlüssel '+h.k+' fehlt');let pt;
+    try{pt=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:VK.unb64(h.iv),additionalData:te('vorlauf-enc|2|'+h.k+'|'+h.typ)},k.a,VK.unb64(h.data)))}catch(e){throw fehler('KAPUTT','Datei beschädigt oder falscher Schlüssel')}
+    let name=null;if(h.nm) try{name=await nameAuf(h.nm,h.k,k.a)}catch(e){}
+    return {bytes:pt,get text(){return td.decode(pt)},typ:h.typ,kid:h.k,name}}
+  async function vlx2Bauen(inhalt,o){const kid=o.kid,a=o.keys[kid].a,cs=o.cs||CS,pt=inhalt instanceof Uint8Array?inhalt:new Uint8Array(inhalt),n=crypto.getRandomValues(new Uint8Array(7));
+    const kopf={k:kid,typ:o.typ||'application/octet-stream',n:VK.b64(n),cs,len:pt.length};if(o.name) kopf.nm=await nameZu(o.name,kid,a);
+    const kb=te(JSON.stringify(kopf));const aad=new Uint8Array(6+kb.length);aad.set(MAGIE);aad[4]=kb.length>>8;aad[5]=kb.length&255;aad.set(kb,6);
+    const anz=Math.max(1,Math.ceil(pt.length/cs)),teile=[aad];
+    for(let i=0;i<anz;i++) teile.push(new Uint8Array(await S.encrypt({name:'AES-GCM',iv:nonce(n,i,i===anz-1),additionalData:aad},a,pt.subarray(i*cs,Math.min(pt.length,(i+1)*cs)))));
+    const out=new Uint8Array(teile.reduce((s,t)=>s+t.length,0));let p=0;for(const t of teile){out.set(t,p);p+=t.length}return out}
+  async function vlx2Oeffnen(u,keys){const {kopf,aad}=VK.vlx2Kopf(u),k=keys&&keys[kopf.k];if(!k) throw fehler('SCHLUESSEL','Datenschlüssel '+kopf.k+' fehlt');
+    const cs=+kopf.cs||CS,n=VK.unb64(kopf.n),anz=Math.max(1,Math.ceil(kopf.len/cs)),out=new Uint8Array(kopf.len);let p=aad.length;
+    for(let i=0;i<anz;i++){const plen=Math.min(cs,kopf.len-i*cs),clen=plen+16;if(p+clen>u.length) throw fehler('KAPUTT','Datei abgeschnitten');
+      let pt;try{pt=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:nonce(n,i,i===anz-1),additionalData:aad},k.a,u.subarray(p,p+clen)))}catch(e){throw fehler('KAPUTT','Block '+i+' beschädigt')}
+      out.set(pt,i*cs);p+=clen}
+    if(p!==u.length) throw fehler('KAPUTT','Daten nach dem letzten Block');
+    let name=null;if(kopf.nm) try{name=await nameAuf(kopf.nm,kopf.k,k.a)}catch(e){}
+    return {bytes:out,typ:kopf.typ,kid:kopf.k,name}}
+  async function id(nk,bereich,eltern,name){const e=String(eltern||'').normalize('NFC').replace(/\/+$/,''),nn=String(name).normalize('NFC');
+    return b32(new Uint8Array(await S.sign('HMAC',nk,te(bereich+':'+e+'/'+nn)))).slice(0,26)}
+  async function pfadZuId(nk,bereich,pfad){const t=String(pfad||'').split('/').filter(Boolean);let e='',out='';
+    for(const s of t){out+='/'+await id(nk,bereich,e,s);e+='/'+s}return out}
+  return {aus,huelleBauen,huelleOeffnen,vlx2Bauen,vlx2Oeffnen,id,pfadZuId}})();
 /* --- Ablage auf dem Gerät --- */
 const VKDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('vorlauf-schluessel',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
   async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('k',mode);const q=fn(t.objectStore('k'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
   get(k){return this.tx('readonly',s=>s.get(k))},put(k,v){return this.tx('readwrite',s=>s.put(v,k))},del(k){return this.tx('readwrite',s=>s.delete(k))}};
+/** Rohschlüssel {kid:b64} → CryptoKeys {kid:{a,n}} (nicht exportierbar). */
+async function vkImport(roh){const keys={};for(const [k,v] of Object.entries(roh||{})){let u;try{u=VK.unb64(v)}catch(e){}if(u&&u.length===32) keys[k]=await VKC.aus(u)}return keys}
 async function vkAblageLesen(){
-  if(NATIVE){const r=await K('datenLesen');return r&&r.wert?JSON.parse(r.wert):null}
-  const w=await VKDB.get('wrap'),d=await VKDB.get('daten');if(!w||!d) return null;
-  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.iv},w,d.ct)))}
-async function vkAblageSchreiben(j){const s=j?JSON.stringify(j):'';
-  if(NATIVE) return K('datenSchreiben',{wert:s});
-  if(!j){await VKDB.del('daten');return}
-  let w=await VKDB.get('wrap');if(!w){w=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await VKDB.put('wrap',w)}   // nicht exportierbar
-  const iv=crypto.getRandomValues(new Uint8Array(12));await VKDB.put('daten',{iv,ct:new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},w,new TextEncoder().encode(s)))})}
-function vkSetzen(j){const keys={};for(const [k,v] of Object.entries((j&&j.keys)||{})){let u;try{u=VK.unb64(v)}catch(e){}if(u&&u.length===32) keys[k]=u}
-  if(!Object.keys(keys).length) return false;VKS.keys=Object.assign(VKS.keys||{},keys);Object.assign(VKS.pruef,(j&&j.pruef)||{});
-  VKS.aktiv=j.aktiv||VKS.aktiv||Object.keys(keys)[0];VKS.namen=j.namen||VKS.namen||VKS.aktiv;return true}
-async function vkSpeichern(){if(!VKS.keys) return;const keys={};for(const [k,v] of Object.entries(VKS.keys)) keys[k]=VK.b64(v);
-  await vkAblageSchreiben({v:1,keys,pruef:VKS.pruef,aktiv:VKS.aktiv,namen:VKS.namen,at:Date.now(),von:'Vorkochen'})}
+  if(NATIVE){const r=await K('datenLesen');const j=r&&r.wert?JSON.parse(r.wert):null;return j?{...j,keys:await vkImport(j.keys)}:null}
+  const d=await VKDB.get('dek');if(d&&d.keys) return d;
+  // Umstieg von 3.20: Rohschlüssel lagen eingepackt in „daten“ → einmal in CryptoKeys umwandeln, Rohfassung löschen
+  const w=await VKDB.get('wrap'),alt=await VKDB.get('daten');if(!w||!alt) return null;
+  const j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:alt.iv},w,alt.ct)));
+  const neu={v:2,keys:await vkImport(j.keys),pruef:j.pruef||{},aktiv:j.aktiv,namen:j.namen,at:Date.now(),von:'Vorkochen'};
+  await VKDB.put('dek',neu);await VKDB.del('daten');await VKDB.del('wrap');return neu}
+/** Speichern: Handy = Rohschlüssel in den Keystore-Speicher (Java braucht sie für Fotos), Web = nur CryptoKeys. */
+async function vkAblageSchreiben(j,roh){
+  if(NATIVE) return K('datenSchreiben',{wert:j?JSON.stringify({v:1,keys:roh||{},pruef:j.pruef||{},aktiv:j.aktiv,namen:j.namen,at:Date.now(),von:'Vorkochen'}):''});
+  if(!j){await VKDB.del('dek');await VKDB.del('daten').catch(()=>{});return}
+  await VKDB.put('dek',{v:2,keys:j.keys,pruef:j.pruef||{},aktiv:j.aktiv,namen:j.namen,at:Date.now(),von:'Vorkochen'})}
+function vkSetzen(j){if(!j||!j.keys||!Object.keys(j.keys).length) return false;VKS.keys=Object.assign(VKS.keys||{},j.keys);Object.assign(VKS.pruef,j.pruef||{});
+  VKS.aktiv=j.aktiv||VKS.aktiv||Object.keys(j.keys)[0];VKS.namen=j.namen||VKS.namen||VKS.aktiv;return true}
 /* --- schluessel.json lesen, Schlüssel prüfen, leser eintragen --- */
 const vkDatei=()=>Cloud.root+'/schluessel.json';
 function vkLaden(erzwingen){if(VKS.laden) return VKS.laden;if(!erzwingen&&VKS.geladen&&Date.now()-VKS.geladen<60000) return Promise.resolve();
@@ -4320,8 +4383,8 @@ function vkLaden(erzwingen){if(VKS.laden) return VKS.laden;if(!erzwingen&&VKS.ge
     if(!Cloud.ready()) return;
     const t=await Cloud.getRoh(vkDatei());VKS.geladen=Date.now();
     if(t==null){VKS.doc=null;VKS.modus='lesen';VKS.err='';return}
-    let d;try{d=JSON.parse(t)}catch(e){VKS.err='Schlüsseldatei beschädigt';return}
-    if(d.app!=='vorlauf-schluessel'||!Array.isArray(d.keys)){VKS.err='Schlüsseldatei unbekannt';return}
+    let d;try{d=JSON.parse(t)}catch(e){VKS.err='Schlüsseldatei beschädigt';VKS.modus='?';return}
+    if(d.app!=='vorlauf-schluessel'||!Array.isArray(d.keys)){VKS.err='Schlüsseldatei unbekannt';VKS.modus='?';return}
     VKS.doc=d;VKS.modus=d.modus||'lesen';VKS.err='';
     // Schlüssel eines anderen Hauptordners (Haushalt in fremder Cloud) nicht verwenden: Prüfwert muss passen
     if(VKS.keys) for(const k of d.keys){const p=VKS.pruef[k.id];if(VKS.keys[k.id]&&k.pruef&&p&&p!==k.pruef){delete VKS.keys[k.id]}}
@@ -4334,8 +4397,9 @@ const vkFehlt=()=>!!(VKS.doc&&VKS.doc.keys.some(k=>k&&k.id&&!(VKS.keys&&VKS.keys
 async function vkMitMaster(m){if(!VKS.doc) await vkLaden(true);if(!VKS.doc) throw new Error('In pCloud gibt es noch keine Schlüsseldatei – das richtet Vorlauf ein.');
   let o;try{o=await VK.auspackenMaster(VKS.doc,String(m||''))}catch(e){throw new Error(e.code==='MASTER'?'Das Master-Passwort passt nicht.':(e.message||String(e)))}
   const pr={};for(const k of VKS.doc.keys) if(o.keys[k.id]&&k.pruef) pr[k.id]=k.pruef;
-  vkSetzen({keys:Object.fromEntries(Object.entries(o.keys).map(([k,v])=>[k,VK.b64(v)])),pruef:pr,aktiv:o.aktiv,namen:o.namen});
-  await vkSpeichern();VKS.err='';await vkLeser().catch(e=>console.warn('#191 leser',e));return true}
+  const roh=Object.fromEntries(Object.entries(o.keys).map(([k,v])=>[k,VK.b64(v)]));
+  const j={keys:await vkImport(roh),pruef:pr,aktiv:o.aktiv,namen:o.namen};vkSetzen(j);
+  await vkAblageSchreiben({...j,keys:VKS.keys,pruef:VKS.pruef},roh);VKS.err='';await vkLeser().catch(e=>console.warn('#191 leser',e));return true}
 async function vkLeser(){const d=VKS.doc;if(!d||!VKS.keys||S.set.dav.hh) return;const g=vkGeraet(),alt=d.leser&&d.leser[g];
   if(alt&&alt.stufe>=VK191_STUFE&&alt.version===APP_VERSION&&Date.now()-(+alt.at||0)<30*864e5) return;
   const p=vkDatei();
@@ -4349,22 +4413,94 @@ async function vkLeser(){const d=VKS.doc;if(!d||!VKS.keys||S.set.dav.hh) return;
 async function vkText(t,path){if(typeof t!=='string'||!VK.istHuelle(t)) return t;
   if(!VKS.keys) await vkLaden(true);
   if(!VKS.keys) throw vkFehler('SCHLUESSEL','„'+String(path).split('/').pop()+'“ ist verschlüsselt – Vorkochen braucht einmal den Schlüssel (Einstellungen → Abgleich → Verschlüsselung).');
-  try{return (await VK.huelleOeffnen(t,VKS.keys)).text}catch(e){throw vkFehler(e.code||'KAPUTT',e.code==='SCHLUESSEL'?'Für „'+String(path).split('/').pop()+'“ fehlt ein neuerer Schlüssel – bitte das Master-Passwort neu eingeben.':'„'+String(path).split('/').pop()+'“ ist beschädigt ('+e.message+').')}}
+  try{return (await VKC.huelleOeffnen(t,VKS.keys)).text}catch(e){throw vkFehler(e.code||'KAPUTT',e.code==='SCHLUESSEL'?'Für „'+String(path).split('/').pop()+'“ fehlt ein neuerer Schlüssel – bitte das Master-Passwort neu eingeben.':'„'+String(path).split('/').pop()+'“ ist beschädigt ('+e.message+').')}}
 async function vkBlob(b){const kopf=new Uint8Array(await b.slice(0,40).arrayBuffer());
   const istV=VK.istVlx2(kopf),istH=!istV&&new TextDecoder().decode(kopf).startsWith(VK.PRAEFIX.slice(0,26));
   if(!istV&&!istH) return b;
   if(!VKS.keys) await vkLaden(true);if(!VKS.keys) throw vkFehler('SCHLUESSEL','Datenschlüssel fehlt');
-  const x=istV?await VK.vlx2Oeffnen(new Uint8Array(await b.arrayBuffer()),VKS.keys):await VK.huelleOeffnen(await b.text(),VKS.keys);
+  const x=istV?await VKC.vlx2Oeffnen(new Uint8Array(await b.arrayBuffer()),VKS.keys):await VKC.huelleOeffnen(await b.text(),VKS.keys);
   return new Blob([x.bytes],{type:x.typ&&x.typ.includes('/')?x.typ:(b.type||'image/jpeg')})}
 function vkFotoFehler(code,id){VKS.fotoErr=code==='SCHLUESSEL'?'Verschlüsselte Fotos brauchen den Schlüssel':'Foto '+id+' ist beschädigt';console.warn('#191 Foto',id,code)}
-/** Klarpfad → unkenntlicher Pfad (ab Modus „schreiben“, 1.8): <Hauptordner>/… = Bereich h, <Hauptordner>/Wissen/… = Bereich w. */
-async function vkIdPfad(path){const n=x=>String(x).replace(/^\/+|\/+$/g,'');const p=n(path),R=n(Cloud.root);
-  if(!p.startsWith(R+'/')||!VKS.keys||!VKS.keys[VKS.namen]) return '';const rel=p.slice(R.length);
-  const nk=await VK.namenSchluessel(VKS.keys[VKS.namen]);
-  if(rel.startsWith('/'+Cloud.wiName+'/')) return R+await VK.pfadZuId(nk,'w',rel);
-  return R+await VK.pfadZuId(nk,'h',rel)}
-/** Stufe a schreibt nur Klartext: ist der Ordner schon weiter (schreiben/alles), schreibt diese Version nichts. */
-function vkSchreibOk(){if(VKS.modus&&VKS.modus!=='lesen') throw vkFehler('STUFE','Bitte Vorkochen aktualisieren – der Vorlauf-Ordner wird jetzt verschlüsselt gespeichert. Lesen geht weiter, Schreiben erst nach dem Update.')}
+/* --- Namen (1.8) --- */
+const vkN=x=>String(x).replace(/^\/+|\/+$/g,'');
+/** relativer Klarpfad unter dem Hauptordner ('/Kochbuch/x.json') oder null */
+function vkRel(path){const p=vkN(path),R=vkN(Cloud.root);return p.startsWith(R+'/')?p.slice(R.length):null}
+const vkAusnahme=rel=>!rel||/^\/(schluessel|vorlauf|tresor)\.json$/.test(rel)||/(^|\/)_vl$/.test(rel);
+const vkBereich=rel=>rel==='/'+Cloud.wiName||rel.startsWith('/'+Cloud.wiName+'/')?'w':'h';
+const vkModusSchreiben=()=>VKS.modus==='schreiben'||VKS.modus==='alles';
+const vkSchreibt=()=>!!(VKS.keys&&VKS.keys[VKS.aktiv]&&VKS.keys[VKS.namen]&&vkModusSchreiben());
+/** Pfad läuft über den Stufe-2-Weg (id, Hülle/VLX2, _vl)? */
+const vkStufe2=path=>vkSchreibt()&&!vkAusnahme(vkRel(path));
+/** Klarpfad → {idPath, idEltern, klarEltern, name, id, b} */
+async function vkZiel(path){const rel=vkRel(path),b=vkBereich(rel),nk=VKS.keys[VKS.namen].n,segs=rel.split('/').filter(Boolean),R=vkN(Cloud.root);
+  let klar='',idp='',id='';for(const s of segs){id=await VKC.id(nk,b,klar,s);idp+='/'+id;klar+='/'+s}
+  const name=segs[segs.length-1];return {b,idPath:R+idp,idEltern:R+idp.slice(0,idp.length-id.length-1),klarEltern:klar.slice(0,klar.length-name.length-1),name,id}}
+async function vkIdPfad(path){const rel=vkRel(path);if(rel==null||!VKS.keys||!VKS.keys[VKS.namen]) return '';return (await vkZiel(path)).idPath}
+/** Stufe 1/2: Schreiben nur, wenn erlaubt – im Modus „schreiben“ nur mit Schlüssel, unbekannter Modus nie. */
+function vkSchreibOk(){if(!VKS.modus||VKS.modus==='lesen') return;
+  if(!vkModusSchreiben()) throw vkFehler('STUFE','Bitte Vorkochen aktualisieren – die Schlüsseldatei hat einen unbekannten Stand. Lesen geht weiter, Schreiben erst nach dem Update.');
+  if(!vkSchreibt()) throw vkFehler423('Diese App braucht den Schlüssel bzw. ein Update – der Vorlauf-Ordner wird verschlüsselt gespeichert (Einstellungen → Abgleich → Verschlüsselung).')}
+function vkFehler423(text){return Object.assign(vkFehler('SCHLUESSEL',text),{status:423})}
+/* --- Stufe 2: schreiben --- */
+const vkKonflikt=()=>Object.assign(new Error('Datei wurde gerade woanders geändert'),{konflikt:true,status:412});
+/** Eintrag ins Namensverzeichnis _vl (zusammenführen, If-Match bzw. If-None-Match, 3 Versuche). Schon da → nichts schreiben. */
+async function vkIndexEintrag(elternPath,b,klarEltern,id,e){const u=elternPath+'/'+VK.INDEX,schl=u+'|'+id+'|'+(e.del?'x':'');if(!e.del&&VKS.idxOk.has(schl)) return true;
+  for(let i=0;i<3;i++){const t=await Cloud.getRoh(u);let doc={v:1,app:'vorlauf-index',pfad:b+':'+klarEltern,e:{}};
+    if(t!=null){try{doc=JSON.parse((await VKC.huelleOeffnen(t,VKS.keys)).text)}catch(x){}}
+    const alt=doc.e&&doc.e[id];if(alt&&alt.n===e.n&&!!alt.d===!!e.d&&!alt.del&&!e.del){VKS.idxOk.add(schl);return true}
+    doc=VK.indexMerge(doc,{e:{[id]:Object.assign({at:Date.now()},e)}});doc.pfad=doc.pfad||b+':'+klarEltern;
+    const body=await VKC.huelleBauen(JSON.stringify(doc),{kid:VKS.aktiv,keys:VKS.keys,typ:'json'});
+    if(Cloud.isApi()){const h=await PC.putBlob(u,new Blob([body],{type:'application/json'}));if(h) PCH[u]={hash:h,txt:body};VKS.idxOk.add(schl);return true}
+    const c=ETAG[u];const r=await Cloud.dav('PUT',u,{body,...(t==null?{ifNoneMatch:'*'}:c&&!/^W\//.test(c.tag)?{ifMatch:c.tag}:{})});
+    if(r.status===412){delete ETAG[u];continue}Cloud.chk(r);if(r.etag) ETAG[u]={tag:r.etag,txt:body};else delete ETAG[u];VKS.idxOk.add(schl);return true}
+  return false}
+/** Eltern-Ordner (und mit auchSelbst den Ordner selbst) als ids anlegen; neu → Eintrag {n, d:true} im _vl des Elternordners. */
+async function vkOrdnerSicher(path,auchSelbst){const rel=vkRel(path),b=vkBereich(rel),nk=VKS.keys[VKS.namen].n,segs=rel.split('/').filter(Boolean),R=vkN(Cloud.root);if(!auchSelbst) segs.pop();
+  let klar='',idp='';
+  for(const x of segs){const id=await VKC.id(nk,b,klar,x),p=R+idp+'/'+id;
+    if(!VKS.da.has(p)){const st=await Cloud.mkdirRoh(p);if(st>=300&&st!==405) throw new Error('Ordner anlegen: '+st);
+      await vkIndexEintrag(R+idp,b,klar,id,{n:x,d:true}).catch(e=>console.warn('#191 _vl',e));VKS.da.add(p)}
+    idp+='/'+id;klar+='/'+x}}
+/** Klardatei nach erfolgreichem Schreiben unter der id löschen (einmal je Sitzung, 404 ist in Ordnung). */
+async function vkKlarWeg(path){if(VKS.klarWeg.has(path)) return;
+  try{if(Cloud.isApi()){const j=await PC.call('deletefile',{auth:S.set.dav.auth,path:'/'+path});if(j.result&&![2009,2005,2002].includes(j.result)) return;delete PCH[path]}
+    else{const r=await Cloud.dav('DELETE',path);if(r.status>=300&&r.status!==404) return;delete ETAG[path]}
+    VKS.klarWeg.add(path)}catch(e){console.warn('#191 Klardatei',e)}}
+/** Text verschlüsselt unter der id schreiben (Regeln: verschluesselung.md 3, Stufe b). o.neu = nur anlegen (If-None-Match). */
+async function vkPut(path,text,o={}){await vkOrdnerSicher(path);const z=await vkZiel(path);
+  const typ=((z.name.match(/\.(json|jsonl|md|txt)$/i)||[])[1]||'txt').toLowerCase();
+  const body=await VKC.huelleBauen(text,{kid:VKS.aktiv,keys:VKS.keys,typ,name:z.name});
+  if(Cloud.isApi()){const h=await PC.putBlob(z.idPath,new Blob([body],{type:'application/json'}));if(h) PCH[z.idPath]={hash:h,txt:body};else delete PCH[z.idPath]}
+  else{const ci=ETAG[z.idPath],ck=ETAG[path],stark=c=>c&&!/^W\//.test(c.tag);let bed={};
+    if(o.neu||VKS.fehlte.has(path)){   // neue Datei: gibt es sie klar schon → 412; unter der id per If-None-Match
+      if(await Cloud.getRoh(path)!=null) throw vkKonflikt();bed={ifNoneMatch:'*'}}
+    else if(stark(ci)&&!ifMatchAus) bed={ifMatch:ci.tag};
+    else if(stark(ck)&&!ifMatchAus){   // zuletzt vom Klarnamen gelesen: Klardatei unverändert? → unter der id neu anlegen
+      const g=await Cloud.dav('GET',path,{ifNoneMatch:ck.tag});if(g.status!==304){delete ETAG[path];throw vkKonflikt()}bed={ifNoneMatch:'*'}}
+    const r=await Cloud.dav('PUT',z.idPath,{body,...bed});
+    if(r.status===412){delete ETAG[z.idPath];delete ETAG[path];Cloud.stat.n412++;if(Cloud.stat.k412===z.idPath) ifMatchAus=true;Cloud.stat.k412=z.idPath;throw vkKonflikt()}
+    Cloud.chk(r);Cloud.stat.k412='';if(r.etag) ETAG[z.idPath]={tag:r.etag,txt:body};else delete ETAG[z.idPath]}
+  VKS.fehlte.delete(path);
+  await vkIndexEintrag(z.idEltern,z.b,z.klarEltern,z.id,{n:z.name}).catch(e=>console.warn('#191 _vl',e));
+  await vkKlarWeg(path)}
+/** Foto als VLX2 unter der id (Handy: Java verschlüsselt blockweise mit dem Keystore-Schlüssel). */
+async function vkPutFoto(path,id){await vkOrdnerSicher(path);const z=await vkZiel(path);
+  if(NATIVE) Cloud.chk(await Cloud.dav('PUT',z.idPath,{bodyPhoto:id,vlx2:{kid:VKS.aktiv,name:z.name}}));
+  else{const b=await IDB.get(id);if(!b) return;const v=await VKC.vlx2Bauen(new Uint8Array(await b.arrayBuffer()),{kid:VKS.aktiv,keys:VKS.keys,typ:b.type||'image/jpeg',name:z.name});
+    const blob=new Blob([v],{type:'application/octet-stream'});
+    if(Cloud.isApi()) await PC.putBlob(z.idPath,blob);else Cloud.chk(await Cloud.dav('PUT',z.idPath,{blob}))}
+  await vkIndexEintrag(z.idEltern,z.b,z.klarEltern,z.id,{n:z.name}).catch(e=>console.warn('#191 _vl',e));
+  await vkKlarWeg(path)}
+/** Löschen: id und Klardatei löschen, Grabstein {n, del, at} im _vl des Elternordners. */
+async function vkLoeschen(path){const z=await vkZiel(path);let weg=false;
+  for(const p of [z.idPath,path]){
+    if(Cloud.isApi()){const j=await PC.call('deletefile',{auth:S.set.dav.auth,path:'/'+p});delete PCH[p];if(!j.result) weg=true}
+    else{const r=await Cloud.dav('DELETE',p);delete ETAG[p];if(r.status<300) weg=true}}
+  await vkIndexEintrag(z.idEltern,z.b,z.klarEltern,z.id,{n:z.name,del:Date.now()}).catch(e=>console.warn('#191 _vl',e));
+  VKS.klarWeg.add(path);return weg}
+// Modus aktuell halten: beim Zurückkommen und spätestens alle 10 Minuten neu lesen
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Cloud.ready()) vkLaden()});
+setInterval(()=>{if(Cloud.ready()&&!document.hidden) vkLaden(true)},600000);
 /* --- Oberfläche (Einstellungen → Abgleich) --- */
 function vkHTML(){if(!Cloud.ready()) return '';const d=VKS.doc,hat=!!VKS.keys&&!vkFehlt();
   const st=VKS.err?esc(VKS.err)
@@ -5002,8 +5138,8 @@ async function boot(){try{VorlaufMaskottchen.css();mkUpdate()}catch(e){}if(!S.se
   if(!NATIVE&&/[#&]vk=/.test(location.hash)){const o=parseJoin(location.hash);history.replaceState(null,'',location.pathname+location.search);store('onb',1);setTimeout(()=>applyJoin(o),900)} else profileStart();lokalStand();checkWidget();setTimeout(()=>checkShared(),300);setTimeout(fetchMissingPhotos,5000);
   if(!NATIVE&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&window.__PWA) navigator.serviceWorker.register('sw.js').catch(()=>{});}
 /* Für den automatischen Test */
-window.KB={vk:{zustand:VKS,laden:vkLaden,mitMaster:vkMitMaster,text:vkText,blob:vkBlob,idPfad:vkIdPfad,fehlt:vkFehlt,ablageLesen:vkAblageLesen,ablageSchreiben:vkAblageSchreiben,K:VK,
-  reset:()=>{Object.assign(VKS,{keys:null,pruef:{},doc:null,modus:'lesen',err:'',fotoErr:'',ablage:false,geladen:0})}},mk:{figur:()=>mkFigur(),zustand:()=>mkZustand(),zeig:mkZeig,lesen:mkLesen},einlesen:{parseRecipeText,pageRecipe,importText,importRecipeFile,pdfText,docxText,checkShared,galerie,titelBild,get ed(){return ed}},cookList,cookWide,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
+window.KB={vk:{zustand:VKS,laden:vkLaden,mitMaster:vkMitMaster,text:vkText,blob:vkBlob,idPfad:vkIdPfad,fehlt:vkFehlt,ablageLesen:vkAblageLesen,ablageSchreiben:vkAblageSchreiben,K:VK,C:VKC,ziel:vkZiel,stufe2:vkStufe2,schreibOk:vkSchreibOk,
+  reset:()=>{Object.assign(VKS,{keys:null,pruef:{},doc:null,modus:'lesen',err:'',fotoErr:'',ablage:false,geladen:0});for(const s of [VKS.da,VKS.idxOk,VKS.klarWeg,VKS.fehlte]) s.clear()}},mk:{figur:()=>mkFigur(),zustand:()=>mkZustand(),zeig:mkZeig,lesen:mkLesen},einlesen:{parseRecipeText,pageRecipe,importText,importRecipeFile,pdfText,docxText,checkShared,galerie,titelBild,get ed(){return ed}},cookList,cookWide,holi,discPool,syncText,ETAG,get cloudStat(){return Cloud.stat},setRetry:a=>{RETRY_MS=a},resetDirs:()=>{dirsOk=false},setCooked,cookedOf,openCalendar,S,sync,importUrl,importSite,parseIng,fmtAmt,shopItems,fillWeek,setView,openDetail,setEditorPhoto,Photos,Cloud,mergeAll,timesIn,get imp(){return imp},get cook(){return cook},get view(){return curView},pages,profs,pdat,setPin,unlockP,editPdat,joinCode,parseJoin,openInvite,avoidOf,get ME(){return ME},PK};
 /* Mitwachsen auch dort, wo field-sizing fehlt (ältere iPhones); einzeilige Felder: Enter = fertig statt neue Zeile */
 const autoGrow=t=>{if(!t||t.tagName!=='TEXTAREA') return;if(CSS.supports&&CSS.supports('field-sizing','content')) return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
 document.addEventListener('input',e=>autoGrow(e.target));
